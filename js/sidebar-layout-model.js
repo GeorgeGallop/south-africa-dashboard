@@ -62,13 +62,13 @@ window.SASidebarModel = (function () {
     };
   }
 
-  function captureLink(anchor) {
+  function captureLink(anchor, depth) {
     return {
       id: nextId('lnk'),
       type: 'link',
       label: labelFromAnchor(anchor),
       href: anchor.getAttribute('href') || '#',
-      arrow: true,
+      arrow: (depth || 0) > 0,
       extraClass: extraClass(anchor),
       style: anchor.getAttribute('style') || ''
     };
@@ -108,7 +108,7 @@ window.SASidebarModel = (function () {
           items.push(section);
         } else {
           var inner = node.querySelector('a');
-          if (inner) items.push(captureLink(inner));
+          if (inner) items.push(captureLink(inner, depth));
         }
         return;
       }
@@ -120,7 +120,7 @@ window.SASidebarModel = (function () {
           var panel = sibling && sibling.classList.contains('collapse') ? sibling : null;
           items.push(captureSection(node, panel, depth));
         } else {
-          items.push(captureLink(node));
+          items.push(captureLink(node, depth));
         }
       }
     });

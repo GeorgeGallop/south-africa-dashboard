@@ -15,9 +15,13 @@
     { name: 'Mail & Guardian', url: 'https://mg.co.za/rss/' },
     { name: 'ESI Africa', url: 'https://www.esi-africa.com/feed/' },
     { name: 'Mining Weekly', url: 'https://www.miningweekly.com/page/latest-news/feed' },
+    { name: 'Prospect Intelligence', url: 'https://prospect-intel.com/feed/' },
     { name: 'TechCentral', url: 'https://techcentral.co.za/feed/' },
     { name: 'SABC News', url: 'https://www.sabcnews.com/sabcnews/feed/' },
-    { name: 'Africanews', url: 'https://www.africanews.com/feed/rss' }
+    { name: 'Africanews', url: 'https://www.africanews.com/feed/rss' },
+    // Forbes Africa: /feed/ 404s since the move off WordPress, /feed.xml is
+    // the live RSS 2.0 wire. Fetched through /api/rss like the rest.
+    { name: 'Forbes Africa', url: 'https://www.forbesafrica.com/feed.xml' }
   ];
 
   var RSS_PATH = 'api/rss';
@@ -25,7 +29,7 @@
   var FETCH_TIMEOUT_MS = 10000;
 
   //: Feeds fetched at once. Each can sit on an unreachable provider for the
-  //: whole timeout, so firing all eight together competes with the market
+  //: whole timeout, so firing the whole list at once competes with the market
   //: endpoints for no benefit -- the ranking needs them all only in the end.
   var FEED_CONCURRENCY = 3;
 

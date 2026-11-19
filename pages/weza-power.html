@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weza Power • Burundi rural electrification PPP • Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .section-card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 2rem; }
+    .section-card .card-body { padding: 1.8rem; }
+    .insight-box { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .alert-box { background: #fff3e0; border-left: 4px solid #e65100; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .ok-box { background: #e8f5e9; border-left: 4px solid #007A4D; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .stat-card { background: #f5f0f7; border-radius: 12px; padding: 1rem; text-align: center; height: 100%; }
+    .stat-card .num { font-size: 1.35rem; font-weight: 800; color: #007A4D; }
+    .stat-card .label { font-size: 0.72rem; color: #6c757d; text-transform: uppercase; letter-spacing: .03em; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 28%; background: #f8f9fa; }
+    .hero { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 16px; }
+    .timeline-item { position: relative; padding-left: 1.4rem; margin-bottom: 0.9rem; border-left: 3px solid #007A4D; }
+    .timeline-item .when { font-weight: 800; color: #007A4D; }
+    .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; font-weight: 700; color: #777; }
+    .hero-fig { border: 4px solid #000; box-shadow: 8px 8px 0 rgba(0,0,0,0.15); width: 100%; height: auto; display: block; }
+    .fig-img { border: 3px solid #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.12); width: 100%; height: auto; background: #fff; }
+    .fig-caption { font-size: 0.82rem; color: #555; font-style: italic; margin-top: 8px; }
+    .w-section > h2 {
+      font-weight: 800; font-size: 1.25rem; color: #007A4D;
+      border-bottom: 3px solid #FFCD00; padding-bottom: 0.35rem; margin: 0 0 1rem;
+    }
+    .toc-mini a { text-decoration: none; }
+    .src { font-size: 0.82rem; }
+    .quote { border-left: 8px solid #007A4D; padding: .75rem 1rem; background: #f6fbf8; }
+    .quote cite { display: block; margin-top: .4rem; font-style: normal; font-weight: 700; color: #333; font-size: .86rem; }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.85rem 1rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-watch { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="power.html" class="btn btn-light btn-sm">⚡ Power</a>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">🗼 Transmission</a>
+        <a href="lcot.html" class="btn btn-light btn-sm">LCOT</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="kicker mb-1">Power · Transmission</p>
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Weza Power</p>
+
+    <div class="hero p-4 mb-4">
+      <h1 class="fw-bold" style="color:#007A4D;">Weza Power and Burundi’s US$1.4 billion rural electrification PPP</h1>
+      <p class="mb-2">
+        On 15 October 2026 the Government of Burundi and <strong>Weza Power</strong>, an
+        <strong>Anzana Electric Group</strong> company, signed a 25-year public-private partnership
+        to invest in, expand and operate electricity distribution across roughly the south and east
+        of the country. The deal is meant to mobilise <strong>US$1.4 billion</strong> of blended
+        finance without adding public debt, string <strong>52,000 km</strong> of new and upgraded
+        distribution lines, and give first-time or improved access to about <strong>8 million people</strong>
+        by 2030. <em>Weza</em> is Kirundi for light.
+      </p>
+      <p class="mb-0">
+        <span class="status-badge status-approved">Signed 15 Oct 2026</span>
+        <span class="status-badge status-open ms-1">25-year distribution concession</span>
+        <span class="status-badge status-watch ms-1">US$1.4bn is a mobilisation target</span>
+      </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="num">US$1.4 bn</div><div class="label">25-year PPP mobilisation</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="num">52,000 km</div><div class="label">New and upgraded Dx lines</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="num">1.2 million</div><div class="label">New household &amp; business connections</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><div class="num">~8 million</div><div class="label">People with new or improved access</div></div></div>
+    </div>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>17 November 2026. Concession signed; financing still being mobilised.</td></tr>
+        <tr><th>What it is</th><td>A privately owned and operated national-scale <strong>distribution</strong> utility. Weza takes the wires in about half the country. State utility <strong>REGIDESO</strong> keeps the national transmission network and distribution in the other half.</td></tr>
+        <tr><th>Legal instrument</th><td>Decree n° 100/153 of 15 October 2026 approving the PPP between the Republic of Burundi and the project company Weza Power for a rural electrification programme, principally in the provinces of <strong>Burunga</strong> and <strong>Buhumuza</strong>.</td></tr>
+        <tr><th>Signed</th><td>15 October 2026 in Bujumbura (Anzana announced it on 16 October). Signatories in the published ceremony photograph: Minister <strong>Hassan Kibeya</strong> and Anzana / Weza CEO <strong>Brian Kelly</strong>.</td></tr>
+        <tr><th>Company</th><td><strong>Weza Power</strong> is a Burundi special-purpose vehicle created and owned by <strong>Anzana Electric Group</strong> (formerly Virunga Power; Mauritius). Anzana has generated in Burundi since 2018 through sister IPP <strong>Songa Energy</strong>.</td></tr>
+        <tr><th>Anzana’s headline target</th><td>National access from about <strong>15% to more than 50% by 2030</strong>, first-time or improved service for ~8 million people. Gridworks (Anzana’s BII-backed shareholder) uses the same 15% → 50% band.</td></tr>
+        <tr><th>US / Compact band</th><td>DFC (2024) and the US State Department’s Bureau of African Affairs used <strong>12% → 70%</strong> and called the deal the largest investment in Burundi’s history. Burundi’s Mission 300 National Energy Compact also aims at 70% electricity access by 2030. Those are different baselines and different scopes — keep them labelled.</td></tr>
+        <tr><th>Jobs claimed</th><td>More than 2,000 direct installation and operating jobs; more than 30,000 indirect. No published year-by-year employment plan.</td></tr>
+        <tr><th>Why it sits here</th><td>This is a last-mile <em>wires</em> concession — 52,000 km of distribution — sitting next to LCOT, wheeling and Lines. Generation stays with REGIDESO, Songa and public hydro. Anzana is also working on similar platforms in Zambia and the DRC.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#deal">The deal</a> ·
+        <a href="#area">The area</a> ·
+        <a href="#company">How Weza came to be</a> ·
+        <a href="#promised">What has been promised</a> ·
+        <a href="#people">Who is involved</a> ·
+        <a href="#finance">Blended finance</a> ·
+        <a href="#generation">Generation next door</a> ·
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+
+    <!-- DEAL -->
+    <div class="section-card card w-section" id="deal">
+      <div class="card-body">
+        <h2>The deal</h2>
+        <p>The 25-year PPP is the first new national-scale electricity <strong>distribution</strong> concession in sub-Saharan Africa to be operated by a private company in decades (Gridworks says more than 20 years). It does not privatise REGIDESO and it does not hand over the transmission grid.</p>
+        <p>The split is geographic:</p>
+        <ul>
+          <li><strong>Weza Power</strong> invests in, expands and operates distribution in its concession — principally the 2025 provinces of <strong>Burunga</strong> (south, including Rumonge on Lake Tanganyika and Rutana inland) and <strong>Buhumuza</strong> (east). AKEZA’s map of the working geographic area also shows orange Weza patches along existing MV lines in other provinces. The government announcement puts the rural programme at about <strong>1,400 collines</strong>.</li>
+          <li><strong>REGIDESO</strong> keeps the national transmission network and remains the distributor in <strong>Bujumbura</strong>, <strong>Butanyerera</strong> (north) and <strong>Gitega</strong> (centre).</li>
+        </ul>
+        <p>Minister Kibeya’s public case at the signing was that Burundi now has about <strong>183 MW</strong> of installed generation, so the binding constraint is getting that power — and the hydro still under construction — out to homes, farms and mineral-processing loads. President Évariste Ndayishimiye framed the PPP as a pillar of Vision 2040–2060.</p>
+        <blockquote class="quote mb-3">
+          “Electricity is the foundation of Burundi’s economic transformation and a key pillar of our Vision 2040–2060 ambitions. This partnership will expand opportunities for our people, strengthen our industries, and create conditions for investment, jobs and lasting prosperity.”
+          <cite>H.E. Évariste Ndayishimiye, President of the Republic of Burundi</cite>
+        </blockquote>
+        <blockquote class="quote mb-0">
+          “With Burundi’s installed generation capacity at approximately 183 MW, our focus must now be on ensuring that existing and future generation can be delivered to more homes, businesses and productive sectors across the country. Reliable electricity will power Burundi’s industries, enable local processing of critical minerals, and fuel sustainable economic growth.”
+          <cite>Hon. Dr Hassan Kibeya, Minister of Mineral Resources, Energy, Industry, Trade and Tourism</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- AREA -->
+    <div class="section-card card w-section" id="area">
+      <div class="card-body">
+        <h2>The area Weza has to electrify</h2>
+        <p>Burundi reorganised into five provinces in 2025. The PPP follows that map. The south and east are the least electrified half of a country that already has one of the lowest access rates in the world. World Bank / Compact figures put rural access at about <strong>1.8–2%</strong>, against <strong>72.5%</strong> in Bujumbura and <strong>42.6%</strong> in other urban areas. The National Energy Compact’s 2025 baseline is <strong>25.9% total access</strong> (8% on-grid, 17.9% off-grid) on about 202 MW of installed plant — a wider definition than Anzana’s ~15% on-grid figure.</p>
+
+        <figure class="mb-4">
+          <img src="../images/power/weza/concession-map.jpg" alt="Official map of Weza Power geographical area: orange Weza south and east, yellow REGIDESO north and centre, Lake Tanganyika in blue" class="hero-fig">
+          <figcaption class="fig-caption">Official working map photographed by AKEZA Burundi, 9 November 2026. Orange = Weza Power geographical area (principally Burunga and Buhumuza); yellow = REGIDESO (Bujumbura, Butanyerera, Gitega); green = national parks; purple = discharge hills; red lines = existing REGIDESO MV; diamonds = existing substations. Source: <a href="https://x.com/akezanet/status/2119790120018559430" target="_blank" rel="noopener">@akezanet</a>.</figcaption>
+        </figure>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="lane">
+              <div class="ln">Weza Power — south &amp; east</div>
+              <p class="mb-1"><strong>Burunga</strong> — former Bururi, Makamba, Rumonge, Rutana. Lakeshore at Rumonge, tea and collines inland, Nyakazu escarpment down onto the Kumoso / Moso plain.</p>
+              <p class="mb-0"><strong>Buhumuza</strong> — the east. Sparse existing MV, long last-mile runs to collines that have never had a grid pole.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="lane">
+              <div class="ln">REGIDESO — transmission + north &amp; centre</div>
+              <p class="mb-1"><strong>Bujumbura</strong> — capital, the one urban grid that already works at scale (~72.5% access).</p>
+              <p class="mb-0"><strong>Butanyerera</strong> (north) and <strong>Gitega</strong> (political centre). REGIDESO also remains the shipper on the national transmission network that Weza has to take power from.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mb-0">Weza is taking MV and LV down farmed <em>collines</em>, laterite roads and a southern lakeshore. Rural grid access has sat around 2%. The geometry is many customers per kilometre once a spine arrives, almost none before it does.</p>
+      </div>
+    </div>
+
+    <!-- COMPANY -->
+    <div class="section-card card w-section" id="company">
+      <div class="card-body">
+        <h2>How Weza came to be</h2>
+        <p><strong>Anzana Electric Group</strong> is a private utility developer that builds, owns and operates renewable generation and distribution grids in sub-Saharan Africa. MIGA’s December 2024 notice records it as formerly <strong>Virunga Power</strong>, established in 2011, incorporated in Mauritius, and backed by <strong>Gridworks Development Partners</strong> (British International Investment) plus private American investors. Founder and CEO is <strong>Brian Kelly</strong>. Gridworks put in <strong>US$50 million</strong> in April 2023 and is the largest shareholder.</p>
+        <p>Anzana’s Burundi foothold is generation, not distribution. Since 2018 it has invested through <strong>Songa Energy</strong>, one of the country’s first IPPs:</p>
+        <ul>
+          <li><strong>Upper Ruvyironza</strong> — 1.65 MW run-of-river, commissioned around April 2025.</li>
+          <li><strong>Upper Mulembwe</strong> — 9.0 MW run-of-river, commercial operation targeted 2027.</li>
+        </ul>
+        <p>TDB Group closed a <strong>US$35 million</strong> portfolio debt package for those two plants in February 2025, with ATIDI political-risk and payment cover. Combined they are meant to put more than 62 GWh a year of baseload hydro onto REGIDESO’s grid — in south-central Burundi, which is Weza territory. Songa remains a generation company. Weza is the distribution company that is supposed to take that energy the last mile.</p>
+        <p>The distribution PPP was built in public over three years:</p>
+        <div class="timeline-item"><span class="when">2011–2018.</span> Virunga Power / Anzana founded. Burundi entry in 2018 via Songa Energy hydro.</div>
+        <div class="timeline-item"><span class="when">April 2023.</span> Gridworks (BII) invests US$50 million in Anzana.</div>
+        <div class="timeline-item"><span class="when">December 2023.</span> Interim PPP with the Government of Burundi. World Bank country writing in January 2025 treats this as the start of the Weza pathway, with a ~45,000-household pilot in view.</div>
+        <div class="timeline-item"><span class="when">July 2024.</span> Weza Power SURL project agreement with the World Bank group of instruments that sit under ASCENT / Mission 300 preparation.</div>
+        <div class="timeline-item"><span class="when">15 October 2024.</span> DFC announces a <strong>US$3.1 million</strong> technical-assistance grant for a pilot of more than 40,000 new connections from 2025, with USTDA and USAID/Power Africa also named. DFC’s then-language was 12% → 70% access and up to 9 million people over seven years.</div>
+        <div class="timeline-item"><span class="when">19 December 2024.</span> MIGA issues a <strong>US$10.9 million</strong> breach-of-contract guarantee to Anzana (Mauritius) for the feasibility-phase equity, covering up to three years, with an IDA Private Sector Window first-loss layer. IFC is named as co-developer.</div>
+        <div class="timeline-item"><span class="when">11 February 2025.</span> TDB–Anzana financial close on Songa’s two hydro plants.</div>
+        <div class="timeline-item"><span class="when">5 June 2025.</span> AfDB / SEFA <strong>US$600,000</strong> grant to Weza under a regional PPP technical-assistance programme for transmission and distribution. AfDB still used the “nine million people” phrasing.</div>
+        <div class="timeline-item"><span class="when">September 2025.</span> Burundi National Energy Compact under Mission 300: 70% electricity access and 40% clean cooking by 2030; ~US$1.64 billion of identified investment, of which ~US$1.14 billion is meant to be private.</div>
+        <div class="timeline-item"><span class="when">Q1 2026 Compact tracker.</span> Full PPP signing was listed as delayed against a 31 December 2025 milestone.</div>
+        <div class="timeline-item mb-0"><span class="when">15 October 2026.</span> Decree n° 100/153 and the 25-year PPP signing in Bujumbura. Anzana’s published target is now 15% → more than 50% by 2030 and ~8 million people. AfDB SEFA environmental and social studies went out to EOI in November 2026 — the concession is signed; the build programme is starting.</div>
+        <div class="ok-box mb-0">
+          <strong>What changed in October 2026</strong> is the concession itself. Everything before that — DFC, MIGA, SEFA, the interim PPP, the Songa hydro — was preparation. The US$1.4 billion is the sum the partners now say they will mobilise against the signed contract. It is not a closed financing table.
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMISED -->
+    <div class="section-card card w-section" id="promised">
+      <div class="card-body">
+        <h2>What has been promised</h2>
+        <p>Anzana, Gridworks and the Government of Burundi have put the same operating numbers on the signed PPP:</p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+              <tr><th>Promise</th><th>Figure</th><th>Whose number</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Term</td><td>25 years</td><td>Anzana / decree</td></tr>
+              <tr><td>Capital to mobilise</td><td>US$1.4 billion blended, without increasing public debt</td><td>Anzana, 16 Oct 2026</td></tr>
+              <tr><td>Distribution lines</td><td>52,000 km new or upgraded</td><td>Anzana / Gridworks</td></tr>
+              <tr><td>New connections</td><td>More than 1.2 million households and businesses</td><td>Anzana</td></tr>
+              <tr><td>People reached</td><td>~8 million with first-time or improved access by 2030</td><td>Anzana / Gridworks</td></tr>
+              <tr><td>Access rate (company)</td><td>~15% today → more than 50% by 2030</td><td>Anzana, Gridworks</td></tr>
+              <tr><td>Access rate (US / Compact)</td><td>12% → 70% (DFC 2024; State Department 2026); Compact 70% from a 25.9% 2025 baseline that includes off-grid</td><td>DFC, US State Dept, Mission 300 Compact</td></tr>
+              <tr><td>Rural programme</td><td>~1,400 collines, principally Burunga and Buhumuza</td><td>Government / AKEZA</td></tr>
+              <tr><td>Jobs</td><td>&gt;2,000 direct; &gt;30,000 indirect</td><td>Anzana; no year plan published</td></tr>
+              <tr><td>Service quality</td><td>Fewer outages, stabler voltage, lower technical and commercial losses, modern metering and billing, better customer service</td><td>Ministry of Energy announcement</td></tr>
+              <tr><td>Tariffs</td><td>Performance obligations plus a commercially sustainable framework, intended to keep power affordable while giving investors a bankable path</td><td>Anzana / World Bank country manager</td></tr>
+              <tr><td>Pilot (pre-signing)</td><td>40,000+ connections from 2025 (DFC); ~45,000 rural households in the MIGA 2024 notice; Compact language later used 55,000 households in two years</td><td>DFC, MIGA, Compact — keep the three labelled</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert-box mb-0">
+          <strong>Two access stories, both real.</strong> Anzana’s 15% → 50% / 8 million is the number on the October 2026 press release. DFC’s 2024 grant notice and the State Department’s 2026 post used 12% → 70% and, earlier, 9 million people. The Compact’s 70% includes off-grid and a higher 2025 baseline. This page keeps all three. None of them is a connection already made.
+        </div>
+      </div>
+    </div>
+
+    <!-- PEOPLE -->
+    <div class="section-card card w-section" id="people">
+      <div class="card-body">
+        <h2>Who is involved</h2>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+              <tr><th>Party</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Republic of Burundi</strong> / Presidency</td><td>Grantor of the 25-year PPP. Decree n° 100/153 of 15 October 2026. President Évariste Ndayishimiye is the political principal (Vision 2040–2060).</td></tr>
+              <tr><td><strong>Hon. Dr Hassan Kibeya</strong></td><td>Minister of Mineral Resources, Energy, Industry, Trade and Tourism. Government signatory in the ceremony photograph. Publicly put installed generation at ~183 MW and tied the wires to critical-minerals processing.</td></tr>
+              <tr><td><strong>Weza Power</strong></td><td>Burundi project company / private distribution utility. Invests, builds, operates and maintains the concession network. Created and 100% owned by Anzana.</td></tr>
+              <tr><td><strong>Anzana Electric Group</strong> (formerly Virunga Power)</td><td>Sponsor. Mauritius-incorporated private utility group. Founder and CEO Brian Kelly, also CEO of Weza. Next named markets: Zambia and the DRC.</td></tr>
+              <tr><td><strong>Brian Kelly</strong></td><td>Founder/CEO of Anzana and Weza. Private American-investor side of the cap table. Signatory on the Burundi side of the private ledger.</td></tr>
+              <tr><td><strong>REGIDESO</strong></td><td>State water-and-electricity utility. Keeps national transmission and distribution in Bujumbura, Butanyerera and Gitega. Weza takes energy from REGIDESO’s transmission system.</td></tr>
+              <tr><td><strong>Songa Energy</strong></td><td>Anzana’s Burundi IPP. Upper Ruvyironza 1.65 MW (operating) and Upper Mulembwe 9 MW (COD 2027). Sister company, not the concessionaire.</td></tr>
+              <tr><td><strong>Gridworks</strong> (British International Investment)</td><td>Largest shareholder in Anzana after the April 2023 US$50 million ticket. CEO Chris Flavin welcomed the signing as a grid-connected last-mile model. BII is the UK’s DFI.</td></tr>
+              <tr><td><strong>IFC</strong></td><td>Co-developer of Weza. Named by Kelly at the signing and by MIGA as providing financing and expertise for the new utility.</td></tr>
+              <tr><td><strong>World Bank / IDA / ASCENT</strong></td><td>Mission 300 and ASCENT (Accelerating Sustainable and Clean Energy Access Transformation) are the concessional envelope. Country manager <strong>Babacar Sedikh Faye</strong> spoke at the announcement. IDA concessional lending is described in secondary write-ups as part of the stack.</td></tr>
+              <tr><td><strong>MIGA</strong></td><td>US$10.9 million breach-of-contract political-risk insurance (December 2024) on Anzana’s early equity, three-year tenor, IDA PSW first-loss. EVP Hiroshi Matano on the 2024 notice. This is feasibility-phase cover; a construction-phase guarantee is still to be written.</td></tr>
+              <tr><td><strong>African Development Bank / SEFA</strong></td><td>US$600,000 Sustainable Energy Fund for Africa grant (June 2025) for PPP development. SEFA E&amp;S studies EOI November 2026. AfDB is the other Mission 300 sponsor.</td></tr>
+              <tr><td><strong>DFC</strong></td><td>US$3.1 million technical-assistance grant, 15 October 2024. Then-VP Energy Erica Ehst. Pilot of 40,000+ connections. DFC is the US development finance corporation.</td></tr>
+              <tr><td><strong>USTDA, USAID / Power Africa, NORAD</strong></td><td>Early-stage bilateral partners named on the Anzana, MIGA and DFC notices. NORAD is Norway’s agency.</td></tr>
+              <tr><td><strong>TDB Group + ATIDI</strong></td><td>US$35 million Songa hydro debt (February 2025) and political-risk / payment guarantees. Generation stack, not the Weza Dx concession.</td></tr>
+              <tr><td><strong>US State Department, Bureau of African Affairs</strong></td><td>Called the PPP the largest investment in Burundi’s history and used the 12% → 70% figure. The signing is also being read as a US–Burundi critical-minerals / infrastructure signal.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src mb-0">FMO appears in some secondary round-ups of the DFI list. Anzana’s own partner list on the signing release does not name FMO, so it is left off the table until a primary notice does.</p>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="section-card card w-section" id="finance">
+      <div class="card-body">
+        <h2>Blended finance, still to be closed</h2>
+        <p>The US$1.4 billion is a <strong>mobilisation target</strong>. Anzana’s language is that private commercial capital and concessional funding will be stacked so the concession does not add to Burundi’s public debt. Named sources of that stack, as of the signing:</p>
+        <ul>
+          <li>World Bank ASCENT / Mission 300 concessional window, with IFC as co-developer</li>
+          <li>MIGA political-risk insurance (feasibility-phase US$10.9 million already issued)</li>
+          <li>African Development Bank / SEFA project-preparation grant</li>
+          <li>DFC technical assistance (already disbursable as a 2024 grant)</li>
+          <li>Gridworks / BII equity already in Anzana</li>
+          <li>USTDA, NORAD, and “other blended and climate-finance partners”</li>
+        </ul>
+        <p>Burundi’s Mission 300 Compact (September 2025) sketches a national energy investment need of about <strong>US$1.64 billion</strong>, of which about <strong>US$1.14 billion</strong> is meant to be private. The Weza PPP is the private-distribution piece of that compact. Compact Q1 2026 progress reporting had the PPP signing delayed past 31 December 2025; the October 2026 ceremony is the catch-up.</p>
+        <div class="insight-box mb-0">
+          <strong>What “without public debt” means here.</strong> The state is granting a concession and a set of tariff and performance obligations. The capital is supposed to sit on Weza / Anzana and on DFI / MIGA paper, not on a REGIDESO bond. Affordability then depends on the tariff path NER-style regulation actually allows, and on whether 52,000 km gets built at a connection cost the blended stack can bear. Those numbers are not in the signing release.
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERATION -->
+    <div class="section-card card w-section" id="generation">
+      <div class="card-body">
+        <h2>Generation next door — and what Weza is not</h2>
+        <p>Weza is a distribution company. Three generation facts sit next to it and are easy to mix up:</p>
+        <ol>
+          <li><strong>Songa Energy</strong> (Anzana) — 1.65 MW Upper Ruvyironza operating, 9 MW Upper Mulembwe to 2027, TDB-financed. South-central run-of-river, inside the Weza geography. This is Anzana’s original Burundi business.</li>
+          <li><strong>Public hydro</strong> — the World Bank / AfDB <strong>Jiji–Mulembwe</strong> 49.5 MW scheme is a separate state generation project. It is not Weza’s plant and it is not Songa’s Upper Mulembwe.</li>
+          <li><strong>The 183 MW</strong> Kibeya quoted at the signing is the national installed fleet REGIDESO already has to ship. Compact documents have used ~202 MW. Either way the country’s problem is no longer only megawatts; it is kilometres of MV and LV.</li>
+        </ol>
+        <p class="mb-0">Anzana says the same integrated-platform model — generation plus distribution, commercially financed — is what it is taking to Zambia and the DRC. Burundi is the first national-scale distribution concession of that model.</p>
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="section-card card w-section" id="sources">
+      <div class="card-body">
+        <h2>Sources</h2>
+        <ul class="src mb-3">
+          <li>Anzana Electric Group, “Government of Burundi and Anzana’s Weza Power Sign a U.S. $1.4 Billion Public-Private Partnership…”, 16 October 2026. <a href="https://www.anzana.com/news-updates/government-of-burundi-and-anzanas-weza-power-sign-a-us-14-billion-public-private-partnership-to-accelerate-national-electrificationnbsp" target="_blank" rel="noopener">anzana.com</a></li>
+          <li>Alliance for Renewable Electrification member reprint, 19 October 2026. <a href="https://renewelec.org/government-of-burundi-anzanas-weza-power-sign-a-usd-1-4-billion-public-private-partnership-to-accelerate-national-electrification/" target="_blank" rel="noopener">renewelec.org</a></li>
+          <li>Gridworks, “Gridworks welcomes historic US$1.4 billion Burundi electrification partnership”, 16 October 2026. <a href="https://gridworkspartners.com/news/gridworks-welcomes-historic-us1-4-billion-burundi-electrification-partnership/" target="_blank" rel="noopener">gridworkspartners.com</a></li>
+          <li>Présidence du Burundi, Décret n° 100/153 du 15 octobre 2026 (PPP Weza Power, Burunga and Buhumuza). <a href="https://presidence.gov.bi/2026/10/decret-nioo-153-du-15-octobre-2026-portant-approbation-du-contrat-de-partenariat-public-prive-entre-la-republique-du-burundi-et-la-societe-de-projet-weza-power-pour-la-mise-en-oeuvre-dun-prog/" target="_blank" rel="noopener">presidence.gov.bi</a></li>
+          <li>Energy News Africa, 18 October 2026 report. <a href="https://energynewsafrica.com/burundi-government-weza-power-sign-1-4-billion-partnership-to-expand-electricity-access/" target="_blank" rel="noopener">energynewsafrica.com</a></li>
+          <li>AKEZA Burundi, geographic-area map, 9 November 2026. <a href="https://x.com/akezanet/status/2119790120018559430" target="_blank" rel="noopener">@akezanet</a></li>
+          <li>DFC, “$3.1 Million Grant for Weza Power…”, 15 October 2024. <a href="https://www.dfc.gov/media/press-releases/dfc-announces-31-million-grant-weza-power-expand-electricity-access-and" target="_blank" rel="noopener">dfc.gov</a></li>
+          <li>MIGA, “Guarantee to Support Rural Electrification in Burundi”, 19 December 2024. <a href="https://www.miga.org/press-release/miga-guarantee-support-rural-electrification-burundi" target="_blank" rel="noopener">miga.org</a></li>
+          <li>AfDB, “Anzana Electric and African Development Bank… $600,000 Grant to Weza Power”, 5 June 2025. <a href="https://www.afdb.org/en/news-and-events/press-releases/anzana-electric-and-african-development-bank-power-burundis-energy-future-600000-grant-weza-power-84391" target="_blank" rel="noopener">afdb.org</a></li>
+          <li>Anzana / TDB, Songa Energy US$35 million close, 11 February 2025. <a href="https://www.anzana.com/news-updates/tdb-and-anzana-electric" target="_blank" rel="noopener">anzana.com</a></li>
+          <li>World Bank, Burundi National Energy Compact (Mission 300), September 2025. <a href="https://thedocs.worldbank.org/en/doc/e5a1420b6d05ee10b7c6a5c9e5f694e7-0010012025/original/Burundi-National-Energy-Compact-Mission-300.pdf" target="_blank" rel="noopener">thedocs.worldbank.org</a></li>
+          <li>Burundi Times, 17 October 2026 (1,400 collines; signed 15 October, announced 16 October). <a href="https://www.burunditimes.com/burundi-signs-1-4-billion-power-deal-to-expand-electricity-access/" target="_blank" rel="noopener">burunditimes.com</a></li>
+        </ul>
+        <p class="small text-muted mb-0">As at 17 November 2026. The concession map is AKEZA’s photograph of the official geographic-area drawing. Local copy: <code>images/power/weza/concession-map.jpg</code>.</p>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="lcot.html" class="btn btn-outline-success btn-sm">LCOT (World Bank)</a>
+      <a href="wheeling.html" class="btn btn-outline-success btn-sm">Wheeling</a>
+      <a href="composite-core-rod-pultrusion.html" class="btn btn-outline-success btn-sm">Lines · composite core</a>
+      <a href="africa-continental-master-plan.html" class="btn btn-outline-success btn-sm">Africa Continental Master Plan</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+</body>
+</html>

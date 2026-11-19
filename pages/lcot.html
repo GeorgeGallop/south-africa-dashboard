@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCOT • Levelized Cost of Transmission • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 24%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .fix-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .warn-box {
+      background: #fdecea;
+      border-left: 4px solid #c62828;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.22rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-lcot { border-left: 8px solid #007A4D; }
+    .res-capex { border-left: 8px solid #002395; }
+    .res-energy { border-left: 8px solid #f9a825; }
+    .res-test { border-left: 8px solid #00b3b8; }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; }
+    .sym { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .tornado { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.8rem; }
+    .tornado .lab { width: 88px; font-weight: 700; }
+    .tornado .bar { flex: 1; height: 14px; background: #eef3f0; border: 1px solid #212529; position: relative; }
+    .tornado .bar i { position: absolute; top: 0; bottom: 0; background: #007A4D; }
+    .preset-btn { font-size: 0.78rem; font-weight: 700; }
+    .in-chip, .out-chip {
+      display: inline-block; width: 10px; height: 10px; border: 1px solid #212529; margin-right: 4px; vertical-align: middle;
+    }
+    .in-chip { background: #fff3b0; }
+    .out-chip { background: #b8f4e8; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="wheeling.html" class="btn btn-light btn-sm">Wheeling</a>
+        <a href="http://127.0.0.1:3100/pages/transmission.html?view=lcot" class="btn btn-light btn-sm" target="_blank" rel="noopener">Open the LCOT sheet</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · LCOT</p>
+    <h1 class="display-6 fw-bold text-sa-green">Levelized Cost of Transmission</h1>
+    <p class="lead">The World Bank’s way of turning a line’s capital cost into a cost per kilowatt-hour moved. Dollars per kilometre hide utilisation, financing and lifetime. LCOT puts those on the same page so a 400 kV corridor and a 220 kV spur can be compared on the service they actually deliver.</p>
+    <p class="mb-4">
+      <span class="status-badge status-approved">ESMAP 2026</span>
+      <span class="status-badge status-open ms-1">Live in SAWEM Power Flow</span>
+      <span class="status-badge status-consolidation ms-1">Reference, not a tariff</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>April 2026 report; dashboard sheet live</td></tr>
+        <tr><th>What it is</th><td>A cost-efficiency metric. Total discounted cost of building and operating a transmission line, divided by the energy the line is assumed to carry. Reported in US$ / kWh (and US$ / MWh). Same idea as LCOE, applied to wires rather than plant.</td></tr>
+        <tr><th>Source</th><td>ESMAP, <em>Understanding the Cost of Transmission Infrastructure — Insights from World Bank Group-Financed Transmission Projects</em> (April 2026). 74 World Bank Group projects, ~US$ 21 billion of investment, mined from 469 energy projects.</td></tr>
+        <tr><th>The formula</th><td>Equation 4.1: annualise (CAPEX + one year of O&amp;M) with a capital recovery factor, then divide by <span class="sym">K × UF × 8 760</span> MWh. Equation 4.2 is the wheeling test: distant generation + LCOT must beat local generation.</td></tr>
+        <tr><th>Headline finding</th><td>Utilisation dominates. Dropping UF from 0.8 to 0.25 roughly triples LCOT. Higher voltage usually raises US$ / km and lowers US$ / kWh, because more energy rides the same corridor.</td></tr>
+        <tr><th>Eastern &amp; Southern Africa 400 kV</th><td>Table 4.3 unit investment cost US$ 0.366 million / km. On a 250 km line, 1 000 MW, UF 0.5, 6% discount, 40-year life, 3% O&amp;M, LCOT is about <strong>US$ 0.0014 / kWh</strong> (US$ 1.43 / MWh).</td></tr>
+        <tr><th>The live model</th><td>SAWEM Power Flow → Simulation → LCOT. Yellow cells are inputs. Green cells are Equation 4.1. Presets load the ESA 400 kV case, the Cameroon–Chad Table 4.2 case, and the Table 4.4 sensitivity base.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="transmission-system-basics.html">Transmission system basics</a> ·
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a> ·
+          <a href="TDP2025.html">TDP 2025</a> ·
+          <a href="itipp.html">ITIPP</a> ·
+          <a href="ntcsa.html">NTCSA</a> ·
+          <a href="lcoe.html">LCOE</a> ·
+          <a href="take-or-pay.html">Take or Pay vs As Produced</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#what">What LCOT is</a> ·
+        <a href="#says">What the report says</a> ·
+        <a href="#eq41">Equation 4.1</a> ·
+        <a href="#eq42">Equation 4.2 and Cameroon–Chad</a> ·
+        <a href="#table43">Table 4.3 benchmarks</a> ·
+        <a href="#sensitivity">What moves the number</a> ·
+        <a href="#use">How to use the model</a> ·
+        <a href="#calc">Worked calculator</a> ·
+        <a href="#not">What it is not</a> ·
+        <a href="#sa">South Africa</a>
+      </div>
+    </div>
+
+    <section id="what" class="w-section">
+      <h2>What LCOT is</h2>
+      <p>A transmission line is usually quoted in US$ million per kilometre. That number is useful for a bill of quantities. It is a poor way to judge whether the line is worth building. A cheap 220 kV circuit that sits half-empty can cost more per kilowatt-hour than an expensive 400 kV or 765 kV corridor that actually moves power.</p>
+      <p>LCOT is the World Bank’s answer to that. It takes capital cost, annual operations and maintenance, the discount rate, the asset life, the transfer capacity and a utilisation factor, and reports one figure: the cost of moving one kilowatt-hour along that line. The report is explicit that this is a <strong>cost-efficiency metric</strong>, not a regulated wheeling tariff. It is meant to sit at the front of a cost-benefit analysis (Gorman 2019) so the preferred technical option is costed before the broader benefits — reliability, congestion relief, renewable integration — are layered on.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Use 1</div>
+            <div class="lv">Wheeling proxy</div>
+            <p>Where official or regulated wheeling charges are missing, unreliable or inconsistent, LCOT is a starting number for a conversation with the TSO. It is not the tariff.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Use 2</div>
+            <div class="lv">Project benchmark</div>
+            <p>Run the same formula on a new corridor and on the 74-project database. Outliers show up. A line that is cheap per kilometre can still be expensive per kWh if utilisation is low.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Use 3</div>
+            <div class="lv">Design comparison</div>
+            <p>Voltage, conductor, route length, financing and utilisation can be swapped on one sheet. The preferred technical solution then feeds the CBA instead of an over- or under-costed guess.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The report’s core claim: US$ per kilometre does not capture the interdependency of CAPEX, OPEX, discount rate and energy transported. Moving the unit to US$ per kWh is how you stop penalising larger, higher-voltage systems for being large.
+      </div>
+    </section>
+
+    <section id="says" class="w-section">
+      <h2>What the report says</h2>
+      <p>The paper is a technical report from ESMAP (Energy Sector Management Assistance Program), led by Anders Pedersen and Yi Wu, published April 2026. It builds a Transmission Cost Database from World Bank Group–financed projects between 2000 and 2024, then uses that database to introduce LCOT.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>The database</h3>
+            <p class="small mb-0">74 projects with usable cost data, screened from 469 energy projects. About US$ 21 billion of total investment and more than US$ 13 billion of World Bank Group lending. CAPEX, O&amp;M rates, discount rates, delays and regional variation sit in one table. World Bank projects in the sample typically come in 1.56 to 4.35 times below the developed-market unit-cost benchmarks the authors compiled. O&amp;M is usually 2–3% of capital. Discount rates cluster at 6–12%, consistent with concessional finance. Nearly 70% of projects were delayed, mostly by procurement or land, and about half still closed below the original estimate.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Africa in the sample</h3>
+            <p class="small mb-0">In the raw US$ / km data, Eastern and Southern Africa sits on the high side and Western and Central Africa on the low side. LCOT compresses that regional scatter once voltage and utilisation are in the denominator. For 400 kV, Table 4.3 gives a World Bank average UIC of US$ 0.342 million / km, Eastern and Southern Africa 0.366, and Western and Central Africa 0.382. On a 250 km, UF 0.5, 6% case those three all land at about US$ 0.001–0.002 / kWh — the kilometre ranking and the kilowatt-hour ranking are not the same list.</p>
+          </div>
+        </div>
+      </div>
+      <p>Chapter 4 then does three things with the formula: uses it as a wheeling-charge reference on the Cameroon–Chad interconnector (Table 4.2), simulates LCOT for the 74 projects at two discount rates and three utilisation factors (Table 4.3), and runs a one-at-a-time sensitivity around a 400 kV-ish base case (Table 4.4 / Figure 4.3). The closing chapter is a plea for a standing cost database, standardised reporting, and — later — AI-assisted extraction. The authors treat LCOT as an initial, complementary tool, not a replacement for a full CBA.</p>
+    </section>
+
+    <section id="eq41" class="w-section">
+      <h2>Equation 4.1</h2>
+      <p>The report prints the formula as Equation 4.1. The SAWEM sheet uses the same algebra:</p>
+      <div class="formula mb-3">LCOT  =  [(CAPEX + O&amp;M) × CRF]  ÷  (K × UF × 8 760)
+
+CRF    =  r  /  [1 − (1 + r)<sup>−n</sup>]
+       =  r (1 + r)<sup>n</sup>  /  [(1 + r)<sup>n</sup> − 1]
+
+O&amp;M    =  (O&amp;M rate) × CAPEX     (one year of operating cost, not a present value)
+Energy =  K × UF × 8 760         (MWh in a typical year)</div>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th>Symbol</th><th>Meaning</th><th>Typical World Bank assumption</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="sym">CAPEX</td><td>Capital cost of the line (and, if you add them, substations and resettlement)</td><td>UIC × route km, then terrain / access / altitude / circuit multipliers</td></tr>
+            <tr><td class="sym">UIC</td><td>Unit investment cost</td><td>Table 4.3: 220 kV 0.293, 330 kV 0.374, 400 kV 0.342, 500 kV 0.522 US$ million / km (World Bank average)</td></tr>
+            <tr><td class="sym">O&amp;M</td><td>One year’s operations and maintenance</td><td>3% of CAPEX in Table 4.3; 2% in the Cameroon–Chad case</td></tr>
+            <tr><td class="sym">r</td><td>Discount rate</td><td>6% and 10% in Table 4.3; 8% in the Table 4.4 base</td></tr>
+            <tr><td class="sym">n</td><td>Asset lifetime</td><td>40 years in Table 4.3; 35 years in Table 4.2</td></tr>
+            <tr><td class="sym">K</td><td>Incremental transfer capacity (MW)</td><td>220 kV 300 MW, 330 kV 600, 400 kV 1 000, 500 kV 1 200. 765 kV is not in Table 4.3; the sheet uses 2 000 MW and US$ 0.70 million / km as a placeholder.</td></tr>
+            <tr><td class="sym">UF</td><td>Utilisation factor — fraction of <span class="sym">K × 8 760</span> actually moved</td><td>0.25 / 0.5 / 0.8 scenarios. Driven mainly by the generation that uses the line, then by outages and congestion.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Units in the live sheet: CAPEX is in US$ million, energy is in MWh, so</p>
+      <div class="formula mb-3">LCOT (US$ / kWh)  =  annualised cost (US$ million / year) × 1 000  /  energy (MWh)
+LCOT (US$ / MWh)  =  LCOT (US$ / kWh) × 1 000</div>
+      <div class="warn-box mb-3">
+        Equation 4.1 annualises <em>CAPEX plus one year of O&amp;M</em> as a lump. Textbook LCOE annualises CAPEX and then adds the O&amp;M stream each year (or takes the present value of both). The sheet computes both. The gap is the World Bank simplification, not a bug. Line losses (% / km) are also left out of Equation 4.1 on purpose.
+      </div>
+      <p class="mb-0">CAPEX itself is not a single cell. The sheet builds it from UIC × km, splits that into towers, conductors, insulators, foundations, ROW, labour, engineering and contingency (the Table 2.2 cost-share idea), then lets you add substations and resettlement and apply terrain / access / altitude / double-circuit multipliers. For a first pass you can ignore the share split — if the shares sum to 1, the line total equals UIC × km.</p>
+    </section>
+
+    <section id="eq42" class="w-section">
+      <h2>Equation 4.2 and the Cameroon–Chad case</h2>
+      <p>A line between a cheap export region and an expensive import region is justified, in this reduced model, when the delivered cost of the imported power beats local generation:</p>
+      <div class="formula mb-3">GCD  +  LCOT  &lt;  GCL
+
+GCD  =  distant generation cost (US$ / kWh)
+GCL  =  local generation cost (US$ / kWh)</div>
+      <p>That is Hogan’s two-region picture (Figure 4.1 in the report), not a full market model. Tariffs in the real world diverge from LCOT because of policy, cross-subsidy and congestion pricing. The report still uses it as a screen.</p>
+      <p>The worked example is the Cameroon–Chad Power Interconnection (World Bank P168185). Cameroon’s average tariff was about US$ 0.13 / kWh. Chad’s generation was about US$ 0.24 / kWh, with a target of US$ 0.19 / kWh after converting most diesel plant to HFO. The PAD used a wheeling charge of US$ 0.02 / kWh. Running Equation 4.1 on the project’s own numbers (517 km of the 805 km line, US$ 0.35 million / km, 6%, 2% O&amp;M, 35 years, 220/230 kV, 300 MW) gives:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th>Utilisation</th><th>LCOT (US$ / kWh)</th><th>GCD + LCOT vs GCL 0.19</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>UF 0.25</td><td>0.020</td><td>0.13 + 0.020 = 0.150 — still under 0.19</td></tr>
+            <tr><td>UF 0.50</td><td>0.010</td><td>0.140</td></tr>
+            <tr><td>UF 0.80</td><td>0.006</td><td>0.136</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">That band (US$ 0.006–0.020 / kWh) sits on top of the US$ 0.02 wheeling charge used in the PAD. The report treats that as confirmation that LCOT is a usable first proxy when the regulator has not yet published a wheeling tariff.</p>
+    </section>
+
+    <section id="table43" class="w-section">
+      <h2>Table 4.3 — the 74-project benchmark</h2>
+      <p>Table 4.3 holds O&amp;M at 3% and life at 40 years, varies voltage, region, length (250 / 500 km), discount rate (6 / 10%) and utilisation (0.25 / 0.5 / 0.8). Line losses are excluded. A slice of the numbers that matter here:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Band</th>
+              <th>K (MW)</th>
+              <th>UIC (US$ m / km)</th>
+              <th>250 km, r 6%, UF 0.5</th>
+              <th>250 km, r 6%, UF 0.25</th>
+              <th>500 km, r 10%, UF 0.25</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>WB average 220/230 kV</td><td>300</td><td>0.293</td><td>0.004</td><td>0.008</td><td>0.023</td></tr>
+            <tr><td>WB average 330 kV</td><td>600</td><td>0.374</td><td>0.002</td><td>0.005</td><td>0.015</td></tr>
+            <tr><td>WB average 400 kV</td><td>1 000</td><td>0.342</td><td>0.001</td><td>0.003</td><td>0.008</td></tr>
+            <tr><td>WB average 500 kV</td><td>1 200</td><td>0.522</td><td>0.002</td><td>0.003</td><td>0.010</td></tr>
+            <tr class="table-success"><td>Eastern &amp; Southern Africa 400 kV</td><td>1 000</td><td>0.366</td><td>0.001</td><td>0.003</td><td>0.009</td></tr>
+            <tr><td>Eastern &amp; Southern Africa 220 kV</td><td>300</td><td>0.335</td><td>0.004</td><td>0.009</td><td>0.027</td></tr>
+            <tr><td>Western &amp; Central Africa 400 kV</td><td>1 000</td><td>0.382</td><td>0.001</td><td>0.003</td><td>0.009</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">Values are US$ / kWh as printed in Table 4.3 (three decimal places). The live sheet keeps four decimals — ESA 400 kV, 250 km, UF 0.5, r 6% comes out at 0.0014, which the table rounds to 0.001.</p>
+      <div class="key-fact mb-0">
+        Three things the table is trying to teach. (1) Utilisation is the largest lever: 0.25 versus 0.8 roughly triples LCOT. (2) Higher voltage raises equipment cost and usually <em>lowers</em> LCOT, because more megawatt-hours ride the line. (3) A higher discount rate raises LCOT, and that effect shrinks as energy throughput rises.
+      </div>
+    </section>
+
+    <section id="sensitivity" class="w-section">
+      <h2>What moves the number</h2>
+      <p>Table 4.4 starts from a base case of UIC 0.30, 300 km, 3% O&amp;M, r 8%, n 40, K 800 MW, UF 0.5 — LCOT about US$ 0.002 / kWh — and walks each input ±25%. Figure 4.3 is a tornado chart. Ranked by impact:</p>
+      <div class="w-card mb-3">
+        <div class="tornado"><span class="lab">K / UF</span><div class="bar"><i style="left:18%; width:64%;"></i></div><span>−33% / +20%</span></div>
+        <div class="tornado"><span class="lab">UIC / km</span><div class="bar"><i style="left:28%; width:44%;"></i></div><span>±25%</span></div>
+        <div class="tornado"><span class="lab">Discount r</span><div class="bar"><i style="left:32%; width:36%;"></i></div><span>±21–22%</span></div>
+        <div class="tornado"><span class="lab">Lifetime n</span><div class="bar"><i style="left:42%; width:16%;"></i></div><span>−6% / +3%</span></div>
+        <div class="tornado"><span class="lab">O&amp;M rate</span><div class="bar"><i style="left:47%; width:6%;"></i></div><span>~0</span></div>
+        <p class="small mb-0 mt-2">K and UF move together in the tornado because they are the energy term. A 25% cut in utilisation raises LCOT by about 20%; a 25% increase cuts it by about 33%. O&amp;M barely registers in the formula — it still matters because it changes availability, which changes UF.</p>
+      </div>
+      <p>That ranking is why the report keeps pointing at power-flow studies, voltage choice, and grid-enhancing technologies. <a href="dynamic-line-rating.html">Dynamic line rating</a> is named in §4.3 as a way to raise utilisation of an existing corridor rather than building another one. Advanced conductors, compact designs, modular construction, guyed masts (Box 4.1, 25–40% structure-cost reduction in the right terrain) and corridor sharing are the other optimisation groups in Table 4.5.</p>
+    </section>
+
+    <section id="use" class="w-section">
+      <h2>How to use the model</h2>
+      <p>The live workbook is the Simulation-tab sheet in SAWEM Power Flow. It is Equation 4.1 laid out as an Excel-style grid: yellow cells you type, green cells that recompute. Open it from this dashboard with the button above, or go to Simulation Dashboard → Transmission → Simulation → LCOT.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Colour key</h3>
+            <p class="small mb-1"><span class="in-chip"></span> <strong>Yellow</strong> — input. Project name, voltage, km, UIC, shares, multipliers, r, n, O&amp;M rate, K, UF, GCD, GCL, FX.</p>
+            <p class="small mb-0"><span class="out-chip"></span> <strong>Green</strong> — formula. CAPEX build-up, CRF, energy, LCOT, Equation 4.2, the UF × r sensitivity grid, and the textbook-LCOE cross-check.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Presets on the sheet</h3>
+            <p class="small mb-1"><strong>WB ESA 400 kV · 250 km</strong> — Eastern &amp; Southern Africa Table 4.3. This is the default.</p>
+            <p class="small mb-1"><strong>Cameroon–Chad Table 4.2</strong> — 517 km, 225 kV, UF 0.25, 2% O&amp;M, 35 years.</p>
+            <p class="small mb-0"><strong>Table 4.4 base</strong> — the sensitivity case (UIC 0.30, 300 km, r 8%, K 800 MW).</p>
+          </div>
+        </div>
+      </div>
+      <ol class="mb-3">
+        <li class="mb-2"><span class="step-n">1</span> <strong>Pick a preset or load a line.</strong> “Load a line from the case” copies name, voltage, circuits, km and bus names from the open Power Flow case, then fills UIC and K from the Table 4.3 voltage band. If the case has no length, the button tells you.</li>
+        <li class="mb-2"><span class="step-n">2</span> <strong>Set the energy term honestly.</strong> K is not nameplate of the sending plant; it is the incremental transfer the line can actually deliver. UF is the fraction of that you expect to use. For a Cape wind corridor that is constrained, start at 0.25 and 0.5 rather than 0.8. This is the cell that changes the answer.</li>
+        <li class="mb-2"><span class="step-n">3</span> <strong>Override UIC if you have a better number.</strong> Row 14 looks up the World Bank average for the kV. Row 16 is the applied UIC — ESA 400 kV is 0.366, not the 0.342 average. NTCSA contractor prices, an ITIPP bid or a TDP unit cost belong in row 16.</li>
+        <li class="mb-2"><span class="step-n">4</span> <strong>Decide what sits in CAPEX.</strong> Substations and resettlement start at zero so a pure line comparison stays a pure line comparison. Add them when you are costing a project, not a kilometre of conductor. Terrain, access, altitude and double-circuit are multipliers on the total (1.00 = no change). Fichtner’s rule of thumb in the sheet: a double circuit is about 1.5× a single, not 2×.</li>
+        <li class="mb-2"><span class="step-n">5</span> <strong>Read the KPIs, then the test.</strong> The green LCOT cell (B68) is US$ / kWh. Next to it: US$ / MWh, ¢ / kWh, and ZAR / kWh at the FX in B86. Equation 4.2 is a pass/fail: GCD + LCOT versus GCL. For a South African screen, GCD is the sending-region generation cost (REIPPPP bid, coal station short-run cost, hydro import) and GCL is the alternative at the receiving end.</li>
+        <li class="mb-2"><span class="step-n">6</span> <strong>Use the sensitivity grid before you argue the point estimate.</strong> Section 10 of the sheet recomputes LCOT at r = 6% and 10% across UF 0.25 / 0.5 / 0.8 on your current CAPEX. If the project only works at UF 0.8 and 6% money, it does not work.</li>
+        <li class="mb-0"><span class="step-n">7</span> <strong>Do not paste LCOT into a NERSA filing as a wheeling tariff.</strong> South African use-of-system is a regulated R/kVA (and related) charge. LCOT is a project screen and a cross-border conversation starter. The <a href="wheeling.html">wheeling</a> page is the tariff. This page is the cost of the wire.</li>
+      </ol>
+      <div class="fix-box mb-0">
+        A practical sequence for a TDP / ITIPP corridor: load the planned line from the case → put the NTCSA or bid UIC in row 16 → set K from the power-flow transfer limit, not the conductor rating → run UF at 0.25, 0.5 and 0.8 → add terminal stations → only then look at Equation 4.2 against the generation the line is supposed to displace.
+      </div>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>Worked calculator — Equation 4.1 on this page</h2>
+      <p>Same algebra as the sheet. Yellow-style inputs, World Bank presets, Equation 4.2 on the right. Change a cell and the KPIs follow. This is the screening model; the sheet is the full workbook (CAPEX shares, multipliers, LCOE cross-check).</p>
+      <div class="calc-panel mb-3">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="calc-label mb-0 align-self-center">Presets</span>
+          <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-preset="esa400">ESA 400 kV · 250 km</button>
+          <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-preset="chad">Cameroon–Chad Table 4.2</button>
+          <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-preset="base44">Table 4.4 base</button>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Unit investment cost</div>
+            <input type="number" class="form-control form-control-sm" id="cUic" value="0.366" step="0.001" min="0">
+            <div class="calc-unit">US$ million / km</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Route length</div>
+            <input type="number" class="form-control form-control-sm" id="cKm" value="250" step="1" min="1">
+            <div class="calc-unit">km</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Transfer capacity K</div>
+            <input type="number" class="form-control form-control-sm" id="cK" value="1000" step="50" min="1">
+            <div class="calc-unit">MW</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Utilisation UF</div>
+            <input type="number" class="form-control form-control-sm" id="cUf" value="0.5" step="0.05" min="0.05" max="1">
+            <div class="calc-unit">fraction of K × 8 760</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Discount rate r</div>
+            <input type="number" class="form-control form-control-sm" id="cR" value="0.06" step="0.01" min="0.001" max="0.3">
+            <div class="calc-unit">fraction / year</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Lifetime n</div>
+            <input type="number" class="form-control form-control-sm" id="cN" value="40" step="1" min="1">
+            <div class="calc-unit">years</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">O&amp;M rate</div>
+            <input type="number" class="form-control form-control-sm" id="cOm" value="0.03" step="0.005" min="0">
+            <div class="calc-unit">fraction of CAPEX / year</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Extra CAPEX (stations, etc.)</div>
+            <input type="number" class="form-control form-control-sm" id="cExtra" value="0" step="1" min="0">
+            <div class="calc-unit">US$ million</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Distant generation GCD</div>
+            <input type="number" class="form-control form-control-sm" id="cGcd" value="0.13" step="0.01" min="0">
+            <div class="calc-unit">US$ / kWh</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Local generation GCL</div>
+            <input type="number" class="form-control form-control-sm" id="cGcl" value="0.19" step="0.01" min="0">
+            <div class="calc-unit">US$ / kWh</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">USD / ZAR</div>
+            <input type="number" class="form-control form-control-sm" id="cFx" value="18" step="0.1" min="1">
+            <div class="calc-unit">display only</div>
+          </div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-lcot">
+              <div class="rl">LCOT</div>
+              <div class="rv" id="rLcot">—</div>
+              <div class="rn" id="rLcotNote">US$ / kWh · Equation 4.1</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-capex">
+              <div class="rl">CAPEX</div>
+              <div class="rv" id="rCapex">—</div>
+              <div class="rn" id="rCapexNote">US$ million</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-energy">
+              <div class="rl">Energy</div>
+              <div class="rv" id="rEnergy">—</div>
+              <div class="rn" id="rEnergyNote">GWh / year</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-test">
+              <div class="rl">Equation 4.2</div>
+              <div class="rv" id="rTest">—</div>
+              <div class="rn" id="rTestNote">GCD + LCOT vs GCL</div>
+            </div>
+          </div>
+        </div>
+        <p class="src-note mb-0 mt-3" id="rDetail"></p>
+      </div>
+    </section>
+
+    <section id="not" class="w-section">
+      <h2>What it is not</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a wheeling tariff</h3>
+            <p class="small mb-0">Footnote 11 of the report says this in one sentence. LCOT is a cost metric. A regulated wheeling or use-of-system charge is a policy instrument. They can be close, as in Cameroon–Chad. They can also diverge because of customer-class subsidies, postage-stamp tariffs, or congestion pricing. South Africa’s live rules are on the <a href="wheeling.html">wheeling</a> page.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a CBA</h3>
+            <p class="small mb-0">LCOT costs the preferred technical option. Reliability, reduced losses, renewable integration, price convergence and energy security sit outside the formula. The report’s own warning: in mature systems built for peak and reliability rather than average throughput, cost per unit understates the value of the asset. Use it to stop over-costing the line, then do the CBA.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a loss model</h3>
+            <p class="small mb-0">I²R losses as a percent per kilometre are excluded. So are reactive compensation, spare bays, and most station costs unless you type them in. A long 400 kV Cape–Gauteng transfer will look cheaper on LCOT than it is once losses and substations are in.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a point estimate you can take to the bank</h3>
+            <p class="small mb-0">Figure 4.2 shows a fourfold spread inside a single voltage-and-region bucket. The authors tell you to work with ranges. If a corridor only clears Equation 4.2 at UF 0.8 and concessional 6% money, say that, rather than quoting 0.0014 US$ / kWh as a fact about the grid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>What it means in South Africa</h2>
+      <p>NTCSA is building on the order of 14 000 km of new high-voltage line this decade (<a href="TDP2025.html">TDP 2025–2034</a>), with <a href="itipp.html">ITIPP</a> as the private-capital door. The planning argument is almost always US$ or R per kilometre, plus a megawatt of connection capacity. LCOT asks a different question: once the line is up, how many kilowatt-hours actually ride it, and what did those kilowatt-hours cost?</p>
+      <ul>
+        <li><strong>Cape corridors.</strong> Wind and solar sit behind a congestion cap. A 400 kV line with a World Bank ESA UIC of 0.366 looks cheap per kWh at UF 0.5 and expensive at UF 0.25. That is the same utilisation problem as <a href="curtailment.html">curtailment</a> and <a href="take-or-pay.html">take-or-pay versus as-produced</a>. Raising UF — more generation that can actually be dispatched, or <a href="dynamic-line-rating.html">dynamic line rating</a> on the existing wire — moves LCOT more than shaving 10% off tower steel.</li>
+        <li><strong>Voltage choice.</strong> Table 4.3’s lesson for NTCSA is that 400 kV and 765 kV will look dear on a per-kilometre bid sheet and cheap on LCOT if the transfer materialises. A 132/220 kV collector that never fills is the expensive option in US$ / kWh terms.</li>
+        <li><strong>ITIPP availability payments.</strong> A private transmission bid is an availability payment, not an LCOT. You can still use Equation 4.1 on the bid CAPEX and an agreed UF to see whether the public is buying a cheap wire or a cheap service. If the payment is for availability and the line is empty, LCOT at UF 0.25 is the number to put next to the bid.</li>
+        <li><strong>Cross-border SAPP.</strong> Equation 4.2 is built for this: Mozambique / Zambia / Namibia hydro or gas into South Africa, or South African surplus into a neighbour. GCD is the sending-country generation cost, LCOT is the interconnector, GCL is Eskom / SAWEM avoided cost at the receiving node. The Cameroon–Chad arithmetic is the template.</li>
+        <li><strong>Wheeling versus LCOT.</strong> A bilateral wheeling deal pays NERSA / Eskom use-of-system. LCOT is a check on whether that path is even in the right order of magnitude. If LCOT on the corridor is US$ 2 / MWh and the stacked UoS is many times that, the gap is policy, not physics.</li>
+      </ul>
+      <p class="src-note mb-0">Source: ESMAP, <em>Understanding the Cost of Transmission Infrastructure — Insights from World Bank Group-Financed Transmission Projects</em>, April 2026, CC BY 3.0 IGO. Local copy: <a href="../data/power/ESMAP-Understanding-the-Cost-of-Transmission-Infrastructure-2026.pdf">data/power</a>. Canonical URL: <a href="https://documents1.worldbank.org/curated/en/099040926152055780/pdf/P506480-a2f4b5e4-cca9-437b-b33d-38293adae0e7.pdf" target="_blank" rel="noopener">documents1.worldbank.org</a>. The live workbook is <code>simulation-dashboard/js/powerflow-lcot.js</code>, opened from Transmission → Simulation → LCOT. Equation 4.1 / 4.2, Tables 4.2–4.4 and Figure 4.3 are paraphrased from that report. UIC, K and LCOT figures are the report’s, not NTCSA contract prices. South African context is this dashboard’s TDP, ITIPP, wheeling, DLR and curtailment briefings.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="http://127.0.0.1:3100/pages/transmission.html?view=lcot" class="btn btn-success btn-sm" target="_blank" rel="noopener">Open the LCOT sheet</a>
+      <a href="../data/power/ESMAP-Understanding-the-Cost-of-Transmission-Infrastructure-2026.pdf" class="btn btn-outline-success btn-sm">ESMAP PDF (local)</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="wheeling.html" class="btn btn-outline-success btn-sm">Wheeling</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="TDP2025.html" class="btn btn-outline-success btn-sm">TDP 2025</a>
+      <a href="itipp.html" class="btn btn-outline-success btn-sm">ITIPP</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      var PRESETS = {
+        esa400: { uic: 0.366, km: 250, k: 1000, uf: 0.5, r: 0.06, n: 40, om: 0.03, extra: 0, gcd: 0.13, gcl: 0.19 },
+        chad:   { uic: 0.35,  km: 517, k: 300,  uf: 0.25, r: 0.06, n: 35, om: 0.02, extra: 0, gcd: 0.13, gcl: 0.19 },
+        base44: { uic: 0.3,   km: 300, k: 800,  uf: 0.5, r: 0.08, n: 40, om: 0.03, extra: 0, gcd: 0.13, gcl: 0.19 }
+      };
+
+      function num(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+
+      function fmt(n, d) {
+        if (!isFinite(n)) return '—';
+        return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+
+      function crf(r, n) {
+        if (r <= 0) return n > 0 ? 1 / n : NaN;
+        return r / (1 - Math.pow(1 + r, -n));
+      }
+
+      function setPreset(key) {
+        var p = PRESETS[key];
+        if (!p) return;
+        document.getElementById('cUic').value = p.uic;
+        document.getElementById('cKm').value = p.km;
+        document.getElementById('cK').value = p.k;
+        document.getElementById('cUf').value = p.uf;
+        document.getElementById('cR').value = p.r;
+        document.getElementById('cN').value = p.n;
+        document.getElementById('cOm').value = p.om;
+        document.getElementById('cExtra').value = p.extra;
+        document.getElementById('cGcd').value = p.gcd;
+        document.getElementById('cGcl').value = p.gcl;
+        recalc();
+      }
+
+      function recalc() {
+        var uic = num('cUic', 0.366);
+        var km = num('cKm', 250);
+        var k = num('cK', 1000);
+        var uf = num('cUf', 0.5);
+        var r = num('cR', 0.06);
+        var n = num('cN', 40);
+        var om = num('cOm', 0.03);
+        var extra = num('cExtra', 0);
+        var gcd = num('cGcd', 0.13);
+        var gcl = num('cGcl', 0.19);
+        var fx = num('cFx', 18);
+
+        var capex = uic * km + extra;
+        var omYear = capex * om;
+        var factor = crf(r, n);
+        var annual = (capex + omYear) * factor;
+        var mwh = k * uf * 8760;
+        var lcot = annual * 1000 / mwh;
+        var delivered = gcd + lcot;
+        var pass = delivered < gcl;
+
+        document.getElementById('rLcot').textContent = fmt(lcot, 4);
+        document.getElementById('rLcotNote').textContent =
+          fmt(lcot * 1000, 2) + ' US$ / MWh  ·  ' + fmt(lcot * fx, 4) + ' ZAR / kWh';
+        document.getElementById('rCapex').textContent = fmt(capex, 1);
+        document.getElementById('rCapexNote').textContent =
+          'UIC × km + extra  ·  CRF ' + fmt(factor, 4);
+        document.getElementById('rEnergy').textContent = fmt(mwh / 1000, 1);
+        document.getElementById('rEnergyNote').textContent =
+          fmt(mwh, 0) + ' MWh  ·  K × UF × 8 760';
+        var testEl = document.getElementById('rTest');
+        testEl.textContent = pass ? 'Pass' : 'Fail';
+        testEl.style.color = pass ? '#1b5e20' : '#b71c1c';
+        document.getElementById('rTestNote').textContent =
+          fmt(gcd, 3) + ' + ' + fmt(lcot, 4) + ' = ' + fmt(delivered, 4) +
+          (pass ? ' < ' : ' ≥ ') + fmt(gcl, 3);
+        document.getElementById('rDetail').textContent =
+          'Annualised cost ' + fmt(annual, 2) + ' US$ million / year. ' +
+          'O&M ' + fmt(omYear, 2) + ' US$ million / year. ' +
+          'Equation 4.1 lumps CAPEX + one year of O&M, then multiplies by CRF.';
+      }
+
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPreset(btn.getAttribute('data-preset'));
+        });
+      });
+      ['cUic', 'cKm', 'cK', 'cUf', 'cR', 'cN', 'cOm', 'cExtra', 'cGcd', 'cGcl', 'cFx'].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+      recalc();
+    })();
+  </script>
+</body>
+</html>

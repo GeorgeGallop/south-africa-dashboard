@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Africa Credit Rating Agency • African Union • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    .afcra-hero {
+      background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 45%, #e3f2fd 100%);
+      border-radius: 16px;
+      padding: 1.8rem 1.6rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 0.8rem;
+      text-align: center;
+      height: 100%;
+    }
+    .stat-card .num { font-size: 1.35rem; font-weight: 800; color: #007A4D; }
+    .stat-card .label { font-size: 0.78rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card .sub { font-size: 0.75rem; color: #999; }
+    .afcra-section { scroll-margin-top: 1rem; }
+    .afcra-section > h2 {
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.4rem;
+      margin: 2rem 0 1rem;
+    }
+    .aim-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      height: 100%;
+    }
+    .aim-card .n {
+      display: inline-block;
+      background: #002395;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      margin-bottom: 0.4rem;
+    }
+    .aim-card h3 { font-size: 0.98rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .warn-fact {
+      background: #fdeceb;
+      border-left: 4px solid #c62828;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .ok-fact {
+      background: #e8f5e9;
+      border-left: 4px solid #2e7d32;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.78rem; color: #6c757d; }
+    table.afcra-table td, table.afcra-table th { vertical-align: middle; font-size: 0.88rem; }
+    .tag {
+      display: inline-block;
+      background: #e8f3ee;
+      border: 1px solid #b7d8c8;
+      color: #145c38;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 0.1rem 0.15rem;
+    }
+    .tag.gold { background: #fff6da; border-color: #f2dd9a; color: #8a6d00; }
+    .tag.blue { background: #eaeefb; border-color: #bcc7ef; color: #002395; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="politics.html" class="btn btn-light btn-sm">🏛️ Politics</a>
+        <a href="african-union.html" class="btn btn-light btn-sm">🌍 African Union</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <div class="afcra-hero mb-4">
+      <p class="small text-muted mb-1">Politics · African Union · Africa Credit Rating Agency</p>
+      <h1 class="display-5 fw-bold text-sa-green mb-2">Africa Credit Rating Agency</h1>
+      <p class="lead mb-3">AfCRA launched in Port Louis on 7 October 2026. It is the AU-backed, privately owned rater for African sovereigns, sub-sovereigns and corporates. The job is a second, Africa-located opinion next to Moody’s, S&amp;P and Fitch — not a replacement, and not a promise of kinder scores.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-sm btn-success" href="#aims">What it aims to do</a>
+        <a class="btn btn-sm btn-outline-success" href="#not">What it is not</a>
+        <a class="btn btn-sm btn-outline-success" href="#own">Ownership</a>
+        <a class="btn btn-sm btn-outline-success" href="#method">Method</a>
+        <a class="btn btn-sm btn-outline-success" href="#sa">South Africa</a>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">7 Oct 2026</div>
+          <div class="label">Launch</div>
+          <div class="sub">Port Louis, Mauritius</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">Q1 2027</div>
+          <div class="label">First ratings</div>
+          <div class="sub">Interim CEO target</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">23</div>
+          <div class="label">Unrated states</div>
+          <div class="sub">of 55 AU members, Big Three</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">$75bn</div>
+          <div class="label">Africa premium</div>
+          <div class="sub">est. extra interest / year</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="afcra-section" id="what">
+      <h2>What it is</h2>
+      <p>The Africa Credit Rating Agency is a commercial credit-rating house with an African Union political mandate behind it. African leaders endorsed the project in 2017–18. The African Peer Review Mechanism was told to stand it up. UNECA, Afreximbank, the African Development Bank, Africa Finance Corporation and the Mauritius Commercial Bank sat in the build. The 2nd Annual African Conference on Credit Ratings (5–6 October 2026) ran immediately before the launch at the InterContinental, Balaclava.</p>
+      <p>It will rate sovereign borrowers, sub-sovereigns, financial institutions and private companies. Headquarters is Mauritius — chosen as an OECD-aligned international financial centre. The public site is <a href="https://www.africacreditrating.com" target="_blank" rel="noopener">AfricaCreditRating.com</a>.</p>
+      <div class="key-fact">
+        Mauritius Minister of Financial Services Jyoti Jeetun: “AfCRA is not about asking the world to rate Africa more favourably. It is about helping the world understand Africa more accurately.”
+      </div>
+    </section>
+
+    <section class="afcra-section" id="aims">
+      <h2>What it aims to do</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">1</span>
+            <h3>A second opinion, from African books</h3>
+            <p class="mb-0 small">Independent, evidence-based ratings that put African data, local expertise and local economic conditions into the score. Complement the Big Three rather than shout them down.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">2</span>
+            <h3>Cover the unrated</h3>
+            <p class="mb-0 small">Only about 32 of Africa’s 55 AU members carry a public Moody’s / S&amp;P / Fitch sovereign rating. Twenty-three have none. AfCRA is built to widen that map, including sub-sovereigns and corporates the global houses skip.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">3</span>
+            <h3>Shrink the information gap</h3>
+            <p class="mb-0 small">AU Commission Chairperson Mahmoud Ali Youssouf framed the launch as filling analytical gaps so African and international investors see African credit risk with more depth and context.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">4</span>
+            <h3>Cut the Africa premium — if the scores earn trust</h3>
+            <p class="mb-0 small">African governments have long argued that global houses overstate African risk and downgrade too fast in crises. The Conversation and allied estimates put excess interest in the region of $75 billion a year. AfCRA only moves that number if markets use its work.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">5</span>
+            <h3>A pillar of the continental financial stack</h3>
+            <p class="mb-0 small">Youssouf placed AfCRA inside Africa’s broader financial architecture and <a href="au-agenda-2063.html">Agenda 2063</a> self-reliance story — next to AfCFTA, AfSEM and the development banks, not instead of them.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="aim-card">
+            <span class="n">6</span>
+            <h3>Issue live ratings in 2027</h3>
+            <p class="mb-0 small">Interim CEO Sifiso Falala told <em>The Banker</em> the house had already opened talks with African corporates and governments, with first ratings aimed at the first quarter of 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="afcra-section" id="not">
+      <h2>What it is not</h2>
+      <div class="warn-fact mb-3">
+        The AU’s own launch line: AfCRA is not there to replace Moody’s, S&amp;P or Fitch, to shield borrowers from scrutiny, or to guarantee favourable ratings.
+      </div>
+      <p>Credibility is the whole product. APRM CEO Ambassador Marie-Antoinette Rose-Quatre: independence “must not be a slogan used at launch; it must be the discipline by which this institution lives.” Ratings are supposed to be evidence-based, transparent, technically rigorous, and free of political considerations and conflicts of interest. African governments are still expected to run tighter macro, fiscal and debt books. A nationalist rater that always prints a better grade than Fitch will not be used.</p>
+    </section>
+
+    <section class="afcra-section" id="own">
+      <h2>Ownership and independence</h2>
+      <div class="table-responsive">
+        <table class="table table-sm afcra-table">
+          <thead class="table-light">
+            <tr>
+              <th>Piece</th>
+              <th>Who</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Political mandate</td>
+              <td>African Union</td>
+              <td>Endorsed the agency; does not own it</td>
+            </tr>
+            <tr>
+              <td>Standing-up body</td>
+              <td>APRM</td>
+              <td>Built the technical and governance frame; does not run ratings</td>
+            </tr>
+            <tr>
+              <td>Legal form</td>
+              <td>Private, commercial CRA</td>
+              <td>Shareholder capital plus fee income — not a budget line</td>
+            </tr>
+            <tr>
+              <td>Governments</td>
+              <td>Barred from shareholding</td>
+              <td>Designed to keep politics off the score</td>
+            </tr>
+            <tr>
+              <td>Primary shareholder at launch</td>
+              <td>Plus 94 Research (South Africa)</td>
+              <td>Falala: AfCRA to acquire Sovereign Africa Ratings by end-2026</td>
+            </tr>
+            <tr>
+              <td>Interim CEO</td>
+              <td>Sifiso Falala</td>
+              <td>Also CEO of Sovereign Africa Ratings / Plus 94</td>
+            </tr>
+            <tr>
+              <td>Seat</td>
+              <td>Mauritius</td>
+              <td>IFC, OECD/ESAAMLG-aligned jurisdiction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Shareholder list beyond Plus 94 was still thin at launch. Investors will watch who else sits on the cap table as closely as they watch the first sovereign print.</p>
+    </section>
+
+    <section class="afcra-section" id="method">
+      <h2>Method</h2>
+      <p>At launch Falala presented the <strong>AfCRA Wheel</strong>: macroeconomic parameters plus a wider set of signals, assembled into a credit score. The public site was already collecting data for a first set of African sovereigns. The house has not yet published a full criteria book comparable to a Moody’s methodology PDF. Until that lands, the honest description is: an Africa-located model that claims more local data, still untested in a full credit cycle.</p>
+      <div class="ok-fact">
+        First ratings are a 2027 event. Until then AfCRA is an institution and a website, not a competitor on the term sheet.
+      </div>
+    </section>
+
+    <section class="afcra-section" id="timeline">
+      <h2>How it got here</h2>
+      <div class="table-responsive">
+        <table class="table table-sm afcra-table">
+          <thead class="table-light">
+            <tr><th>When</th><th>What</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2017–18</td><td>AU endorses an African credit-rating agency. APRM is tasked to operationalise it.</td></tr>
+            <tr><td>2018–25</td><td>APRM work on bias in African sovereign scores, technical design, and member-state literacy on rating methods.</td></tr>
+            <tr><td>5–6 Oct 2026</td><td>2nd Annual African Conference on Credit Ratings, Mauritius (APRM + Mauritius Ministry of Financial Services, UNECA support).</td></tr>
+            <tr><td>7 Oct 2026</td><td>Official launch, Port Louis / St Louis. Youssouf, Jeetun, Burundi PM Nestor Ntahontuye, UN Special Adviser Ahunna Eziakonwa, Afreximbank EVP Denys Denya.</td></tr>
+            <tr><td>End-2026</td><td>Planned acquisition of Sovereign Africa Ratings into AfCRA.</td></tr>
+            <tr><td>Q1 2027</td><td>First ratings, per Falala.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="afcra-section" id="sa">
+      <h2>South Africa in the picture</h2>
+      <p>The operating DNA is South African even though the brass plate is Mauritian. Plus 94 Research and Sovereign Africa Ratings are Johannesburg houses. Falala is the bridge. Pretoria is not a shareholder — that is the point of the no-government rule — but South African research capacity is what the AU actually stood up.</p>
+      <p>For this dashboard the live link is cost of capital. Eskom, SOE and sovereign spreads still print off the Big Three. AfCRA only matters here when a South African issuer, a development-finance ticket, or a SADC sub-sovereign starts citing an AfCRA grade next to Fitch. Until then it is a continental institution to watch, not a substitute curve.</p>
+      <p class="mb-0">Agenda 2063 alignment is political language: financial sovereignty and self-reliance. Delivery is whether the first 2027 prints survive a bad year without looking like a cheerleading shop. See <a href="au-agenda-2063.html">Agenda 2063</a>.</p>
+    </section>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h6 class="fw-bold">Sources</h6>
+        <ul class="small mb-0">
+          <li>African Union launch statement and AU Commission Chairperson remarks, 7 October 2026, Port Louis.</li>
+          <li>UN Office of the Special Adviser on Africa / UNDP Mauritius, “Africa launches credit rating agency,” 12 October 2026.</li>
+          <li>Reuters, “African Union launches continent’s first credit rating agency,” 7 October 2026.</li>
+          <li>The Banker, “Africa Credit Rating Agency targets early 2027 debut,” 9 October 2026 (Falala; Plus 94; SAR acquisition).</li>
+          <li>APRM CEO Marie-Antoinette Rose-Quatre remarks at launch; AU X account, 7 October 2026.</li>
+          <li>The Africa Report, “5 questions on what’s at stake,” 6 October 2026; The Conversation coverage of the Africa premium.</li>
+          <li>GBC / Government of Mauritius readout of the 2nd Annual Conference on Credit Ratings and the AfCRA Wheel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-2">
+      <a href="african-union.html" class="btn btn-outline-secondary">🌍 African Union</a>
+      <a href="au-agenda-2063.html" class="btn btn-outline-secondary">Agenda 2063</a>
+      <a href="sarb.html" class="btn btn-outline-secondary">SARB</a>
+      <a href="national-treasury.html" class="btn btn-outline-secondary">National Treasury</a>
+    </div>
+  </div>
+</body>
+</html>

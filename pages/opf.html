@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal Power Flow • Power · OPF</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 24%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800; font-size: 1.25rem; color: #007A4D;
+      border-bottom: 3px solid #FFCD00; padding-bottom: 0.35rem; margin: 1.75rem 0 1rem;
+    }
+    .w-card { background: #fff; border: 1px solid #dcece4; border-radius: 12px; padding: 1rem 1.1rem; height: 100%; }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .formula {
+      background: #f4f7f5; border: 1px solid #dcece4; border-radius: 8px; padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre-wrap;
+    }
+    .algo-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 6px;
+      background: #002395; color: #fff; font-weight: 800; font-size: 0.8rem; margin-right: 0.45rem;
+    }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; }
+    .tag { display: inline-block; font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+           padding: 2px 7px; border-radius: 4px; background: #eceff1; color: #37474f; margin-right: 4px; }
+    .tag-ac { background: #e3f2fd; color: #0d47a1; }
+    .tag-dc { background: #fff3e0; color: #e65100; }
+    .tag-relax { background: #e8f5e9; color: #1b5e20; }
+    .tag-heur { background: #f3e5f5; color: #6a1b9a; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="power.html" class="btn btn-light btn-sm">Power</a>
+        <a href="pricing-formulation.html" class="btn btn-light btn-sm">Pricing</a>
+        <a href="ac-solving-method.html" class="btn btn-light btn-sm">AC solving</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="pricing-formulation.html">Pricing formulation</a> · OPF</p>
+    <h1 class="display-6 fw-bold text-sa-green">Optimal Power Flow</h1>
+    <p class="lead">Every market has to answer one question: which generators run, at what output, to serve demand at least cost — without overloading a line or dropping voltage? That question, written as mathematics, is optimal power flow. Everything a market does at the half-hour boundary is some version of solving it.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">Solved every dispatch interval</span>
+      <span class="status-badge status-consolidation ms-1">Non-convex in AC form</span>
+      <span class="status-badge status-approved ms-1">Market-clearing core</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>23 October 2026</td></tr>
+        <tr><th>What it is</th><td>A constrained optimisation problem: minimise the cost of serving load by choosing generator outputs and voltages, subject to the physics of the network (power balance and flow equations), the limits of the equipment (line ratings, voltage bands, generator caps) and the terms of the contracts. The decision variables are dispatch and voltage setpoints; the constraints are Kirchhoff's laws and equipment ratings.</td></tr>
+        <tr><th>Two families</th><td><strong>AC-OPF</strong> is the accurate formulation — nonlinear, non-convex, and hard. <strong>DC-OPF</strong> is a linear approximation that ignores losses, reactive power and voltage, and is what most day-ahead markets actually clear on. The gap between them is a real cost, and closing it is the point of the more advanced methods.</td></tr>
+        <tr><th>How it is solved</th><td>Interior-point methods for the AC problem; linear and mixed-integer programming for the DC problem and for unit commitment; Newton-type and sequential quadratic programming methods; convex relaxations (SOCP, SDP) where a global bound is needed; heuristics and, increasingly, machine-learning warm starts where the problem is non-smooth or must be solved in milliseconds.</td></tr>
+        <tr><th>Why it matters commercially</th><td>The objective function <em>is</em> the market price. The marginal cost of the binding constraint — the dual variable on a line or a generator limit — is the congestion or scarcity rent. Solve the same problem with different constraints and you get a different price, different dispatch and a different set of winners. OPF is where engineering and money meet.</td></tr>
+        <tr><th>Where it sits in South Africa</th><td>SAWEM's Unconstrained and Constrained Schedules are OPF runs: the first ignores network limits, the second enforces them and pays the difference as uplift. The SMP is the marginal cost of the next unit at the margin. The TDP and ITIPP decide which constraints exist in the first place — and every constraint that is not relieved shows up as a shadow price.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="ac-solving-method.html">AC solving methods</a> ·
+          <a href="pricing-formulation.html">Pricing formulation</a> ·
+          <a href="sawem-smp.html">System marginal price</a> ·
+          <a href="sawem-market-structure.html">Market structure</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#what">What OPF actually is</a> ·
+        <a href="#formulation">The formulation, written out</a> ·
+        <a href="#acdc">AC-OPF versus DC-OPF</a> ·
+        <a href="#algorithms">The solution algorithms</a> ·
+        <a href="#choosing">Choosing one</a> ·
+        <a href="#sa">Where it sits in South Africa</a> ·
+        <a href="#reality">Numerical reality</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="what" class="w-section">
+      <h2>What OPF actually is</h2>
+      <p>Three things go into it, and every variant of the problem is a change to one of them.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">The objective</div>
+            <div class="lv">What you minimise</div>
+            <p>Usually total cost — fuel plus start-up plus no-load — expressed as a quadratic or piecewise-linear function of output per unit. Can instead be emissions, losses, curtailment, or a weighted mix. The shape of this function determines whether the problem is smooth (quadratic), kinked (piecewise-linear, so a linear program), or discontinuous (start-up costs, so a mixed-integer problem).</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">The variables</div>
+            <div class="lv">What you choose</div>
+            <p>Real power output of every generator, reactive power and voltage magnitude at every bus, and voltage angle relative to the slack. Add binary on/off states and it becomes a unit-commitment problem. Add bids and it becomes a market. Add scenario variables and it becomes stochastic.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">The constraints</div>
+            <div class="lv">What you may not break</div>
+            <p>Power balance at every bus (Kirchhoff's current law), flow on every branch as a function of the voltage angles (Kirchhoff's voltage law), thermal ratings on lines and transformers, voltage bands, generator capability curves, ramp rates, reserve requirements, and increasingly N−1 security — the system must survive losing any single element.</p>
+          </div>
+        </div>
+      </div>
+      <p>The difficulty is entirely in the second constraint. Power balance is linear. Line ratings are linear. Generator limits are linear. But the relationship between injections and flows in an AC network is a set of quadratic equations involving sine and cosine of voltage-angle differences — and that is what makes AC-OPF non-convex, hard to solve to global optimality, and the subject of an entire research literature.</p>
+      <div class="key-fact mb-0">
+        The reason OPF matters more than it looks: the <strong>dual variable</strong> on each constraint is a price. The dual on a line rating is the congestion rent; the dual on a generator's maximum output is the scarcity rent; the dual on the power-balance constraint at a bus is the locational marginal price. Solve the optimisation and you have solved the market — the numbers that come out of the solver are the numbers that get invoiced.
+      </div>
+    </section>
+
+    <section id="formulation" class="w-section">
+      <h2>The formulation, written out</h2>
+      <p>The AC form, in the compact notation used across the literature:</p>
+      <div class="formula mb-3">minimise     Σ_g  C_g(P_g)                       cost of dispatch
+over         P_g, Q_g, V_i, θ_i                    generator output, bus voltage magnitude and angle
+
+subject to   P_i  =  Σ_k |V_i||V_k|(G_ik cos θ_ik + B_ik sin θ_ik)     active power balance at each bus
+             Q_i  =  Σ_k |V_i||V_k|(G_ik sin θ_ik − B_ik cos θ_ik)     reactive power balance at each bus
+             P_g^min ≤ P_g ≤ P_g^max                                    generator active limits
+             Q_g^min(V) ≤ Q_g ≤ Q_g^max(V)                              capability curve
+             V_i^min ≤ |V_i| ≤ V_i^max                                  voltage band
+             |S_f| ≤ S_f^max  and  |S_t| ≤ S_t^max                      branch thermal limits, both ends
+             θ_ref = 0                                                  reference angle
+
+Duals:       λ_i  → locational marginal price at bus i
+             μ_line → congestion rent
+             μ_gen  → scarcity rent</div>
+      <p>Four properties of this problem explain almost everything about how it is solved in practice:</p>
+      <ul>
+        <li><strong>It is non-convex.</strong> The feasible region is not a convex set, so a local solver can stop at a local optimum. Two solvers can return two different answers on the same data, both "converged".</li>
+        <li><strong>It is sparse.</strong> Each bus equation involves only its neighbours. A 3,000-bus model has maybe 12,000 non-zeros in a Jacobian of 6,000 × 6,000. Sparse linear algebra — and the ordering chosen for it — is what makes the difference between seconds and hours.</li>
+        <li><strong>It is highly nonlinear near the limit.</strong> The binding constraints are usually voltage and reactive power, not active power, and those are exactly the terms the DC approximation throws away.</li>
+        <li><strong>It is solved repeatedly.</strong> Real-time dispatch may re-solve every five minutes; a security-constrained version solves once per contingency; a stochastic version once per scenario. Speed is a requirement, not a nicety.</li>
+      </ul>
+    </section>
+
+    <section id="acdc" class="w-section">
+      <h2>AC-OPF versus DC-OPF</h2>
+      <p>Almost every market in the world clears on something closer to DC than to AC, for one reason: a linear program with a million variables still solves in seconds, and the price it produces is defensible.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Feature</th><th style="width: 39%;">AC-OPF</th><th style="width: 39%;">DC-OPF</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Network model</strong></td>
+              <td>Full nonlinear power flow: losses, reactive power, voltage magnitude, angle differences.</td>
+              <td>Linear: |V| = 1 per unit everywhere, small angles so sin θ ≈ θ, resistance ignored so the network is lossless.</td>
+            </tr>
+            <tr>
+              <td><strong>Problem class</strong></td>
+              <td>Nonlinear, non-convex, continuous.</td>
+              <td>Linear program — or mixed-integer when unit commitment is included.</td>
+            </tr>
+            <tr>
+              <td><strong>Solution guarantee</strong></td>
+              <td>Local optimum. Global optimum only with a relaxation that may not be exact, or with exhaustive methods that do not scale.</td>
+              <td>Global optimum, with a certificate (the duality gap is zero).</td>
+            </tr>
+            <tr>
+              <td><strong>What it misses</strong></td>
+              <td>Nothing structural, but convergence is not guaranteed and time limits bite.</td>
+              <td>Losses (typically 1–3% of energy), voltage limits, reactive support, voltage collapse, and the true cost of reactive constraints.</td>
+            </tr>
+            <tr>
+              <td><strong>Typical use</strong></td>
+              <td>Planning, voltage and reactive studies, validating a market outcome, security assessment.</td>
+              <td>Day-ahead energy markets, real-time dispatch, congestion pricing, unit commitment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box mb-0">
+        The honest position, and the one most system operators hold: DC-OPF clears the market because it is fast, transparent and repeatable; AC-OPF is then used to check that the resulting dispatch is physically feasible, and any discrepancy becomes an out-of-market adjustment. The price of that split is that the DC price ignores the constraints that most often bind in reality — voltage and reactive power.
+      </div>
+    </section>
+<section id="algorithms" class="w-section">
+      <h2>The solution algorithms</h2>
+      <p>There is no single "OPF algorithm". There is a family, and which one is used depends on whether the problem is AC or DC, smooth or kinked, convex or not, and how fast the answer is needed. These are the six families that matter, in rough order of how much of the industry uses them.</p>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">1</span>Interior-point methods (barrier methods) <span class="tag tag-ac ms-2">AC-OPF</span></h3>
+        <p class="small mb-2">The state of the art for large-scale nonlinear AC-OPF, and what most commercial and open-source AC solvers actually run. The method converts the constrained problem into a sequence of unconstrained ones by adding a logarithmic barrier that keeps the iterate strictly inside the feasible region, then drives the barrier parameter to zero. Each step solves the Karush–Kuhn–Tucker optimality conditions with a Newton-like iteration on the KKT matrix — which is large, sparse, symmetric, and indefinite, and is handled with a sparse LDL or an inertia-corrected factorisation.</p>
+        <p class="small mb-2"><strong>Why it wins:</strong> it handles thousands of constraints without the combinatorial explosion of active-set methods, it converges in a handful of iterations even for very large models (typically 20–60), and its dual variables come out directly — which is exactly what a market needs for prices. Modern implementations use a predictor–corrector step (Mehrotra's) to halve the iteration count.</p>
+        <p class="small mb-2"><strong>Where it bites:</strong> each iteration is a full factorisation of a large sparse matrix, so memory and the linear solver dominate. It converges to a <em>local</em> optimum of a non-convex problem — it will not tell you the global one. It needs a feasible or well-scaled starting point, and badly scaled data (a 765 kV line next to a 400 V feeder in the same model) makes it stall. Restoring feasibility after an infeasible start is an art in itself.</p>
+        <p class="small mb-0"><strong>Tools:</strong> IPOPT (the reference open-source implementation) via MATPOWER, PowerModels.jl, Pyomo or JuMP; KNITRO, Artelys Knitro and Gurobi's nonlinear solver commercially.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">2</span>Linear and mixed-integer programming <span class="tag tag-dc ms-2">DC-OPF</span><span class="tag ms-1">Unit commitment</span></h3>
+        <p class="small mb-2">The workhorse of market clearing. Linearise the network to DC, linearise the cost curve into segments (or keep it quadratic and use a quadratic program), and the problem becomes an LP or a QP that any commercial solver crushes in seconds. Add binary on/off variables for units that cannot run below a minimum stable level, and it becomes a mixed-integer program — solved by branch-and-bound with LP relaxations at each node, cut generation, and heuristics to find incumbents quickly.</p>
+        <p class="small mb-2"><strong>Why it wins:</strong> globally optimal with a certificate, deterministic, auditable, and fast enough to run inside a market timetable. Prices come from the duals of the LP relaxation, and every bidder can be shown exactly which constraint bound their offer. This is why markets use it: not because it is accurate, but because it is defensible.</p>
+        <p class="small mb-2"><strong>Where it bites:</strong> everything the linearisation throws away — losses, voltage, reactive power, and the true cost of a binding voltage constraint. Piecewise-linear cost curves introduce degeneracy and can produce non-unique prices; a flat segment means the marginal unit's price is ambiguous. Mixed-integer problems do not have duals at all, so the "price" has to be reconstructed from the continuous relaxation — which is where uplift and make-whole payments come from.</p>
+        <p class="small mb-0"><strong>Tools:</strong> Gurobi, CPLEX, HiGHS (open source, and now competitive), CBC, SCIP, GLPK; MATPOWER's DC solver for research; PLEXOS, Aurora and the vendor market systems commercially.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">3</span>Newton-type, sequential quadratic and reduced-space methods <span class="tag tag-ac ms-2">AC-OPF</span></h3>
+        <p class="small mb-2">The classical approach and still the fastest per iteration. Newton's method builds the Hessian of the Lagrangian and takes a quadratic step to the KKT point; sequential quadratic programming (SQP) solves a quadratic subproblem at each iteration, which is effectively Newton applied to the constraints as well as the objective. Reduced-space methods eliminate the equality constraints (the power-flow equations) analytically and optimise only in the remaining degrees of freedom — a much smaller problem, and the formulation that many transmission-system tools use internally.</p>
+        <p class="small mb-2"><strong>Why it wins:</strong> quadratic convergence near the solution — the number of correct digits doubles each iteration — and second-order information that tells you immediately whether a constraint is binding. Excellent for warm-started, repeated solutions where the answer barely changes between runs, which is the real-time dispatch case.</p>
+        <p class="small mb-2"><strong>Where it bites:</strong> no barrier means it must identify the active set, and active-set identification is combinatorial — a problem with 5,000 potentially binding constraints can thrash. It needs a good starting point; from a cold, infeasible start it may not converge at all. And it inherits the same local-optimum limitation as every other method on a non-convex problem.</p>
+        <p class="small mb-0"><strong>Tools:</strong> the reduced-space and SQP paths inside IPOPT, SNOPT, KNITRO; MATPOWER's Newton solver for plain power flow; most proprietary EMS packages.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">4</span>Convex relaxations <span class="tag tag-relax ms-2">Global bound</span><span class="tag ms-1">SOCP</span><span class="tag ms-1">SDP</span></h3>
+        <p class="small mb-2">Instead of solving the non-convex problem directly, enlarge the feasible set until it becomes convex — then solve that exactly, fast, with a guaranteed global optimum. The two standard routes are the semidefinite programming (SDP) relaxation of the bus-injection formulation, and the second-order cone programming (SOCP) relaxation of the branch-flow model, which is the one that made this practical: it is exact for radial distribution networks under mild conditions.</p>
+        <p class="small mb-2"><strong>Why it wins:</strong> a lower bound on the true optimum, which is the only honest way to state an optimality gap. If the relaxation is exact (the solution satisfies the original non-convex constraints), you have the global optimum and a certificate. It is also fast: SOCP problems of realistic size solve in seconds. For distribution networks with high distributed generation — the fastest-growing OPF use case — it is often the best tool available.</p>
+        <p class="small mb-2"><strong>Where it bites:</strong> exactness is the exception, not the rule. On meshed transmission networks the relaxation is usually <em>not</em> exact, so the answer is a bound rather than a dispatch. SDP scales badly (the matrix grows with the square of the bus count), which confines it to small and medium systems. And a relaxation gives a lower bound, not a feasible operating point — you still need to recover one.</p>
+        <p class="small mb-0"><strong>Tools:</strong> MOSEK, SCS, ECOS, Clarabel, CVXPY and JuMP for modelling; specialised research codes for the branch-flow SOCP.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">5</span>Metaheuristics and evolutionary search <span class="tag tag-heur ms-2">Non-smooth</span><span class="tag ms-1">Multi-objective</span></h3>
+        <p class="small mb-2">Genetic algorithms, particle swarm optimisation, differential evolution, firefly and search-and-rescue methods, and the many hybrids. They do not use derivatives at all: they sample the space, keep the better candidates, and iterate. Used where the problem is genuinely non-smooth or discontinuous (valve-point loading on thermal units, discrete tap positions, odd cost functions), where the objective is multi-objective (cost against emissions against losses, with no agreed exchange rate), or where the model is a black box that cannot be differentiated.</p>
+        <p class="small mb-2"><strong>Why they get used:</strong> they always return an answer, they handle any objective you can evaluate, and a population of solutions is a natural way to present a Pareto front to a decision-maker. In a research or teaching setting they are also trivially easy to implement.</p>
+        <p class="small mb-2"><strong>Where they bite:</strong> no optimality guarantee, no meaningful dual variables (so no prices), no reproducibility without a fixed random seed, and a computational cost that scales terribly with problem size. A genetic algorithm on a 3,000-bus network will not finish inside a market interval, and if it did, the answer would still be a "good" point rather than a defensible one. There is a reason no market clears on a heuristic.</p>
+        <p class="small mb-0"><strong>When they are genuinely right:</strong> planning studies, multi-objective trade-off analysis, tuning the parameters of another method, and problems with a small number of discrete decisions and a cheap-to-evaluate model.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">6</span>Data-driven and machine-learning approaches <span class="tag tag-heur ms-2">Speed</span><span class="tag ms-1">Warm start</span></h3>
+        <p class="small mb-2">The newest family, and the one growing fastest. Two distinct uses, which are often conflated. The first is a <strong>surrogate</strong>: train a neural network to map inputs (loads, wind, bids) directly to a dispatch or a price, so that inference takes milliseconds instead of seconds. The second is a <strong>warm start</strong>: use a learned model or a reduced-order model to give the classical solver an excellent starting point, so it converges in three iterations instead of thirty.</p>
+        <p class="small mb-2"><strong>Why it is attractive:</strong> real-time and look-ahead dispatch increasingly need solutions inside intervals that a full AC solve cannot meet, and a surrogate can be hundreds of times faster. Reinforcement learning is also being applied to real-time voltage control and to dispatch where the policy, not a single answer, is the deliverable.</p>
+        <p class="small mb-2"><strong>Where it bites — and this is the whole argument:</strong> a surrogate has no feasibility guarantee. It can return a dispatch that violates a line rating or a voltage band, and it has no way of knowing it did. Mitigations exist (project the output onto the feasible set with a fast power flow, add a safety layer, use the network only to warm-start an exact solve), but they convert a fast answer back into a slow one. Then there is the accountability problem: a market price has to be explainable to a regulator and defensible to a bidder. "The neural network said so" is not a price formation methodology.</p>
+        <p class="small mb-0"><strong>Honest assessment:</strong> genuinely useful as an accelerator around a classical solver, and genuinely dangerous as a replacement for one in a settlement-critical path.</p>
+      </div>
+
+      <h3 class="h5 fw-bold mt-4">Decomposition — the seventh family nobody lists</h3>
+      <p>Large problems are frequently split rather than solved whole. Benders decomposition separates the master investment or commitment decision from the network subproblems, adding cuts until the two agree. ADMM splits a network into areas that solve independently and exchange boundary information until convergence — which is how a multi-utility or multi-country market can be cleared without one authority holding the whole model. Lagrangian relaxation prices the coupling constraints and lets subproblems solve separately, which is the mathematical form of a market itself.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Method</th><th style="width: 12%;">Problem</th><th style="width: 16%;">Global optimum?</th><th style="width: 14%;">Duals (prices)?</th><th style="width: 18%;">Scales to</th><th style="width: 20%;">Where you see it</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success"><td><strong>Interior point</strong></td><td>AC</td><td>Local only</td><td>Yes</td><td>Very large, sparse</td><td>The default for AC-OPF</td></tr>
+            <tr><td><strong>LP / MILP</strong></td><td>DC</td><td>Yes</td><td>Yes (LP); reconstructed (MILP)</td><td>Very large</td><td>Every day-ahead market</td></tr>
+            <tr><td><strong>Newton / SQP</strong></td><td>AC</td><td>Local only</td><td>Yes</td><td>Medium to large</td><td>Warm-started real-time dispatch</td></tr>
+            <tr class="table-success"><td><strong>SOCP / SDP</strong></td><td>AC, relaxed</td><td>Yes — for the relaxation</td><td>Yes</td><td>Medium (SDP), large (SOCP)</td><td>Distribution OPF; global bounds</td></tr>
+            <tr><td><strong>Metaheuristics</strong></td><td>Any</td><td>No guarantee</td><td>No</td><td>Small</td><td>Planning, multi-objective, teaching</td></tr>
+            <tr><td><strong>ML surrogate</strong></td><td>Any</td><td>No guarantee</td><td>Only by construction</td><td>Very large, fast inference</td><td>Real-time acceleration, warm starts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="choosing" class="w-section">
+      <h2>Choosing one</h2>
+      <p>In practice the choice is made for you by what the answer is used for. Four common situations:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">If you are…</th><th style="width: 30%;">…use</th><th style="width: 44%;">Because</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Clearing a day-ahead energy market</td>
+              <td>DC-OPF as an LP or MILP</td>
+              <td>You need a globally optimal, reproducible, auditable answer with prices, inside a fixed timetable, and you can validate the physical result separately.</td>
+            </tr>
+            <tr>
+              <td>Checking that a market outcome is actually operable</td>
+              <td>AC-OPF with an interior-point solver</td>
+              <td>You need losses, voltage and reactive margins — the things DC ignores — and you can afford seconds to minutes per case.</td>
+            </tr>
+            <tr>
+              <td>Running real-time dispatch every five minutes</td>
+              <td>Newton or SQP, warm-started from the previous interval</td>
+              <td>The answer barely changes between runs, so a warm start converges in two or three iterations, and speed dominates everything else.</td>
+            </tr>
+            <tr>
+              <td>Optimising a distribution feeder with rooftop PV</td>
+              <td>Branch-flow SOCP relaxation</td>
+              <td>The network is radial, the relaxation is exact, and you get a global optimum with voltage limits enforced — plus it is fast enough for a control loop.</td>
+            </tr>
+            <tr>
+              <td>Deciding where to build</td>
+              <td>Nothing — or everything, sequentially</td>
+              <td>Planning is not one OPF. It is hundreds of them across scenarios, plus a separate investment model wrapped around them (Benders), and the answer is a portfolio, not a dispatch.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix-box mb-0">
+        The question that decides it every time: <strong>do you need a price, or do you need physics?</strong> If the output is a settlement number, use the formulation that is convex, fast and dual-rich, then check it with the accurate one. If the output is an operating decision or a voltage, use the accurate one and accept the local optimum. Trying to get both from one solve is how projects end up late.
+      </div>
+    </section>
+<section id="sa" class="w-section">
+      <h2>Where it sits in South Africa</h2>
+      <p>The country is in the middle of replacing a cost-based, vertically integrated dispatch with a bid-based market. OPF is the machine at the centre of that change, and three things about the SA design matter more than the algorithm choice.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Two schedules, one constraint set</h3>
+            <p class="small mb-0">SAWEM runs an <strong>Unconstrained Schedule</strong> — economic dispatch ignoring network limits — and a <strong>Constrained Schedule</strong> that enforces them. The difference between the two is the cost of the network, and it is settled as uplift rather than as a price. That is a deliberate design choice for phase one: it avoids nodal pricing while still delivering a physically feasible dispatch. The OPF duals that would be nodal prices exist inside the engine; they are simply not published as the market outcome.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>The cap is a constraint, and a constraint has a price</h3>
+            <p class="small mb-0">The 4% congestion-curtailment limit on Cape wind is, in OPF terms, an additional inequality constraint. Its dual is the marginal cost of the cap: what one more percent of curtailment would be worth to the system, or what one more MW of transfer capacity would save. That is the number the TDP and ITIPP decisions should be judged against — and it is computable today, before a single line is built.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>The network model is the weak link</h3>
+            <p class="small mb-0">OPF is only as good as the limits fed into it. Static line ratings, conservative voltage bands and an incomplete set of contingencies all push the solution away from what the plant can actually do. This is precisely where dynamic line rating enters: a rating that changes hourly changes the feasible set, and therefore the dispatch, without any new steel in the ground. The Market Code object with the same English name — the SO’s Network Zone model that feeds the Constrained Schedule — is a different artefact, collected on <a href="sawem-network-model.html">SAWEM Network Model</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Reserve and inertia are constraints too</h3>
+            <p class="small mb-0">A high-renewable system needs reserve, ramping capability and inertia as explicit constraints, not as afterthoughts. Each one tightens the feasible set and raises the shadow price of the others. As the coal fleet ages and the share of inverter-based generation rises, these constraints — not thermal line limits — increasingly set the dispatch.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The practical SA question is not "AC or DC" but "who validates the answer". A market can clear on a DC formulation and still be operable, provided somebody runs the AC case and is empowered to intervene when it fails. Where that check sits — with the market operator, the system operator, or a separate body — is a governance question that no solver can answer.
+      </div>
+    </section>
+
+    <section id="reality" class="w-section">
+      <h2>Numerical reality</h2>
+      <p>Five things that separate an OPF paper from an OPF that runs in a control room.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 24%;">Issue</th><th style="width: 40%;">What happens</th><th style="width: 36%;">How it is handled</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Infeasibility</strong></td>
+              <td>No dispatch satisfies every limit — usually because a contingency or a voltage band cannot be met. The solver returns nothing at all, which is useless at 04:00.</td>
+              <td>Add penalised slack variables on the soft constraints (curtailment, load shedding, voltage violation) so that a solution always exists and the penalty is a price. This is how "unserved energy" becomes a number rather than a failure.</td>
+            </tr>
+            <tr>
+              <td><strong>Multiple local optima</strong></td>
+              <td>Two runs from different starting points give different costs, both converged. The cheaper one may be physically worse.</td>
+              <td>Multi-start, warm starts from the previous interval, and a convex relaxation to bound how far from global the answer is. Report the gap, not just the objective.</td>
+            </tr>
+            <tr>
+              <td><strong>Degeneracy and non-unique prices</strong></td>
+              <td>Several generators at identical marginal cost, or a flat cost segment, means the dual is not unique — and different solvers pick different ones.</td>
+              <td>Tie-breaking rules, a defined pricing run, and transparency about which constraint was binding. Most market disputes are degeneracy disputes.</td>
+            </tr>
+            <tr>
+              <td><strong>Scaling and conditioning</strong></td>
+              <td>Per-unit values spanning many orders of magnitude make the KKT matrix ill-conditioned; the solver stalls at a poor point or declares "restoration failed".</td>
+              <td>Careful per-unit scaling, constraint normalisation, inertia correction in the factorisation, and a state estimator that provides a physically consistent starting point.</td>
+            </tr>
+            <tr>
+              <td><strong>Time limits</strong></td>
+              <td>The market interval closes whether or not the solver has finished. An incumbent that is 0.4% suboptimal is worth more than a perfect answer ten minutes late.</td>
+              <td>Warm starts, a hard time budget, and a documented fallback (the previous dispatch, or a DC solution) so the outcome is predictable rather than random.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box mb-0">
+        A trap for anyone building on this: a solver reporting "optimal" means optimal <em>for the model it was given</em>. If a line rating is stale, a contingency is missing, or a generator's capability curve is wrong, the solution is optimal and wrong. The model, not the solver, is where most operational error lives.
+      </div>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 28%;">Signal</th><th style="width: 34%;">Why it matters</th><th style="width: 38%;">What to look for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SAWEM's published schedule methodology</strong></td>
+              <td>Tells you whether the market is clearing on DC with AC validation, and whether duals are ever disclosed.</td>
+              <td>Market Code documents naming the formulation, the solver, the time limit and the pricing run.</td>
+            </tr>
+            <tr>
+              <td><strong>Whether nodal pricing ever arrives</strong></td>
+              <td>The single biggest change to what OPF output means commercially.</td>
+              <td>Consultation on locational signals, zonal vs nodal, and how congestion rent would be allocated.</td>
+            </tr>
+            <tr>
+              <td><strong>Dynamic ratings in the network model</strong></td>
+              <td>A rating that updates hourly changes the OPF feasible set, and therefore dispatch and prices.</td>
+              <td>Any NTCSA or market-operator decision to accept dynamic limits as inputs.</td>
+            </tr>
+            <tr>
+              <td><strong>Open-source adoption</strong></td>
+              <td>PowerModels.jl, MATPOWER and pandapower have made rigorous OPF accessible; a market built on them is more auditable.</td>
+              <td>Procurement language requiring reproducible, open formulations rather than black-box vendor engines.</td>
+            </tr>
+            <tr>
+              <td><strong>Constraint relief in the TDP</strong></td>
+              <td>Every relieved constraint removes a shadow price; every unrelieved one keeps paying rent.</td>
+              <td>Commissioning dates for Cape and Northern Cape corridors, and the congestion cost reported alongside them.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Technical basis: the standard OPF literature (Carpentier 1962; Dommel & Tinney 1968), interior-point methods for nonlinear programming (Nocedal & Wright; Wächter & Biegler, IPOPT), DC-OPF and LMP formulations (Schweppe et al.), the branch-flow SOCP relaxation (Farivar & Low) and the SDP relaxation (Bai et al.; Lavaei & Low), and the unit-commitment and decomposition literature (Benders; ADMM). Tool references are to current open-source and commercial solvers and are descriptive, not recommendations. South African context is drawn from the dashboard's market-structure, SMP, curtailment and TDP briefings as at October 2026.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="ac-solving-method.html" class="btn btn-outline-success btn-sm">AC solving methods</a>
+      <a href="pricing-formulation.html" class="btn btn-outline-success btn-sm">Pricing formulation</a>
+      <a href="sawem-smp.html" class="btn btn-outline-success btn-sm">System marginal price</a>
+      <a href="sawem-market-structure.html" class="btn btn-outline-success btn-sm">Market structure</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-dark btn-sm">Dynamic line rating</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+</body>
+</html>

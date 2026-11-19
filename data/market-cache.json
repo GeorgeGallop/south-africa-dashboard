@@ -1,16 +1,16 @@
 {
   "equities": {
-    "fetchedAt": 1789772340.8488436,
-    "fetchedAtIso": "2026-09-19 00:59:00 SAST",
+    "fetchedAt": 1794638568.6890292,
+    "fetchedAtIso": "2026-11-14 08:42:48 SAST",
     "source": "Yahoo Finance - JSE last close",
-    "sessionKey": "2026-09-18",
+    "sessionKey": "2026-11-13",
     "data": {
-      "asOf": "2026-09-18 17:13:19 SAST",
-      "asOfEpoch": 1789744399,
-      "capturedAt": "2026-09-19 00:59:00 SAST",
-      "capturedAtEpoch": 1789772340,
-      "sessionKey": "2026-09-18",
-      "sessionLabel": "Fri 18 Sep 2026",
+      "asOf": "2026-11-13 17:10:10 SAST",
+      "asOfEpoch": 1794582610,
+      "capturedAt": "2026-11-14 08:42:48 SAST",
+      "capturedAtEpoch": 1794638568,
+      "sessionKey": "2026-11-13",
+      "sessionLabel": "Fri 13 Nov 2026",
       "sessionPhase": "settled",
       "marketState": "CLOSED",
       "sectors": [
@@ -22,64 +22,64 @@
           "blurb": "Software, IT services, internet and consumer digital platforms.",
           "companies": [
             {
-              "t": "PRX",
-              "n": "Prosus",
-              "p": 670.0,
-              "c": 0.41,
-              "m": 1401.771261952,
-              "v": 6388506,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789744072,
-              "prev": 667.27
-            },
-            {
               "t": "NPN",
               "n": "Naspers",
-              "p": 714.6,
-              "c": -0.29,
-              "m": 534.60811776,
-              "v": 4970510,
+              "p": 725.37,
+              "c": -1.42,
+              "m": null,
+              "v": 1663390,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743601,
-              "prev": 716.7
+              "qtime": 1794582012,
+              "prev": null
+            },
+            {
+              "t": "PRX",
+              "n": "Prosus",
+              "p": 670.4,
+              "c": -0.23,
+              "m": null,
+              "v": 636591,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582028,
+              "prev": null
             },
             {
               "t": "DTC",
               "n": "Datatec",
-              "p": 80.56,
-              "c": 2.49,
-              "m": 19.547420672,
-              "v": 2140343,
+              "p": 59.43,
+              "c": 0.32,
+              "m": null,
+              "v": 376829,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743925,
-              "prev": 78.6
+              "qtime": 1794582050,
+              "prev": null
             },
             {
               "t": "MST",
               "n": "Mustek",
-              "p": 15.42,
-              "c": 0.0,
-              "m": 0.834713216,
-              "v": 5000,
+              "p": 14.9,
+              "c": -0.67,
+              "m": null,
+              "v": 5296,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789568519,
-              "prev": 15.42
+              "qtime": 1794573809,
+              "prev": null
             },
             {
               "t": "ISA",
               "n": "ISA Holdings",
-              "p": 2.21,
-              "c": -1.78,
-              "m": 0.344752,
-              "v": 5000,
+              "p": 2.12,
+              "c": -11.67,
+              "m": null,
+              "v": 51585,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789721701,
-              "prev": 2.25
+              "qtime": 1794578215,
+              "prev": null
             }
           ]
         },
@@ -93,62 +93,62 @@
             {
               "t": "MTN",
               "n": "MTN Group",
-              "p": 195.86,
-              "c": -1.12,
-              "m": 359.021641728,
-              "v": 9736313,
+              "p": 234.59,
+              "c": 1.66,
+              "m": null,
+              "v": 4688098,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743943,
-              "prev": 198.08
+              "qtime": 1794582610,
+              "prev": null
             },
             {
               "t": "VOD",
               "n": "Vodacom Group",
-              "p": 152.02,
-              "c": -1.63,
-              "m": 293.666553856,
-              "v": 3710081,
+              "p": 179.93,
+              "c": 1.06,
+              "m": null,
+              "v": 1692187,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743627,
-              "prev": 154.54
+              "qtime": 1794582610,
+              "prev": null
             },
             {
               "t": "TKG",
               "n": "Telkom SA",
-              "p": 52.36,
-              "c": -3.0,
-              "m": 25.867921408,
-              "v": 2171256,
+              "p": 62.0,
+              "c": 0.55,
+              "m": null,
+              "v": 905781,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743649,
-              "prev": 53.98
+              "qtime": 1794582148,
+              "prev": null
             },
             {
               "t": "BLU",
               "n": "Blue Label Telecoms",
-              "p": 8.15,
-              "c": -2.98,
-              "m": 7.399626752,
-              "v": 3439773,
+              "p": 8.67,
+              "c": -0.8,
+              "m": null,
+              "v": 1524168,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743659,
-              "prev": 8.4
+              "qtime": 1794582042,
+              "prev": null
             },
             {
               "t": "HUG",
               "n": "Huge Group",
-              "p": 0.96,
-              "c": 0.0,
-              "m": 0.159021312,
-              "v": 13700,
+              "p": 2.5,
+              "c": 2.46,
+              "m": null,
+              "v": 4950,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789631985,
-              "prev": 0.96
+              "qtime": 1794580373,
+              "prev": null
             }
           ]
         },
@@ -162,50 +162,50 @@
             {
               "t": "APN",
               "n": "Aspen Pharmacare",
-              "p": 155.54,
-              "c": -0.16,
-              "m": 67.336597504,
-              "v": 14190051,
+              "p": 176.5,
+              "c": -1.17,
+              "m": null,
+              "v": 768263,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743649,
-              "prev": 155.79
+              "qtime": 1794582610,
+              "prev": null
             },
             {
               "t": "NTC",
               "n": "Netcare",
-              "p": 17.89,
-              "c": -1.16,
-              "m": 20.661643264,
-              "v": 19029449,
+              "p": 18.77,
+              "c": -0.64,
+              "m": null,
+              "v": 1243538,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743625,
-              "prev": 18.1
+              "qtime": 1794582166,
+              "prev": null
             },
             {
               "t": "LHC",
               "n": "Life Healthcare",
-              "p": 12.09,
-              "c": 0.75,
-              "m": 17.301141504,
-              "v": 5442773,
+              "p": 12.44,
+              "c": -0.08,
+              "m": null,
+              "v": 2444801,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743630,
-              "prev": 12.0
+              "qtime": 1794582051,
+              "prev": null
             },
             {
               "t": "ACT",
               "n": "Afrocentric Investment",
-              "p": 0.7,
-              "c": 0.0,
-              "m": 0.573183424,
-              "v": 90000,
+              "p": 0.71,
+              "c": 1.43,
+              "m": null,
+              "v": 14110,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789730489,
-              "prev": 0.7
+              "qtime": 1794556832,
+              "prev": null
             }
           ]
         },
@@ -219,266 +219,266 @@
             {
               "t": "FSR",
               "n": "FirstRand",
-              "p": 93.87,
-              "c": -0.47,
-              "m": 522.054139904,
-              "v": 25205407,
+              "p": 95.85,
+              "c": -1.14,
+              "m": null,
+              "v": 8282409,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743655,
-              "prev": 94.31
-            },
-            {
-              "t": "CPI",
-              "n": "Capitec Bank",
-              "p": 4459.41,
-              "c": -0.64,
-              "m": 516.501405696,
-              "v": 265592,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743626,
-              "prev": 4488.02
+              "qtime": 1794582606,
+              "prev": null
             },
             {
               "t": "SBK",
               "n": "Standard Bank Group",
-              "p": 309.95,
-              "c": -0.5,
-              "m": 501.90450688,
-              "v": 4808791,
+              "p": 305.2,
+              "c": -2.09,
+              "m": null,
+              "v": 1684262,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743637,
-              "prev": 311.52
+              "qtime": 1794582569,
+              "prev": null
             },
             {
-              "t": "ABG",
-              "n": "Absa Group",
-              "p": 217.99,
-              "c": -1.34,
-              "m": 180.516503552,
-              "v": 4329861,
+              "t": "CPI",
+              "n": "Capitec Bank",
+              "p": 4815.0,
+              "c": -1.5,
+              "m": null,
+              "v": 271658,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743631,
-              "prev": 220.95
-            },
-            {
-              "t": "DSY",
-              "n": "Discovery",
-              "p": 265.0,
-              "c": -2.03,
-              "m": 177.356161024,
-              "v": 2395981,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743614,
-              "prev": 270.5
-            },
-            {
-              "t": "SLM",
-              "n": "Sanlam",
-              "p": 82.16,
-              "c": -0.89,
-              "m": 171.694194688,
-              "v": 8995431,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743607,
-              "prev": 82.9
-            },
-            {
-              "t": "NED",
-              "n": "Nedbank Group",
-              "p": 291.0,
-              "c": 0.0,
-              "m": 132.959322112,
-              "v": 2485949,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743632,
-              "prev": 291.0
-            },
-            {
-              "t": "OUT",
-              "n": "OUTsurance",
-              "p": 85.56,
-              "c": 0.01,
-              "m": 132.457816064,
-              "v": 4034102,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743607,
-              "prev": 85.55
-            },
-            {
-              "t": "REM",
-              "n": "Remgro",
-              "p": 202.15,
-              "c": 3.23,
-              "m": 112.414785536,
-              "v": 2385706,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789744195,
-              "prev": 195.82
-            },
-            {
-              "t": "INP",
-              "n": "Investec plc",
-              "p": 138.9,
-              "c": -3.34,
-              "m": 87.092731904,
-              "v": 4077922,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743607,
-              "prev": 143.7
-            },
-            {
-              "t": "RNI",
-              "n": "Reinet Investments",
-              "p": 428.01,
-              "c": 1.06,
-              "m": 81.205952512,
-              "v": 765387,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743639,
-              "prev": 423.54
-            },
-            {
-              "t": "OMU",
-              "n": "Old Mutual",
-              "p": 13.88,
-              "c": -0.72,
-              "m": 56.075722752,
-              "v": 31347102,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743630,
-              "prev": 13.98
-            },
-            {
-              "t": "QLT",
-              "n": "Quilter",
-              "p": 39.56,
-              "c": -1.3,
-              "m": 53.43475712,
-              "v": 4160034,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743632,
-              "prev": 40.08
-            },
-            {
-              "t": "MTM",
-              "n": "Momentum Metropolitan",
-              "p": 37.5,
-              "c": -1.83,
-              "m": 48.306765824,
-              "v": 9478957,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743827,
-              "prev": 38.2
-            },
-            {
-              "t": "SNT",
-              "n": "Santam",
-              "p": 413.99,
-              "c": 0.97,
-              "m": 45.222703104,
-              "v": 201920,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743655,
-              "prev": 410.0
-            },
-            {
-              "t": "KST",
-              "n": "PSG Financial Services",
-              "p": 33.61,
-              "c": 3.1,
-              "m": 41.590255616,
-              "v": 4879777,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743637,
-              "prev": 32.6
+              "qtime": 1794582038,
+              "prev": null
             },
             {
               "t": "INL",
               "n": "Investec Ltd",
-              "p": 136.15,
-              "c": -3.44,
-              "m": 34.646781952,
-              "v": 2205279,
+              "p": 139.72,
+              "c": -0.56,
+              "m": null,
+              "v": 261320,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743650,
-              "prev": 141.0
+              "qtime": 1794582014,
+              "prev": null
+            },
+            {
+              "t": "INP",
+              "n": "Investec plc",
+              "p": 142.35,
+              "c": 0.23,
+              "m": null,
+              "v": 429330,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582196,
+              "prev": null
+            },
+            {
+              "t": "SLM",
+              "n": "Sanlam",
+              "p": 87.16,
+              "c": -1.62,
+              "m": null,
+              "v": 2110478,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582406,
+              "prev": null
+            },
+            {
+              "t": "ABG",
+              "n": "Absa Group",
+              "p": 230.09,
+              "c": -1.22,
+              "m": null,
+              "v": 3290359,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582516,
+              "prev": null
+            },
+            {
+              "t": "NED",
+              "n": "Nedbank Group",
+              "p": 289.3,
+              "c": -2.7,
+              "m": null,
+              "v": 1459981,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582532,
+              "prev": null
+            },
+            {
+              "t": "OMU",
+              "n": "Old Mutual",
+              "p": 14.91,
+              "c": -1.45,
+              "m": null,
+              "v": 8444819,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582229,
+              "prev": null
+            },
+            {
+              "t": "OUT",
+              "n": "OUTsurance",
+              "p": 93.22,
+              "c": -0.66,
+              "m": null,
+              "v": 3455472,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582057,
+              "prev": null
+            },
+            {
+              "t": "REM",
+              "n": "Remgro",
+              "p": 212.86,
+              "c": -0.3,
+              "m": null,
+              "v": 791534,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582040,
+              "prev": null
+            },
+            {
+              "t": "SNT",
+              "n": "Santam",
+              "p": 490.0,
+              "c": -0.19,
+              "m": null,
+              "v": 75618,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582583,
+              "prev": null
+            },
+            {
+              "t": "RNI",
+              "n": "Reinet Investments",
+              "p": 446.53,
+              "c": -0.32,
+              "m": null,
+              "v": 224070,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582042,
+              "prev": null
+            },
+            {
+              "t": "MTM",
+              "n": "Momentum Metropolitan",
+              "p": 40.59,
+              "c": -0.98,
+              "m": null,
+              "v": 780118,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582335,
+              "prev": null
+            },
+            {
+              "t": "DSY",
+              "n": "Discovery",
+              "p": 278.44,
+              "c": -0.66,
+              "m": null,
+              "v": 1250049,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582172,
+              "prev": null
             },
             {
               "t": "JSE",
               "n": "JSE Ltd",
-              "p": 157.0,
-              "c": 1.86,
-              "m": 13.04772096,
-              "v": 310943,
+              "p": 155.7,
+              "c": 0.33,
+              "m": null,
+              "v": 124679,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743604,
-              "prev": 154.14
+              "qtime": 1794582041,
+              "prev": null
             },
             {
-              "t": "AFH",
-              "n": "Alexander Forbes",
-              "p": 7.4,
-              "c": 8.5,
-              "m": 9.43136256,
-              "v": 1071620,
+              "t": "KST",
+              "n": "PSG Financial Services",
+              "p": 30.98,
+              "c": -0.58,
+              "m": null,
+              "v": 577870,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743634,
-              "prev": 6.82
+              "qtime": 1794582006,
+              "prev": null
             },
             {
               "t": "BAT",
               "n": "Brait",
-              "p": 2.15,
-              "c": 8.59,
-              "m": 8.30477312,
-              "v": 198407091,
+              "p": 1.78,
+              "c": -3.78,
+              "m": null,
+              "v": 2194941,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743754,
-              "prev": 1.98
+              "qtime": 1794582243,
+              "prev": null
             },
             {
               "t": "PPE",
               "n": "Purple Group",
-              "p": 1.97,
-              "c": 2.07,
-              "m": 2.87292928,
-              "v": 404037,
+              "p": 1.75,
+              "c": -2.23,
+              "m": null,
+              "v": 1176606,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789742461,
-              "prev": 1.93
+              "qtime": 1794582028,
+              "prev": null
+            },
+            {
+              "t": "AFH",
+              "n": "Alexander Forbes",
+              "p": 7.39,
+              "c": 1.23,
+              "m": null,
+              "v": 18277,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582002,
+              "prev": null
+            },
+            {
+              "t": "QLT",
+              "n": "Quilter",
+              "p": 42.61,
+              "c": 0.49,
+              "m": null,
+              "v": 1797014,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582052,
+              "prev": null
             },
             {
               "t": "ZED",
               "n": "Zeder Investments",
-              "p": 1.03,
-              "c": -0.96,
-              "m": 1.585844992,
-              "v": 600,
+              "p": 1.09,
+              "c": -0.91,
+              "m": null,
+              "v": 100,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789716807,
-              "prev": 1.04
+              "qtime": 1794580940,
+              "prev": null
             }
           ]
         },
@@ -492,230 +492,230 @@
             {
               "t": "NRP",
               "n": "NEPI Rockcastle",
-              "p": 143.82,
-              "c": -0.79,
-              "m": 101.7237504,
-              "v": 3280934,
+              "p": 146.0,
+              "c": 0.69,
+              "m": null,
+              "v": 895113,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743607,
-              "prev": 144.96
+              "qtime": 1794582004,
+              "prev": null
             },
             {
               "t": "GRT",
               "n": "Growthpoint Properties",
-              "p": 15.8,
-              "c": -1.37,
-              "m": 53.504016384,
-              "v": 24926088,
+              "p": 16.28,
+              "c": 0.18,
+              "m": null,
+              "v": 6131520,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743651,
-              "prev": 16.02
-            },
-            {
-              "t": "FTA",
-              "n": "Fairvest",
-              "p": 19.85,
-              "c": 0.4,
-              "m": 41.856688128,
-              "v": 44665,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743609,
-              "prev": 19.77
+              "qtime": 1794582159,
+              "prev": null
             },
             {
               "t": "RDF",
               "n": "Redefine Properties",
-              "p": 5.89,
-              "c": -2.0,
-              "m": 41.100279808,
-              "v": 69284100,
+              "p": 6.65,
+              "c": 1.37,
+              "m": null,
+              "v": 10321526,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743651,
-              "prev": 6.01
-            },
-            {
-              "t": "VKE",
-              "n": "Vukile Property Fund",
-              "p": 24.09,
-              "c": 1.86,
-              "m": 35.94971136,
-              "v": 29654844,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743630,
-              "prev": 23.65
-            },
-            {
-              "t": "FFB",
-              "n": "Fortress REIT A",
-              "p": 25.4,
-              "c": 3.08,
-              "m": 32.512165888,
-              "v": 7448926,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743630,
-              "prev": 24.64
-            },
-            {
-              "t": "SRE",
-              "n": "Sirius Real Estate",
-              "p": 20.0,
-              "c": -2.44,
-              "m": 31.645853696,
-              "v": 1026190,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743607,
-              "prev": 20.5
+              "qtime": 1794582051,
+              "prev": null
             },
             {
               "t": "RES",
               "n": "Resilient REIT",
-              "p": 77.67,
-              "c": 0.8,
-              "m": 25.94763776,
-              "v": 1264960,
+              "p": 76.75,
+              "c": 0.59,
+              "m": null,
+              "v": 478126,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743650,
-              "prev": 77.05
+              "qtime": 1794582033,
+              "prev": null
             },
             {
-              "t": "HYP",
-              "n": "Hyprop Investments",
-              "p": 61.21,
-              "c": 2.44,
-              "m": 25.666072576,
-              "v": 4157720,
+              "t": "FFB",
+              "n": "Fortress REIT A",
+              "p": 25.25,
+              "c": 1.0,
+              "m": null,
+              "v": 648722,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743656,
-              "prev": 59.75
+              "qtime": 1794582044,
+              "prev": null
             },
             {
-              "t": "LTE",
-              "n": "Lighthouse Capital",
-              "p": 8.2,
-              "c": 0.0,
-              "m": 17.274421248,
-              "v": 3958524,
+              "t": "VKE",
+              "n": "Vukile Property Fund",
+              "p": 25.7,
+              "c": 0.43,
+              "m": null,
+              "v": 2726744,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743653,
-              "prev": 8.2
-            },
-            {
-              "t": "EQU",
-              "n": "Equites Property Fund",
-              "p": 18.13,
-              "c": 1.97,
-              "m": 15.741275136,
-              "v": 4534327,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743603,
-              "prev": 17.78
-            },
-            {
-              "t": "ATT",
-              "n": "Attacq",
-              "p": 17.92,
-              "c": -0.06,
-              "m": 12.539891712,
-              "v": 2098907,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743653,
-              "prev": 17.93
-            },
-            {
-              "t": "SAC",
-              "n": "SA Corporate Real Estate",
-              "p": 3.5,
-              "c": 1.74,
-              "m": 9.576749056,
-              "v": 8855860,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743629,
-              "prev": 3.44
+              "qtime": 1794582044,
+              "prev": null
             },
             {
               "t": "SSS",
               "n": "Stor-Age Property REIT",
-              "p": 16.36,
-              "c": 3.61,
-              "m": 8.388749312,
-              "v": 2395213,
+              "p": 16.45,
+              "c": 0.61,
+              "m": null,
+              "v": 408971,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743623,
-              "prev": 15.79
+              "qtime": 1794582017,
+              "prev": null
             },
             {
-              "t": "DIB",
-              "n": "Dipula Income Fund",
-              "p": 6.74,
-              "c": -2.03,
-              "m": 8.012361216,
-              "v": 4463712,
+              "t": "HYP",
+              "n": "Hyprop Investments",
+              "p": 58.6,
+              "c": -0.36,
+              "m": null,
+              "v": 358661,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743807,
-              "prev": 6.88
+              "qtime": 1794582171,
+              "prev": null
+            },
+            {
+              "t": "EQU",
+              "n": "Equites Property Fund",
+              "p": 17.65,
+              "c": 0.06,
+              "m": null,
+              "v": 115339,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582013,
+              "prev": null
             },
             {
               "t": "EMI",
               "n": "Emira Property Fund",
-              "p": 14.48,
-              "c": 2.7,
-              "m": 6.770505216,
-              "v": 1360062,
+              "p": 13.8,
+              "c": 0.66,
+              "m": null,
+              "v": 24205,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743911,
-              "prev": 14.1
+              "qtime": 1794582047,
+              "prev": null
             },
             {
-              "t": "SEA",
-              "n": "Spear REIT",
-              "p": 12.74,
+              "t": "FTA",
+              "n": "Fairvest",
+              "p": 19.5,
               "c": 0.0,
-              "m": 6.43998464,
-              "v": 5843145,
+              "m": null,
+              "v": 96,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743934,
-              "prev": 12.74
+              "qtime": 1794321440,
+              "prev": null
+            },
+            {
+              "t": "ATT",
+              "n": "Attacq",
+              "p": 18.05,
+              "c": 1.46,
+              "m": null,
+              "v": 550503,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582050,
+              "prev": null
+            },
+            {
+              "t": "SAC",
+              "n": "SA Corporate Real Estate",
+              "p": 3.48,
+              "c": 0.58,
+              "m": null,
+              "v": 3556757,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582027,
+              "prev": null
             },
             {
               "t": "OCT",
               "n": "Octodec Investments",
-              "p": 17.68,
-              "c": 1.26,
-              "m": 4.706372608,
-              "v": 132636,
+              "p": 18.6,
+              "c": -1.33,
+              "m": null,
+              "v": 116941,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743655,
-              "prev": 17.46
+              "qtime": 1794582015,
+              "prev": null
+            },
+            {
+              "t": "DIB",
+              "n": "Dipula Income Fund",
+              "p": 7.45,
+              "c": 0.4,
+              "m": null,
+              "v": 3660939,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582044,
+              "prev": null
+            },
+            {
+              "t": "SEA",
+              "n": "Spear REIT",
+              "p": 13.55,
+              "c": 2.57,
+              "m": null,
+              "v": 504135,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582037,
+              "prev": null
+            },
+            {
+              "t": "LTE",
+              "n": "Lighthouse Capital",
+              "p": 8.23,
+              "c": 0.12,
+              "m": null,
+              "v": 460378,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582013,
+              "prev": null
             },
             {
               "t": "TEX",
               "n": "Texton Property Fund",
-              "p": 2.75,
+              "p": 2.56,
               "c": 0.0,
-              "m": 0.81977088,
-              "v": 1026,
+              "m": null,
+              "v": 5180,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789551734,
-              "prev": 2.75
+              "qtime": 1794490216,
+              "prev": null
+            },
+            {
+              "t": "SRE",
+              "n": "Sirius Real Estate",
+              "p": 22.58,
+              "c": 0.76,
+              "m": null,
+              "v": 229282,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582042,
+              "prev": null
             }
           ]
         },
@@ -729,242 +729,242 @@
             {
               "t": "CFR",
               "n": "Compagnie Financiere Richemont",
-              "p": 3323.26,
-              "c": -2.48,
-              "m": 1953.878376448,
-              "v": 193829,
+              "p": 3430.02,
+              "c": -3.14,
+              "m": null,
+              "v": 749219,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743631,
-              "prev": 3407.84
-            },
-            {
-              "t": "PPH",
-              "n": "Pepkor Holdings",
-              "p": 18.28,
-              "c": 1.56,
-              "m": 67.405950976,
-              "v": 35554596,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743996,
-              "prev": 18.0
-            },
-            {
-              "t": "MRP",
-              "n": "Mr Price Group",
-              "p": 163.13,
-              "c": -0.2,
-              "m": 41.94125824,
-              "v": 1583847,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743637,
-              "prev": 163.45
+              "qtime": 1794582055,
+              "prev": null
             },
             {
               "t": "WHL",
               "n": "Woolworths Holdings",
-              "p": 38.22,
-              "c": -0.47,
-              "m": 33.598779392,
-              "v": 38240407,
+              "p": 34.14,
+              "c": -5.69,
+              "m": null,
+              "v": 10049659,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743746,
-              "prev": 38.4
+              "qtime": 1794582610,
+              "prev": null
             },
             {
-              "t": "ADH",
-              "n": "Advtech",
-              "p": 52.43,
-              "c": 3.01,
-              "m": 28.511434752,
-              "v": 2377893,
+              "t": "MRP",
+              "n": "Mr Price Group",
+              "p": 186.5,
+              "c": -2.77,
+              "m": null,
+              "v": 648044,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744399,
-              "prev": 50.9
+              "qtime": 1794582009,
+              "prev": null
             },
             {
-              "t": "MTH",
-              "n": "Motus Holdings",
-              "p": 113.33,
-              "c": 0.68,
-              "m": 18.522591232,
-              "v": 774027,
+              "t": "PPH",
+              "n": "Pepkor Holdings",
+              "p": 18.54,
+              "c": -2.73,
+              "m": null,
+              "v": 14094590,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743648,
-              "prev": 112.57
-            },
-            {
-              "t": "TRU",
-              "n": "Truworths",
-              "p": 42.49,
-              "c": -1.02,
-              "m": 15.817773056,
-              "v": 3936310,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743613,
-              "prev": 42.93
-            },
-            {
-              "t": "SDO",
-              "n": "Stadio Holdings",
-              "p": 18.49,
-              "c": 22.86,
-              "m": 15.594397696,
-              "v": 22422858,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789744043,
-              "prev": 15.05
+              "qtime": 1794582594,
+              "prev": null
             },
             {
               "t": "TFG",
               "n": "The Foschini Group",
-              "p": 49.4,
-              "c": -3.14,
-              "m": 15.575774208,
-              "v": 5718528,
+              "p": 54.03,
+              "c": -1.96,
+              "m": null,
+              "v": 2086971,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744132,
-              "prev": 51.0
-            },
-            {
-              "t": "SUI",
-              "n": "Sun International",
-              "p": 46.58,
-              "c": -0.62,
-              "m": 11.16449792,
-              "v": 980481,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743642,
-              "prev": 46.87
+              "qtime": 1794582044,
+              "prev": null
             },
             {
               "t": "ITE",
               "n": "Italtile",
-              "p": 8.49,
-              "c": 4.04,
-              "m": 9.925809152,
-              "v": 286966,
+              "p": 7.9,
+              "c": -1.99,
+              "m": null,
+              "v": 31677,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743850,
-              "prev": 8.16
+              "qtime": 1794582007,
+              "prev": null
             },
             {
-              "t": "TSG",
-              "n": "Tsogo Sun",
-              "p": 7.35,
-              "c": 5.91,
-              "m": 7.131613696,
-              "v": 2090396,
+              "t": "MTH",
+              "n": "Motus Holdings",
+              "p": 108.77,
+              "c": -1.5,
+              "m": null,
+              "v": 230255,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744160,
-              "prev": 6.94
+              "qtime": 1794582034,
+              "prev": null
+            },
+            {
+              "t": "TRU",
+              "n": "Truworths",
+              "p": 47.71,
+              "c": -0.4,
+              "m": null,
+              "v": 1193196,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582610,
+              "prev": null
+            },
+            {
+              "t": "SUI",
+              "n": "Sun International",
+              "p": 46.81,
+              "c": -0.59,
+              "m": null,
+              "v": 124212,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582007,
+              "prev": null
+            },
+            {
+              "t": "ADH",
+              "n": "Advtech",
+              "p": 50.57,
+              "c": -1.31,
+              "m": null,
+              "v": 528818,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582007,
+              "prev": null
             },
             {
               "t": "FBR",
               "n": "Famous Brands",
-              "p": 51.55,
-              "c": 0.0,
-              "m": 5.117307904,
-              "v": 273295,
+              "p": 50.4,
+              "c": -0.14,
+              "m": null,
+              "v": 63274,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743608,
-              "prev": 51.55
-            },
-            {
-              "t": "HDC",
-              "n": "Hudaco Industries",
-              "p": 185.0,
-              "c": 0.65,
-              "m": 4.97432832,
-              "v": 104181,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743644,
-              "prev": 183.8
-            },
-            {
-              "t": "CAT",
-              "n": "Caxton and CTP Publishers",
-              "p": 12.0,
-              "c": 0.84,
-              "m": 4.24217088,
-              "v": 22043,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789742117,
-              "prev": 11.9
-            },
-            {
-              "t": "SUR",
-              "n": "Spur Corporation",
-              "p": 43.46,
-              "c": 2.23,
-              "m": 3.526696192,
-              "v": 34663,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743647,
-              "prev": 42.51
+              "qtime": 1794582021,
+              "prev": null
             },
             {
               "t": "CMH",
               "n": "Combined Motor Holdings",
-              "p": 36.0,
-              "c": -1.37,
-              "m": 2.499292928,
-              "v": 95331,
+              "p": 37.5,
+              "c": 0.59,
+              "m": null,
+              "v": 11910,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743630,
-              "prev": 36.5
+              "qtime": 1794582008,
+              "prev": null
             },
             {
-              "t": "CLH",
-              "n": "City Lodge Hotels",
-              "p": 4.38,
-              "c": 2.82,
-              "m": 2.378693632,
-              "v": 367617,
+              "t": "CAT",
+              "n": "Caxton and CTP Publishers",
+              "p": 12.2,
+              "c": 0.33,
+              "m": null,
+              "v": 42765,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743657,
-              "prev": 4.26
+              "qtime": 1794582046,
+              "prev": null
             },
             {
-              "t": "EMH",
-              "n": "eMedia Holdings",
-              "p": 1.89,
-              "c": 0.0,
-              "m": 1.244059776,
-              "v": 25000,
+              "t": "SUR",
+              "n": "Spur Corporation",
+              "p": 42.0,
+              "c": -4.91,
+              "m": null,
+              "v": 53515,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789651798,
-              "prev": 1.89
+              "qtime": 1794582045,
+              "prev": null
+            },
+            {
+              "t": "SDO",
+              "n": "Stadio Holdings",
+              "p": 14.71,
+              "c": -0.07,
+              "m": null,
+              "v": 372688,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582000,
+              "prev": null
             },
             {
               "t": "MTA",
               "n": "Metair Investments",
-              "p": 4.95,
-              "c": 0.0,
-              "m": 0.970417792,
-              "v": 41721,
+              "p": 2.95,
+              "c": -35.02,
+              "m": null,
+              "v": 700882,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743618,
-              "prev": 4.95
+              "qtime": 1794582041,
+              "prev": null
+            },
+            {
+              "t": "CLH",
+              "n": "City Lodge Hotels",
+              "p": 4.39,
+              "c": 0.92,
+              "m": null,
+              "v": 25007,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794579339,
+              "prev": null
+            },
+            {
+              "t": "EMH",
+              "n": "eMedia Holdings",
+              "p": 2.1,
+              "c": 0.0,
+              "m": null,
+              "v": 30860,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794558655,
+              "prev": null
+            },
+            {
+              "t": "TSG",
+              "n": "Tsogo Sun",
+              "p": 6.9,
+              "c": 0.0,
+              "m": null,
+              "v": 185869,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582031,
+              "prev": null
+            },
+            {
+              "t": "HDC",
+              "n": "Hudaco Industries",
+              "p": 184.0,
+              "c": -3.17,
+              "m": null,
+              "v": 2047,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582010,
+              "prev": null
             }
           ]
         },
@@ -978,182 +978,182 @@
             {
               "t": "SHP",
               "n": "Shoprite Holdings",
-              "p": 318.56,
-              "c": 1.71,
-              "m": 172.27235328,
-              "v": 2499930,
+              "p": 338.88,
+              "c": -0.19,
+              "m": null,
+              "v": 538615,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743601,
-              "prev": 313.2
+              "qtime": 1794582252,
+              "prev": null
             },
             {
               "t": "BID",
               "n": "Bidcorp",
-              "p": 444.52,
-              "c": 0.53,
-              "m": 148.578287616,
-              "v": 1323185,
+              "p": 460.46,
+              "c": 0.71,
+              "m": null,
+              "v": 349531,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743633,
-              "prev": 442.18
+              "qtime": 1794582165,
+              "prev": null
             },
             {
               "t": "CLS",
               "n": "Clicks Group",
-              "p": 204.13,
-              "c": -1.05,
-              "m": 47.299018752,
-              "v": 4460269,
+              "p": 209.67,
+              "c": 0.14,
+              "m": null,
+              "v": 780036,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744056,
-              "prev": 206.3
-            },
-            {
-              "t": "TBS",
-              "n": "Tiger Brands",
-              "p": 271.56,
-              "c": 1.95,
-              "m": 39.699337216,
-              "v": 924623,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743610,
-              "prev": 266.36
-            },
-            {
-              "t": "PMR",
-              "n": "Premier Group",
-              "p": 183.94,
-              "c": 2.19,
-              "m": 30.289354752,
-              "v": 2263363,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743617,
-              "prev": 180.0
-            },
-            {
-              "t": "AVI",
-              "n": "AVI Ltd",
-              "p": 84.73,
-              "c": 0.63,
-              "m": 28.27300864,
-              "v": 2471285,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743605,
-              "prev": 84.2
+              "qtime": 1794582005,
+              "prev": null
             },
             {
               "t": "DCP",
               "n": "Dis-Chem Pharmacies",
-              "p": 26.85,
-              "c": 0.6,
-              "m": 22.986545152,
-              "v": 4636566,
+              "p": 23.42,
+              "c": -1.35,
+              "m": null,
+              "v": 416557,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743620,
-              "prev": 26.69
+              "qtime": 1794582610,
+              "prev": null
             },
             {
               "t": "PIK",
               "n": "Pick n Pay Stores",
-              "p": 18.66,
-              "c": -1.01,
-              "m": 13.703591936,
-              "v": 3006573,
+              "p": 25.12,
+              "c": -1.84,
+              "m": null,
+              "v": 1192483,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743610,
-              "prev": 18.85
+              "qtime": 1794582610,
+              "prev": null
+            },
+            {
+              "t": "TBS",
+              "n": "Tiger Brands",
+              "p": 265.84,
+              "c": -0.35,
+              "m": null,
+              "v": 510920,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582205,
+              "prev": null
+            },
+            {
+              "t": "AVI",
+              "n": "AVI Ltd",
+              "p": 83.33,
+              "c": -0.63,
+              "m": null,
+              "v": 872386,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582059,
+              "prev": null
             },
             {
               "t": "SPP",
               "n": "The SPAR Group",
-              "p": 45.8,
-              "c": 2.81,
-              "m": 8.818352128,
-              "v": 3499528,
+              "p": 46.7,
+              "c": -4.4,
+              "m": null,
+              "v": 1622487,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744130,
-              "prev": 44.55
+              "qtime": 1794582015,
+              "prev": null
             },
             {
               "t": "OCE",
               "n": "Oceana Group",
-              "p": 64.0,
-              "c": 0.31,
-              "m": 8.305897472,
-              "v": 430746,
+              "p": 70.23,
+              "c": 0.33,
+              "m": null,
+              "v": 44380,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744223,
-              "prev": 63.8
-            },
-            {
-              "t": "ARL",
-              "n": "Astral Foods",
-              "p": 198.0,
-              "c": -0.98,
-              "m": 7.659223552,
-              "v": 220917,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743655,
-              "prev": 199.95
+              "qtime": 1794582058,
+              "prev": null
             },
             {
               "t": "RCL",
               "n": "RCL Foods",
-              "p": 6.01,
-              "c": -10.96,
-              "m": 5.409404928,
-              "v": 4120749,
+              "p": 7.33,
+              "c": 0.0,
+              "m": null,
+              "v": 1600,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743779,
-              "prev": 6.75
+              "qtime": 1794582018,
+              "prev": null
             },
             {
-              "t": "KAL",
-              "n": "Kaap Agri",
-              "p": 47.8,
-              "c": -0.38,
-              "m": 3.26575488,
-              "v": 18743,
+              "t": "PMR",
+              "n": "Premier Group",
+              "p": 187.0,
+              "c": 0.31,
+              "m": null,
+              "v": 337753,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743638,
-              "prev": 47.98
+              "qtime": 1794582026,
+              "prev": null
+            },
+            {
+              "t": "ARL",
+              "n": "Astral Foods",
+              "p": 192.53,
+              "c": -2.53,
+              "m": null,
+              "v": 52521,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582016,
+              "prev": null
+            },
+            {
+              "t": "LBR",
+              "n": "Libstar Holdings",
+              "p": 3.9,
+              "c": 0.0,
+              "m": null,
+              "v": 15221,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794409201,
+              "prev": null
             },
             {
               "t": "SHG",
               "n": "Sea Harvest Group",
               "p": 8.8,
-              "c": 3.29,
-              "m": 2.907526912,
-              "v": 61066,
+              "c": 0.0,
+              "m": null,
+              "v": 43,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743636,
-              "prev": 8.52
+              "qtime": 1794406846,
+              "prev": null
             },
             {
-              "t": "LBR",
-              "n": "Libstar Holdings",
-              "p": 3.6,
-              "c": 0.0,
-              "m": 2.1139456,
-              "v": 318117,
+              "t": "KAL",
+              "n": "Kaap Agri",
+              "p": 44.49,
+              "c": -1.57,
+              "m": null,
+              "v": 548,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743651,
-              "prev": 3.6
+              "qtime": 1794581310,
+              "prev": null
             }
           ]
         },
@@ -1167,170 +1167,170 @@
             {
               "t": "BVT",
               "n": "Bidvest Group",
-              "p": 233.66,
-              "c": 1.5,
-              "m": 79.418171392,
-              "v": 2591997,
+              "p": 248.6,
+              "c": -0.61,
+              "m": null,
+              "v": 797337,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743625,
-              "prev": 230.2
-            },
-            {
-              "t": "GND",
-              "n": "Grindrod",
-              "p": 29.88,
-              "c": 3.07,
-              "m": 19.947739136,
-              "v": 4989077,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743789,
-              "prev": 28.99
-            },
-            {
-              "t": "PPC",
-              "n": "PPC Ltd",
-              "p": 8.01,
-              "c": 3.49,
-              "m": 11.750595584,
-              "v": 12916943,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743638,
-              "prev": 7.74
+              "qtime": 1794582052,
+              "prev": null
             },
             {
               "t": "RLO",
               "n": "Reunert",
-              "p": 56.36,
-              "c": 6.88,
-              "m": 8.8559872,
-              "v": 2718932,
+              "p": 50.0,
+              "c": -6.4,
+              "m": null,
+              "v": 1116877,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743647,
-              "prev": 52.73
-            },
-            {
-              "t": "RBX",
-              "n": "Raubex Group",
-              "p": 42.99,
-              "c": 3.12,
-              "m": 7.754376704,
-              "v": 1015944,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743805,
-              "prev": 41.69
-            },
-            {
-              "t": "WBO",
-              "n": "Wilson Bayly Holmes-Ovcon",
-              "p": 139.52,
-              "c": 0.03,
-              "m": 7.440310784,
-              "v": 1017190,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743653,
-              "prev": 139.48
-            },
-            {
-              "t": "KAP",
-              "n": "KAP Industrial Holdings",
-              "p": 2.79,
-              "c": 1.82,
-              "m": 6.996404224,
-              "v": 11166420,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743636,
-              "prev": 2.74
+              "qtime": 1794582367,
+              "prev": null
             },
             {
               "t": "SPG",
               "n": "Super Group",
-              "p": 18.3,
-              "c": 0.0,
-              "m": 6.182893056,
-              "v": 2463709,
+              "p": 17.62,
+              "c": -0.68,
+              "m": null,
+              "v": 157194,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743656,
-              "prev": 18.3
+              "qtime": 1794582019,
+              "prev": null
+            },
+            {
+              "t": "GND",
+              "n": "Grindrod",
+              "p": 27.32,
+              "c": -0.44,
+              "m": null,
+              "v": 558206,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582046,
+              "prev": null
+            },
+            {
+              "t": "RBX",
+              "n": "Raubex Group",
+              "p": 43.05,
+              "c": 1.73,
+              "m": null,
+              "v": 206416,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582049,
+              "prev": null
+            },
+            {
+              "t": "KAP",
+              "n": "KAP Industrial Holdings",
+              "p": 2.9,
+              "c": -1.36,
+              "m": null,
+              "v": 6756124,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582035,
+              "prev": null
+            },
+            {
+              "t": "WBO",
+              "n": "Wilson Bayly Holmes-Ovcon",
+              "p": 158.0,
+              "c": -0.63,
+              "m": null,
+              "v": 130462,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582052,
+              "prev": null
+            },
+            {
+              "t": "PPC",
+              "n": "PPC Ltd",
+              "p": 8.35,
+              "c": 0.48,
+              "m": null,
+              "v": 754379,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582041,
+              "prev": null
             },
             {
               "t": "NPK",
               "n": "Nampak",
-              "p": 460.0,
-              "c": -0.74,
-              "m": 3.86169984,
-              "v": 3533,
+              "p": 534.5,
+              "c": 0.85,
+              "m": null,
+              "v": 813,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743919,
-              "prev": 463.45
-            },
-            {
-              "t": "MMP",
-              "n": "Marshall Monteagle",
-              "p": 30.5,
-              "c": 0.0,
-              "m": 1.436552064,
-              "v": 1210,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789732399,
-              "prev": 30.5
-            },
-            {
-              "t": "SSK",
-              "n": "Stefanutti Stocks",
-              "p": 6.18,
-              "c": -1.12,
-              "m": 1.033565952,
-              "v": 69582,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789739908,
-              "prev": 6.25
+              "qtime": 1794582049,
+              "prev": null
             },
             {
               "t": "SNV",
               "n": "Santova",
-              "p": 7.74,
-              "c": -1.65,
-              "m": 0.996261312,
-              "v": 21128,
+              "p": 7.8,
+              "c": 0.0,
+              "m": null,
+              "v": 19871,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744201,
-              "prev": 7.87
-            },
-            {
-              "t": "ADR",
-              "n": "Adcorp Holdings",
-              "p": 5.8,
-              "c": -7.5,
-              "m": 0.613276288,
-              "v": 39513,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743649,
-              "prev": 6.27
+              "qtime": 1794553781,
+              "prev": null
             },
             {
               "t": "AEG",
               "n": "Aveng",
-              "p": 4.28,
-              "c": -0.23,
-              "m": 0.561874048,
-              "v": 4022,
+              "p": 3.69,
+              "c": -2.38,
+              "m": null,
+              "v": 70014,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789740393,
-              "prev": 4.29
+              "qtime": 1794582046,
+              "prev": null
+            },
+            {
+              "t": "ADR",
+              "n": "Adcorp Holdings",
+              "p": 6.5,
+              "c": 0.0,
+              "m": null,
+              "v": 9777,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794580897,
+              "prev": null
+            },
+            {
+              "t": "SSK",
+              "n": "Stefanutti Stocks",
+              "p": 6.85,
+              "c": 0.73,
+              "m": null,
+              "v": 23478,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582159,
+              "prev": null
+            },
+            {
+              "t": "MMP",
+              "n": "Marshall Monteagle",
+              "p": 30.0,
+              "c": 0.0,
+              "m": null,
+              "v": 3,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794321499,
+              "prev": null
             }
           ]
         },
@@ -1344,338 +1344,338 @@
             {
               "t": "BHG",
               "n": "BHP Group",
-              "p": 693.34,
-              "c": -1.18,
-              "m": 3524.215177216,
-              "v": 1005325,
+              "p": 675.31,
+              "c": 0.46,
+              "m": null,
+              "v": 348857,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743629,
-              "prev": 701.61
-            },
-            {
-              "t": "GLN",
-              "n": "Glencore",
-              "p": 121.51,
-              "c": -3.69,
-              "m": 1425.493458944,
-              "v": 5080822,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743749,
-              "prev": 126.17
+              "qtime": 1794582037,
+              "prev": null
             },
             {
               "t": "AGL",
               "n": "Anglo American",
-              "p": 861.04,
-              "c": -1.37,
-              "m": 922.593984512,
-              "v": 661022,
+              "p": 846.96,
+              "c": 0.62,
+              "m": null,
+              "v": 503511,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743614,
-              "prev": 872.97
+              "qtime": 1794582027,
+              "prev": null
+            },
+            {
+              "t": "GLN",
+              "n": "Glencore",
+              "p": 114.81,
+              "c": 1.7,
+              "m": null,
+              "v": 4168995,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582005,
+              "prev": null
             },
             {
               "t": "ANG",
               "n": "AngloGold Ashanti",
-              "p": 1627.18,
-              "c": -2.04,
-              "m": 822.977626112,
-              "v": 2939719,
+              "p": 1477.31,
+              "c": -0.14,
+              "m": null,
+              "v": 822776,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744175,
-              "prev": 1661.15
-            },
-            {
-              "t": "GFI",
-              "n": "Gold Fields",
-              "p": 688.78,
-              "c": -2.55,
-              "m": 613.631721472,
-              "v": 5419552,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743640,
-              "prev": 706.83
+              "qtime": 1794582007,
+              "prev": null
             },
             {
               "t": "VAL",
               "n": "Valterra Platinum (ex-Amplats)",
-              "p": 1410.08,
-              "c": -3.76,
-              "m": 372.216332288,
-              "v": 1739448,
+              "p": 1143.55,
+              "c": -1.12,
+              "m": null,
+              "v": 671666,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744369,
-              "prev": 1465.11
-            },
-            {
-              "t": "S32",
-              "n": "South32",
-              "p": 57.09,
-              "c": 0.71,
-              "m": 255.84459776,
-              "v": 3556060,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743647,
-              "prev": 56.69
-            },
-            {
-              "t": "IMP",
-              "n": "Impala Platinum",
-              "p": 230.35,
-              "c": -3.23,
-              "m": 206.754906112,
-              "v": 5318957,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743951,
-              "prev": 238.04
-            },
-            {
-              "t": "HAR",
-              "n": "Harmony Gold",
-              "p": 319.71,
-              "c": -1.91,
-              "m": 199.811530752,
-              "v": 6290764,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789744155,
-              "prev": 325.93
-            },
-            {
-              "t": "SSW",
-              "n": "Sibanye-Stillwater",
-              "p": 46.45,
-              "c": -1.94,
-              "m": 131.479846912,
-              "v": 22684396,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743886,
-              "prev": 47.37
-            },
-            {
-              "t": "NPH",
-              "n": "Northam Platinum",
-              "p": 292.3,
-              "c": -2.5,
-              "m": 115.085697024,
-              "v": 2819456,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743885,
-              "prev": 299.79
-            },
-            {
-              "t": "MNP",
-              "n": "Mondi",
-              "p": 180.49,
-              "c": -1.69,
-              "m": 79.559606272,
-              "v": 1575517,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743648,
-              "prev": 183.59
+              "qtime": 1794582574,
+              "prev": null
             },
             {
               "t": "KIO",
               "n": "Kumba Iron Ore",
-              "p": 225.13,
-              "c": 0.16,
-              "m": 72.080523264,
-              "v": 1145937,
+              "p": 219.75,
+              "c": -0.99,
+              "m": null,
+              "v": 346255,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743645,
-              "prev": 224.78
+              "qtime": 1794582048,
+              "prev": null
             },
             {
-              "t": "PAN",
-              "n": "Pan African Resources",
-              "p": 28.1,
-              "c": 1.66,
-              "m": 59.795423232,
-              "v": 26175063,
+              "t": "GFI",
+              "n": "Gold Fields",
+              "p": 606.47,
+              "c": 0.11,
+              "m": null,
+              "v": 1245889,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743851,
-              "prev": 27.64
+              "qtime": 1794582000,
+              "prev": null
+            },
+            {
+              "t": "IMP",
+              "n": "Impala Platinum",
+              "p": 177.56,
+              "c": -1.83,
+              "m": null,
+              "v": 1866287,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582228,
+              "prev": null
+            },
+            {
+              "t": "MNP",
+              "n": "Mondi",
+              "p": 176.62,
+              "c": 0.93,
+              "m": null,
+              "v": 236257,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582610,
+              "prev": null
+            },
+            {
+              "t": "SSW",
+              "n": "Sibanye-Stillwater",
+              "p": 37.64,
+              "c": -0.66,
+              "m": null,
+              "v": 9472396,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582129,
+              "prev": null
+            },
+            {
+              "t": "HAR",
+              "n": "Harmony Gold",
+              "p": 259.72,
+              "c": -0.24,
+              "m": null,
+              "v": 1194346,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582024,
+              "prev": null
             },
             {
               "t": "EXX",
               "n": "Exxaro Resources",
-              "p": 184.08,
-              "c": -2.6,
-              "m": 43.10112256,
-              "v": 2914353,
+              "p": 181.28,
+              "c": 0.64,
+              "m": null,
+              "v": 733009,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743632,
-              "prev": 189.0
+              "qtime": 1794582050,
+              "prev": null
             },
             {
-              "t": "DRD",
-              "n": "DRDGOLD",
-              "p": 42.41,
-              "c": -0.21,
-              "m": 36.843962368,
-              "v": 4521080,
+              "t": "NPH",
+              "n": "Northam Platinum",
+              "p": 242.2,
+              "c": -1.02,
+              "m": null,
+              "v": 784075,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743830,
-              "prev": 42.5
-            },
-            {
-              "t": "ARI",
-              "n": "African Rainbow Minerals",
-              "p": 174.81,
-              "c": -3.93,
-              "m": 35.0971904,
-              "v": 511229,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789744009,
-              "prev": 181.96
-            },
-            {
-              "t": "OMN",
-              "n": "Omnia Holdings",
-              "p": 123.5,
-              "c": 0.19,
-              "m": 19.324153856,
-              "v": 1321604,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743645,
-              "prev": 123.27
+              "qtime": 1794582137,
+              "prev": null
             },
             {
               "t": "TGA",
               "n": "Thungela Resources",
-              "p": 123.9,
-              "c": -3.1,
-              "m": 15.747303424,
-              "v": 1198637,
+              "p": 123.75,
+              "c": 2.42,
+              "m": null,
+              "v": 574111,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743608,
-              "prev": 127.87
+              "qtime": 1794582050,
+              "prev": null
             },
             {
-              "t": "AFE",
-              "n": "AECI",
-              "p": 101.67,
-              "c": -1.22,
-              "m": 10.727993344,
-              "v": 375471,
+              "t": "ARI",
+              "n": "African Rainbow Minerals",
+              "p": 151.71,
+              "c": 0.0,
+              "m": null,
+              "v": 483017,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743725,
-              "prev": 102.93
+              "qtime": 1794582026,
+              "prev": null
             },
             {
               "t": "SAP",
               "n": "Sappi",
-              "p": 13.27,
-              "c": 0.53,
-              "m": 8.055984128,
-              "v": 6390700,
+              "p": 10.81,
+              "c": -0.64,
+              "m": null,
+              "v": 1402408,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743655,
-              "prev": 13.2
+              "qtime": 1794582050,
+              "prev": null
+            },
+            {
+              "t": "DRD",
+              "n": "DRDGOLD",
+              "p": 39.59,
+              "c": -0.43,
+              "m": null,
+              "v": 314638,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582004,
+              "prev": null
+            },
+            {
+              "t": "PAN",
+              "n": "Pan African Resources",
+              "p": 24.46,
+              "c": 1.92,
+              "m": null,
+              "v": 3361901,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582271,
+              "prev": null
+            },
+            {
+              "t": "AFE",
+              "n": "AECI",
+              "p": 102.08,
+              "c": 1.88,
+              "m": null,
+              "v": 127392,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582011,
+              "prev": null
             },
             {
               "t": "AFT",
               "n": "Afrimat",
-              "p": 26.88,
-              "c": -4.24,
-              "m": 4.152706304,
-              "v": 5028481,
+              "p": 35.0,
+              "c": -0.62,
+              "m": null,
+              "v": 356751,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743604,
-              "prev": 28.07
+              "qtime": 1794582035,
+              "prev": null
+            },
+            {
+              "t": "OMN",
+              "n": "Omnia Holdings",
+              "p": 121.35,
+              "c": 0.11,
+              "m": null,
+              "v": 456581,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582020,
+              "prev": null
             },
             {
               "t": "MRF",
               "n": "Merafe Resources",
               "p": 1.36,
               "c": 0.0,
-              "m": 3.398812416,
-              "v": 1516969,
+              "m": null,
+              "v": 257181,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743640,
-              "prev": 1.36
-            },
-            {
-              "t": "ORN",
-              "n": "Orion Minerals",
-              "p": 0.29,
-              "c": 3.57,
-              "m": 2.596770304,
-              "v": 2882649,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743650,
-              "prev": 0.28
-            },
-            {
-              "t": "MCZ",
-              "n": "MC Mining",
-              "p": 3.0,
-              "c": 6.38,
-              "m": 2.534775552,
-              "v": 4000,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789743635,
-              "prev": 2.82
-            },
-            {
-              "t": "JBL",
-              "n": "Jubilee Metals Group",
-              "p": 0.47,
-              "c": 0.0,
-              "m": 1.589225216,
-              "v": 1115145,
-              "state": "CLOSED",
-              "basis": "close",
-              "qtime": 1789741760,
-              "prev": 0.47
+              "qtime": 1794574174,
+              "prev": null
             },
             {
               "t": "ACL",
               "n": "ArcelorMittal South Africa",
-              "p": 1.36,
-              "c": -0.73,
-              "m": 1.51587328,
-              "v": 1887206,
+              "p": 1.19,
+              "c": -1.65,
+              "m": null,
+              "v": 335129,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789743612,
-              "prev": 1.37
+              "qtime": 1794581390,
+              "prev": null
+            },
+            {
+              "t": "JBL",
+              "n": "Jubilee Metals Group",
+              "p": 0.35,
+              "c": 0.0,
+              "m": null,
+              "v": 1092382,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794580323,
+              "prev": null
+            },
+            {
+              "t": "ORN",
+              "n": "Orion Minerals",
+              "p": 0.26,
+              "c": 0.0,
+              "m": null,
+              "v": 273103,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794581195,
+              "prev": null
             },
             {
               "t": "WEZ",
               "n": "Wesizwe Platinum",
-              "p": 0.44,
+              "p": 0.36,
               "c": 0.0,
-              "m": 0.716243904,
-              "v": 232437,
+              "m": null,
+              "v": 129793,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789738950,
-              "prev": 0.44
+              "qtime": 1794488781,
+              "prev": null
+            },
+            {
+              "t": "MCZ",
+              "n": "MC Mining",
+              "p": 2.58,
+              "c": 10.26,
+              "m": null,
+              "v": 1110,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582037,
+              "prev": null
+            },
+            {
+              "t": "S32",
+              "n": "South32",
+              "p": 51.15,
+              "c": 0.1,
+              "m": null,
+              "v": 1594445,
+              "state": "CLOSED",
+              "basis": "close",
+              "qtime": 1794582551,
+              "prev": null
             }
           ]
         },
@@ -1689,37 +1689,37 @@
             {
               "t": "SOL",
               "n": "Sasol",
-              "p": 223.56,
-              "c": -2.41,
-              "m": 143.310389248,
-              "v": 6442631,
+              "p": 243.0,
+              "c": 3.22,
+              "m": null,
+              "v": 2600281,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1789744073,
-              "prev": 229.09
+              "qtime": 1794582163,
+              "prev": null
             },
             {
               "t": "TLM",
               "n": "TotalEnergies Marketing SA",
-              "p": 1.0,
+              "p": 1.18,
               "c": 0.0,
-              "m": 0.05658446,
-              "v": 2860,
+              "m": null,
+              "v": 2,
               "state": "CLOSED",
               "basis": "close",
-              "qtime": 1785916968,
-              "prev": 1.0
+              "qtime": 1794321806,
+              "prev": null
             }
           ]
         }
       ],
       "totals": {
         "listings": 134,
-        "marketCapAvailable": true,
-        "marketCapBillion": 18232.71,
-        "advancers": 55,
-        "decliners": 62,
-        "unchanged": 17
+        "marketCapAvailable": false,
+        "marketCapBillion": null,
+        "advancers": 49,
+        "decliners": 69,
+        "unchanged": 16
       },
       "unavailable": [
         "AIP",
@@ -1776,15 +1776,15 @@
     }
   },
   "fx": {
-    "fetchedAt": 1789772343.0440848,
-    "fetchedAtIso": "2026-09-19 00:59:03 SAST",
+    "fetchedAt": 1794638534.3937736,
+    "fetchedAtIso": "2026-11-14 08:42:14 SAST",
     "source": "Yahoo Finance - FX daily closes",
-    "sessionKey": "2026-09-18",
+    "sessionKey": "2026-11-13",
     "data": {
-      "asOf": "2026-09-19 00:59:03 SAST",
-      "asOfEpoch": 1789772343,
-      "sessionKey": "2026-09-18",
-      "sessionLabel": "Fri 18 Sep 2026",
+      "asOf": "2026-11-14 08:42:14 SAST",
+      "asOfEpoch": 1794638534,
+      "sessionKey": "2026-11-13",
+      "sessionLabel": "Fri 13 Nov 2026",
       "source": "Yahoo Finance FX daily closes",
       "windows": [
         "1W",
@@ -1798,181 +1798,21 @@
           "code": "USDZAR",
           "label": "USD/ZAR",
           "foreign": "USD",
-          "spot": 16.2463,
-          "previous": 16.2551,
-          "changePct": -0.05,
+          "spot": 16.9233,
+          "previous": 16.7584,
+          "changePct": 0.98,
           "windows": {
-            "1W": 0.42,
-            "1M": 0.9,
-            "3M": -1.76,
-            "6M": -4.87,
-            "1Y": -5.82
+            "1W": 2.35,
+            "1M": 2.52,
+            "3M": 4.13,
+            "6M": 2.96,
+            "1Y": -2.13
           },
-          "high1y": 17.491,
+          "high1y": 17.2021,
           "low1y": 15.71,
-          "avg1y": 16.5575,
+          "avg1y": 16.4407,
           "sessions": 261,
           "series": [
-            [
-              1782774000000,
-              16.4193
-            ],
-            [
-              1782860400000,
-              16.3748
-            ],
-            [
-              1782946800000,
-              16.3948
-            ],
-            [
-              1783033200000,
-              16.2633
-            ],
-            [
-              1783292400000,
-              16.2304
-            ],
-            [
-              1783378800000,
-              16.1987
-            ],
-            [
-              1783465200000,
-              16.3209
-            ],
-            [
-              1783551600000,
-              16.4003
-            ],
-            [
-              1783638000000,
-              16.315
-            ],
-            [
-              1783897200000,
-              16.3549
-            ],
-            [
-              1783983600000,
-              16.4678
-            ],
-            [
-              1784070000000,
-              16.3467
-            ],
-            [
-              1784156400000,
-              16.318
-            ],
-            [
-              1784242800000,
-              16.4012
-            ],
-            [
-              1784502000000,
-              16.5535
-            ],
-            [
-              1784588400000,
-              16.4999
-            ],
-            [
-              1784674800000,
-              16.46
-            ],
-            [
-              1784761200000,
-              16.3936
-            ],
-            [
-              1784847600000,
-              16.8159
-            ],
-            [
-              1785106800000,
-              16.7091
-            ],
-            [
-              1785193200000,
-              16.7786
-            ],
-            [
-              1785279600000,
-              16.702
-            ],
-            [
-              1785366000000,
-              16.6604
-            ],
-            [
-              1785452400000,
-              16.5
-            ],
-            [
-              1785711600000,
-              16.4583
-            ],
-            [
-              1785798000000,
-              16.523
-            ],
-            [
-              1785884400000,
-              16.3827
-            ],
-            [
-              1785970800000,
-              16.3048
-            ],
-            [
-              1786057200000,
-              16.3419
-            ],
-            [
-              1786316400000,
-              16.1519
-            ],
-            [
-              1786402800000,
-              16.1855
-            ],
-            [
-              1786489200000,
-              16.1852
-            ],
-            [
-              1786575600000,
-              16.1379
-            ],
-            [
-              1786662000000,
-              16.1833
-            ],
-            [
-              1786921200000,
-              16.1912
-            ],
-            [
-              1787007600000,
-              16.222
-            ],
-            [
-              1787094000000,
-              16.2528
-            ],
-            [
-              1787180400000,
-              16.0901
-            ],
-            [
-              1787266800000,
-              16.102
-            ],
-            [
-              1787526000000,
-              15.9938
-            ],
             [
               1787612400000,
               15.9927
@@ -2050,8 +1890,168 @@
               16.2551
             ],
             [
-              1789768362000,
-              16.2463
+              1789945200000,
+              16.2385
+            ],
+            [
+              1790031600000,
+              16.22
+            ],
+            [
+              1790118000000,
+              16.1618
+            ],
+            [
+              1790204400000,
+              16.3682
+            ],
+            [
+              1790290800000,
+              16.4305
+            ],
+            [
+              1790550000000,
+              16.3414
+            ],
+            [
+              1790636400000,
+              16.4056
+            ],
+            [
+              1790722800000,
+              16.391
+            ],
+            [
+              1790809200000,
+              16.4196
+            ],
+            [
+              1790895600000,
+              16.699
+            ],
+            [
+              1791154800000,
+              16.6534
+            ],
+            [
+              1791241200000,
+              16.6405
+            ],
+            [
+              1791327600000,
+              16.5263
+            ],
+            [
+              1791414000000,
+              16.6325
+            ],
+            [
+              1791500400000,
+              16.5878
+            ],
+            [
+              1791759600000,
+              16.5029
+            ],
+            [
+              1791846000000,
+              16.5445
+            ],
+            [
+              1791932400000,
+              16.4855
+            ],
+            [
+              1792018800000,
+              16.5833
+            ],
+            [
+              1792105200000,
+              16.5072
+            ],
+            [
+              1792364400000,
+              16.456
+            ],
+            [
+              1792450800000,
+              16.4186
+            ],
+            [
+              1792537200000,
+              16.3907
+            ],
+            [
+              1792623600000,
+              16.3701
+            ],
+            [
+              1792710000000,
+              16.4801
+            ],
+            [
+              1792972800000,
+              16.6252
+            ],
+            [
+              1793059200000,
+              16.6318
+            ],
+            [
+              1793145600000,
+              16.6388
+            ],
+            [
+              1793232000000,
+              16.6087
+            ],
+            [
+              1793318400000,
+              16.6066
+            ],
+            [
+              1793577600000,
+              16.6876
+            ],
+            [
+              1793664000000,
+              16.6008
+            ],
+            [
+              1793750400000,
+              16.5936
+            ],
+            [
+              1793836800000,
+              16.4018
+            ],
+            [
+              1793923200000,
+              16.4804
+            ],
+            [
+              1794182400000,
+              16.5354
+            ],
+            [
+              1794268800000,
+              16.3815
+            ],
+            [
+              1794355200000,
+              16.5235
+            ],
+            [
+              1794441600000,
+              16.601
+            ],
+            [
+              1794528000000,
+              16.7584
+            ],
+            [
+              1794633674000,
+              16.9233
             ]
           ]
         },
@@ -2059,181 +2059,21 @@
           "code": "EURZAR",
           "label": "EUR/ZAR",
           "foreign": "EUR",
-          "spot": 18.6729,
-          "previous": 18.653,
-          "changePct": 0.11,
+          "spot": 18.6512,
+          "previous": 18.5103,
+          "changePct": 0.76,
           "windows": {
-            "1W": -0.44,
-            "1M": -0.81,
-            "3M": -0.76,
-            "6M": -5.23,
-            "1Y": -7.77
+            "1W": 1.23,
+            "1M": 0.75,
+            "3M": -0.86,
+            "6M": -2.38,
+            "1Y": -6.36
           },
-          "high1y": 20.2804,
-          "low1y": 18.5182,
-          "avg1y": 19.2473,
+          "high1y": 19.8993,
+          "low1y": 18.3823,
+          "avg1y": 19.0129,
           "sessions": 261,
           "series": [
-            [
-              1782774000000,
-              18.7491
-            ],
-            [
-              1782860400000,
-              18.694
-            ],
-            [
-              1782946800000,
-              18.6675
-            ],
-            [
-              1783033200000,
-              18.5774
-            ],
-            [
-              1783292400000,
-              18.5538
-            ],
-            [
-              1783378800000,
-              18.5182
-            ],
-            [
-              1783465200000,
-              18.5827
-            ],
-            [
-              1783551600000,
-              18.731
-            ],
-            [
-              1783638000000,
-              18.6513
-            ],
-            [
-              1783897200000,
-              18.6505
-            ],
-            [
-              1783983600000,
-              18.7473
-            ],
-            [
-              1784070000000,
-              18.6877
-            ],
-            [
-              1784156400000,
-              18.7191
-            ],
-            [
-              1784242800000,
-              18.773
-            ],
-            [
-              1784502000000,
-              18.9054
-            ],
-            [
-              1784588400000,
-              18.837
-            ],
-            [
-              1784674800000,
-              18.7695
-            ],
-            [
-              1784761200000,
-              18.7028
-            ],
-            [
-              1784847600000,
-              19.13
-            ],
-            [
-              1785106800000,
-              19.0391
-            ],
-            [
-              1785193200000,
-              19.0756
-            ],
-            [
-              1785279600000,
-              19.0174
-            ],
-            [
-              1785366000000,
-              19.1064
-            ],
-            [
-              1785452400000,
-              19.0128
-            ],
-            [
-              1785711600000,
-              19.0
-            ],
-            [
-              1785798000000,
-              19.0128
-            ],
-            [
-              1785884400000,
-              18.8933
-            ],
-            [
-              1785970800000,
-              18.8438
-            ],
-            [
-              1786057200000,
-              18.8351
-            ],
-            [
-              1786316400000,
-              18.6574
-            ],
-            [
-              1786402800000,
-              18.687
-            ],
-            [
-              1786489200000,
-              18.6814
-            ],
-            [
-              1786575600000,
-              18.6015
-            ],
-            [
-              1786662000000,
-              18.6686
-            ],
-            [
-              1786921200000,
-              18.7389
-            ],
-            [
-              1787007600000,
-              18.7887
-            ],
-            [
-              1787094000000,
-              18.8139
-            ],
-            [
-              1787180400000,
-              18.7889
-            ],
-            [
-              1787266800000,
-              18.8253
-            ],
-            [
-              1787526000000,
-              18.6827
-            ],
             [
               1787612400000,
               18.672
@@ -2311,8 +2151,168 @@
               18.653
             ],
             [
-              1789768201000,
-              18.6729
+              1789945200000,
+              18.6515
+            ],
+            [
+              1790031600000,
+              18.6164
+            ],
+            [
+              1790118000000,
+              18.5178
+            ],
+            [
+              1790204400000,
+              18.6284
+            ],
+            [
+              1790290800000,
+              18.6935
+            ],
+            [
+              1790550000000,
+              18.5916
+            ],
+            [
+              1790636400000,
+              18.6521
+            ],
+            [
+              1790722800000,
+              18.5874
+            ],
+            [
+              1790809200000,
+              18.5986
+            ],
+            [
+              1790895600000,
+              18.7821
+            ],
+            [
+              1791154800000,
+              18.7417
+            ],
+            [
+              1791241200000,
+              18.6647
+            ],
+            [
+              1791327600000,
+              18.6088
+            ],
+            [
+              1791414000000,
+              18.6299
+            ],
+            [
+              1791500400000,
+              18.599
+            ],
+            [
+              1791759600000,
+              18.4831
+            ],
+            [
+              1791846000000,
+              18.4625
+            ],
+            [
+              1791932400000,
+              18.4699
+            ],
+            [
+              1792018800000,
+              18.5648
+            ],
+            [
+              1792105200000,
+              18.513
+            ],
+            [
+              1792364400000,
+              18.467
+            ],
+            [
+              1792450800000,
+              18.4115
+            ],
+            [
+              1792537200000,
+              18.3957
+            ],
+            [
+              1792623600000,
+              18.3906
+            ],
+            [
+              1792710000000,
+              18.4909
+            ],
+            [
+              1792972800000,
+              18.647
+            ],
+            [
+              1793059200000,
+              18.5848
+            ],
+            [
+              1793145600000,
+              18.5137
+            ],
+            [
+              1793232000000,
+              18.528
+            ],
+            [
+              1793318400000,
+              18.5662
+            ],
+            [
+              1793577600000,
+              18.6186
+            ],
+            [
+              1793664000000,
+              18.5796
+            ],
+            [
+              1793750400000,
+              18.5989
+            ],
+            [
+              1793836800000,
+              18.4163
+            ],
+            [
+              1793923200000,
+              18.4883
+            ],
+            [
+              1794182400000,
+              18.4245
+            ],
+            [
+              1794268800000,
+              18.3823
+            ],
+            [
+              1794355200000,
+              18.4541
+            ],
+            [
+              1794441600000,
+              18.4186
+            ],
+            [
+              1794528000000,
+              18.5103
+            ],
+            [
+              1794633674000,
+              18.6512
             ]
           ]
         },
@@ -2320,181 +2320,21 @@
           "code": "GBPZAR",
           "label": "GBP/ZAR",
           "foreign": "GBP",
-          "spot": 21.7512,
-          "previous": 21.7091,
-          "changePct": 0.19,
+          "spot": 22.3331,
+          "previous": 22.1705,
+          "changePct": 0.73,
           "windows": {
-            "1W": -0.59,
-            "1M": -1.01,
-            "3M": -0.35,
-            "6M": -4.51,
-            "1Y": -6.19
+            "1W": 1.11,
+            "1M": 1.91,
+            "3M": 1.52,
+            "6M": 1.1,
+            "1Y": -1.44
           },
-          "high1y": 23.3221,
+          "high1y": 22.7788,
           "low1y": 21.4809,
-          "avg1y": 22.2067,
+          "avg1y": 22.0642,
           "sessions": 261,
           "series": [
-            [
-              1782774000000,
-              21.7604
-            ],
-            [
-              1782860400000,
-              21.6907
-            ],
-            [
-              1782946800000,
-              21.7862
-            ],
-            [
-              1783033200000,
-              21.6928
-            ],
-            [
-              1783292400000,
-              21.6733
-            ],
-            [
-              1783378800000,
-              21.69
-            ],
-            [
-              1783465200000,
-              21.7837
-            ],
-            [
-              1783551600000,
-              21.9657
-            ],
-            [
-              1783638000000,
-              21.8821
-            ],
-            [
-              1783897200000,
-              21.8907
-            ],
-            [
-              1783983600000,
-              21.9839
-            ],
-            [
-              1784070000000,
-              21.9082
-            ],
-            [
-              1784156400000,
-              22.0955
-            ],
-            [
-              1784242800000,
-              22.1057
-            ],
-            [
-              1784502000000,
-              22.2512
-            ],
-            [
-              1784588400000,
-              22.164
-            ],
-            [
-              1784674800000,
-              22.0226
-            ],
-            [
-              1784761200000,
-              21.9279
-            ],
-            [
-              1784847600000,
-              22.3823
-            ],
-            [
-              1785106800000,
-              22.3073
-            ],
-            [
-              1785193200000,
-              22.2977
-            ],
-            [
-              1785279600000,
-              22.1905
-            ],
-            [
-              1785366000000,
-              22.2719
-            ],
-            [
-              1785452400000,
-              22.2085
-            ],
-            [
-              1785711600000,
-              22.2039
-            ],
-            [
-              1785798000000,
-              22.185
-            ],
-            [
-              1785884400000,
-              22.0359
-            ],
-            [
-              1785970800000,
-              21.9599
-            ],
-            [
-              1786057200000,
-              21.9891
-            ],
-            [
-              1786316400000,
-              21.7911
-            ],
-            [
-              1786402800000,
-              21.8674
-            ],
-            [
-              1786489200000,
-              21.8637
-            ],
-            [
-              1786575600000,
-              21.7812
-            ],
-            [
-              1786662000000,
-              21.8348
-            ],
-            [
-              1786921200000,
-              21.9323
-            ],
-            [
-              1787007600000,
-              21.98
-            ],
-            [
-              1787094000000,
-              21.998
-            ],
-            [
-              1787180400000,
-              21.8891
-            ],
-            [
-              1787266800000,
-              21.9734
-            ],
-            [
-              1787526000000,
-              21.8361
-            ],
             [
               1787612400000,
               21.8253
@@ -2572,8 +2412,168 @@
               21.7091
             ],
             [
-              1789766999000,
-              21.7512
+              1789945200000,
+              21.7579
+            ],
+            [
+              1790031600000,
+              21.7091
+            ],
+            [
+              1790118000000,
+              21.5806
+            ],
+            [
+              1790204400000,
+              21.6662
+            ],
+            [
+              1790290800000,
+              21.7082
+            ],
+            [
+              1790550000000,
+              21.6144
+            ],
+            [
+              1790636400000,
+              21.7409
+            ],
+            [
+              1790722800000,
+              21.6838
+            ],
+            [
+              1790809200000,
+              21.7787
+            ],
+            [
+              1790895600000,
+              22.0373
+            ],
+            [
+              1791154800000,
+              22.0525
+            ],
+            [
+              1791241200000,
+              21.9955
+            ],
+            [
+              1791327600000,
+              21.9363
+            ],
+            [
+              1791414000000,
+              21.9781
+            ],
+            [
+              1791500400000,
+              21.9426
+            ],
+            [
+              1791759600000,
+              21.8506
+            ],
+            [
+              1791846000000,
+              21.8555
+            ],
+            [
+              1791932400000,
+              21.8542
+            ],
+            [
+              1792018800000,
+              21.9393
+            ],
+            [
+              1792105200000,
+              21.9139
+            ],
+            [
+              1792364400000,
+              21.9463
+            ],
+            [
+              1792450800000,
+              21.8496
+            ],
+            [
+              1792537200000,
+              21.9199
+            ],
+            [
+              1792623600000,
+              21.9273
+            ],
+            [
+              1792710000000,
+              22.0957
+            ],
+            [
+              1792972800000,
+              22.2364
+            ],
+            [
+              1793059200000,
+              22.1934
+            ],
+            [
+              1793145600000,
+              22.1402
+            ],
+            [
+              1793232000000,
+              22.1324
+            ],
+            [
+              1793318400000,
+              22.2271
+            ],
+            [
+              1793577600000,
+              22.3346
+            ],
+            [
+              1793664000000,
+              22.26
+            ],
+            [
+              1793750400000,
+              22.285
+            ],
+            [
+              1793836800000,
+              22.1038
+            ],
+            [
+              1793923200000,
+              22.1754
+            ],
+            [
+              1794182400000,
+              22.088
+            ],
+            [
+              1794268800000,
+              22.0166
+            ],
+            [
+              1794355200000,
+              22.0552
+            ],
+            [
+              1794441600000,
+              22.0396
+            ],
+            [
+              1794528000000,
+              22.1705
+            ],
+            [
+              1794635430000,
+              22.3331
             ]
           ]
         },
@@ -2581,177 +2581,21 @@
           "code": "JPYZAR",
           "label": "JPY/ZAR",
           "foreign": "JPY",
-          "spot": 0.1036,
-          "previous": 0.1041,
-          "changePct": -0.43,
+          "spot": 0.1048,
+          "previous": 0.1039,
+          "changePct": 0.82,
           "windows": {
-            "1W": -1.71,
-            "1M": 2.24,
-            "3M": 1.29,
-            "6M": -3.1,
-            "1Y": -10.76
+            "1W": 0.21,
+            "1M": -0.2,
+            "3M": 2.91,
+            "6M": 1.15,
+            "1Y": -5.45
           },
-          "high1y": 0.1174,
+          "high1y": 0.1102,
           "low1y": 0.0998,
-          "avg1y": 0.1053,
-          "sessions": 261,
+          "avg1y": 0.1039,
+          "sessions": 260,
           "series": [
-            [
-              1782774000000,
-              0.1014
-            ],
-            [
-              1782860400000,
-              0.1007
-            ],
-            [
-              1782946800000,
-              0.1009
-            ],
-            [
-              1783033200000,
-              0.1007
-            ],
-            [
-              1783292400000,
-              0.1005
-            ],
-            [
-              1783378800000,
-              0.0998
-            ],
-            [
-              1783465200000,
-              0.1004
-            ],
-            [
-              1783551600000,
-              0.1009
-            ],
-            [
-              1783638000000,
-              0.1005
-            ],
-            [
-              1783897200000,
-              0.101
-            ],
-            [
-              1783983600000,
-              0.1014
-            ],
-            [
-              1784070000000,
-              0.1009
-            ],
-            [
-              1784156400000,
-              0.1007
-            ],
-            [
-              1784242800000,
-              0.101
-            ],
-            [
-              1784502000000,
-              0.1018
-            ],
-            [
-              1784588400000,
-              0.1016
-            ],
-            [
-              1784674800000,
-              0.1009
-            ],
-            [
-              1784761200000,
-              0.1005
-            ],
-            [
-              1784847600000,
-              0.1026
-            ],
-            [
-              1785106800000,
-              0.1021
-            ],
-            [
-              1785193200000,
-              0.1024
-            ],
-            [
-              1785279600000,
-              0.1019
-            ],
-            [
-              1785366000000,
-              0.102
-            ],
-            [
-              1785452400000,
-              0.103
-            ],
-            [
-              1785711600000,
-              0.1044
-            ],
-            [
-              1785798000000,
-              0.1049
-            ],
-            [
-              1785884400000,
-              0.1039
-            ],
-            [
-              1785970800000,
-              0.1035
-            ],
-            [
-              1786057200000,
-              0.1032
-            ],
-            [
-              1786316400000,
-              0.1022
-            ],
-            [
-              1786402800000,
-              0.1017
-            ],
-            [
-              1786489200000,
-              0.1016
-            ],
-            [
-              1786575600000,
-              0.1013
-            ],
-            [
-              1786662000000,
-              0.1015
-            ],
-            [
-              1786921200000,
-              0.1017
-            ],
-            [
-              1787007600000,
-              0.1018
-            ],
-            [
-              1787094000000,
-              0.1019
-            ],
-            [
-              1787180400000,
-              0.1017
-            ],
-            [
-              1787266800000,
-              0.1014
-            ],
             [
               1787526000000,
               0.1006
@@ -2833,8 +2677,164 @@
               0.1041
             ],
             [
-              1789766939000,
+              1789945200000,
+              0.1035
+            ],
+            [
+              1790031600000,
+              0.1032
+            ],
+            [
+              1790118000000,
+              0.1027
+            ],
+            [
+              1790204400000,
+              0.1034
+            ],
+            [
+              1790290800000,
+              0.1035
+            ],
+            [
+              1790550000000,
+              0.1038
+            ],
+            [
+              1790636400000,
+              0.1043
+            ],
+            [
+              1790722800000,
+              0.1041
+            ],
+            [
+              1790809200000,
+              0.1042
+            ],
+            [
+              1790895600000,
+              0.1057
+            ],
+            [
+              1791154800000,
+              0.1056
+            ],
+            [
+              1791241200000,
+              0.1053
+            ],
+            [
+              1791327600000,
+              0.1045
+            ],
+            [
+              1791414000000,
+              0.1052
+            ],
+            [
+              1791500400000,
+              0.1049
+            ],
+            [
+              1791759600000,
+              0.1043
+            ],
+            [
+              1791846000000,
+              0.1044
+            ],
+            [
+              1791932400000,
+              0.1041
+            ],
+            [
+              1792018800000,
+              0.105
+            ],
+            [
+              1792105200000,
+              0.1043
+            ],
+            [
+              1792364400000,
+              0.1042
+            ],
+            [
+              1792450800000,
               0.1036
+            ],
+            [
+              1792537200000,
+              0.1035
+            ],
+            [
+              1792623600000,
+              0.1035
+            ],
+            [
+              1792710000000,
+              0.1053
+            ],
+            [
+              1792972800000,
+              0.106
+            ],
+            [
+              1793059200000,
+              0.1056
+            ],
+            [
+              1793145600000,
+              0.1053
+            ],
+            [
+              1793232000000,
+              0.1052
+            ],
+            [
+              1793318400000,
+              0.1052
+            ],
+            [
+              1793577600000,
+              0.1058
+            ],
+            [
+              1793664000000,
+              0.1051
+            ],
+            [
+              1793750400000,
+              0.1047
+            ],
+            [
+              1793836800000,
+              0.1035
+            ],
+            [
+              1793923200000,
+              0.1046
+            ],
+            [
+              1794182400000,
+              0.1044
+            ],
+            [
+              1794268800000,
+              0.1037
+            ],
+            [
+              1794355200000,
+              0.1041
+            ],
+            [
+              1794441600000,
+              0.1039
+            ],
+            [
+              1794528000000,
+              0.1048
             ]
           ]
         },
@@ -2842,181 +2842,21 @@
           "code": "AUDZAR",
           "label": "AUD/ZAR",
           "foreign": "AUD",
-          "spot": 11.5795,
-          "previous": 11.5655,
-          "changePct": 0.12,
+          "spot": 11.462,
+          "previous": 11.4023,
+          "changePct": 0.52,
           "windows": {
-            "1W": 0.08,
-            "1M": 0.99,
-            "3M": 1.26,
-            "6M": -1.57,
-            "1Y": 1.99
+            "1W": 0.96,
+            "1M": 0.41,
+            "3M": -0.4,
+            "6M": -2.5,
+            "1Y": 2.53
           },
           "high1y": 12.0324,
           "low1y": 10.9403,
-          "avg1y": 11.4414,
+          "avg1y": 11.482,
           "sessions": 261,
           "series": [
-            [
-              1782774000000,
-              11.2998
-            ],
-            [
-              1782860400000,
-              11.3213
-            ],
-            [
-              1782946800000,
-              11.3053
-            ],
-            [
-              1783033200000,
-              11.2475
-            ],
-            [
-              1783292400000,
-              11.2531
-            ],
-            [
-              1783378800000,
-              11.2568
-            ],
-            [
-              1783465200000,
-              11.2821
-            ],
-            [
-              1783551600000,
-              11.3749
-            ],
-            [
-              1783638000000,
-              11.3272
-            ],
-            [
-              1783897200000,
-              11.3527
-            ],
-            [
-              1783983600000,
-              11.3942
-            ],
-            [
-              1784070000000,
-              11.4116
-            ],
-            [
-              1784156400000,
-              11.4368
-            ],
-            [
-              1784242800000,
-              11.481
-            ],
-            [
-              1784502000000,
-              11.5456
-            ],
-            [
-              1784588400000,
-              11.5522
-            ],
-            [
-              1784674800000,
-              11.5234
-            ],
-            [
-              1784761200000,
-              11.4553
-            ],
-            [
-              1784847600000,
-              11.7153
-            ],
-            [
-              1785106800000,
-              11.6863
-            ],
-            [
-              1785193200000,
-              11.7227
-            ],
-            [
-              1785279600000,
-              11.6492
-            ],
-            [
-              1785366000000,
-              11.5957
-            ],
-            [
-              1785452400000,
-              11.5916
-            ],
-            [
-              1785711600000,
-              11.5958
-            ],
-            [
-              1785798000000,
-              11.5615
-            ],
-            [
-              1785884400000,
-              11.5446
-            ],
-            [
-              1785970800000,
-              11.5066
-            ],
-            [
-              1786057200000,
-              11.4951
-            ],
-            [
-              1786316400000,
-              11.4034
-            ],
-            [
-              1786402800000,
-              11.4184
-            ],
-            [
-              1786489200000,
-              11.4316
-            ],
-            [
-              1786575600000,
-              11.3981
-            ],
-            [
-              1786662000000,
-              11.4314
-            ],
-            [
-              1786921200000,
-              11.4713
-            ],
-            [
-              1787007600000,
-              11.53
-            ],
-            [
-              1787094000000,
-              11.5086
-            ],
-            [
-              1787180400000,
-              11.4638
-            ],
-            [
-              1787266800000,
-              11.4665
-            ],
-            [
-              1787526000000,
-              11.4691
-            ],
             [
               1787612400000,
               11.449
@@ -3094,8 +2934,168 @@
               11.5655
             ],
             [
-              1789766939000,
+              1789945200000,
+              11.5726
+            ],
+            [
+              1790031600000,
+              11.5599
+            ],
+            [
+              1790118000000,
+              11.5042
+            ],
+            [
+              1790204400000,
+              11.5127
+            ],
+            [
+              1790290800000,
+              11.5131
+            ],
+            [
+              1790550000000,
+              11.4525
+            ],
+            [
+              1790636400000,
+              11.5083
+            ],
+            [
+              1790722800000,
+              11.4547
+            ],
+            [
+              1790809200000,
+              11.4036
+            ],
+            [
+              1790895600000,
+              11.5699
+            ],
+            [
+              1791154800000,
+              11.5764
+            ],
+            [
+              1791241200000,
+              11.5931
+            ],
+            [
+              1791327600000,
+              11.5431
+            ],
+            [
+              1791414000000,
               11.5795
+            ],
+            [
+              1791500400000,
+              11.5424
+            ],
+            [
+              1791759600000,
+              11.5226
+            ],
+            [
+              1791846000000,
+              11.5077
+            ],
+            [
+              1791932400000,
+              11.5122
+            ],
+            [
+              1792018800000,
+              11.5721
+            ],
+            [
+              1792105200000,
+              11.4156
+            ],
+            [
+              1792364400000,
+              11.4697
+            ],
+            [
+              1792450800000,
+              11.4644
+            ],
+            [
+              1792537200000,
+              11.4839
+            ],
+            [
+              1792623600000,
+              11.5064
+            ],
+            [
+              1792710000000,
+              11.5718
+            ],
+            [
+              1792972800000,
+              11.6852
+            ],
+            [
+              1793059200000,
+              11.6749
+            ],
+            [
+              1793145600000,
+              11.6975
+            ],
+            [
+              1793232000000,
+              11.7197
+            ],
+            [
+              1793318400000,
+              11.6664
+            ],
+            [
+              1793577600000,
+              11.7294
+            ],
+            [
+              1793664000000,
+              11.6202
+            ],
+            [
+              1793750400000,
+              11.5642
+            ],
+            [
+              1793836800000,
+              11.4876
+            ],
+            [
+              1793923200000,
+              11.4115
+            ],
+            [
+              1794182400000,
+              11.3526
+            ],
+            [
+              1794268800000,
+              11.3373
+            ],
+            [
+              1794355200000,
+              11.3499
+            ],
+            [
+              1794441600000,
+              11.3591
+            ],
+            [
+              1794528000000,
+              11.4023
+            ],
+            [
+              1794635190000,
+              11.462
             ]
           ]
         },
@@ -3103,181 +3103,21 @@
           "code": "CHFZAR",
           "label": "CHF/ZAR",
           "foreign": "CHF",
-          "spot": 19.786,
-          "previous": 19.7012,
-          "changePct": 0.43,
+          "spot": 20.1739,
+          "previous": 20.0379,
+          "changePct": 0.68,
           "windows": {
-            "1W": -0.12,
-            "1M": -1.77,
-            "3M": -3.11,
-            "6M": -7.94,
-            "1Y": -8.58
+            "1W": 0.04,
+            "1M": 1.2,
+            "3M": 0.83,
+            "6M": -3.51,
+            "1Y": -5.65
           },
-          "high1y": 21.8908,
-          "low1y": 19.7012,
-          "avg1y": 20.8147,
+          "high1y": 21.6736,
+          "low1y": 19.6466,
+          "avg1y": 20.5616,
           "sessions": 261,
           "series": [
-            [
-              1782774000000,
-              20.3252
-            ],
-            [
-              1782860400000,
-              20.2513
-            ],
-            [
-              1782946800000,
-              20.2736
-            ],
-            [
-              1783033200000,
-              20.216
-            ],
-            [
-              1783292400000,
-              20.1825
-            ],
-            [
-              1783378800000,
-              20.1025
-            ],
-            [
-              1783465200000,
-              20.1471
-            ],
-            [
-              1783551600000,
-              20.2922
-            ],
-            [
-              1783638000000,
-              20.2253
-            ],
-            [
-              1783897200000,
-              20.2025
-            ],
-            [
-              1783983600000,
-              20.2138
-            ],
-            [
-              1784070000000,
-              20.2162
-            ],
-            [
-              1784156400000,
-              20.2792
-            ],
-            [
-              1784242800000,
-              20.2875
-            ],
-            [
-              1784502000000,
-              20.4626
-            ],
-            [
-              1784588400000,
-              20.3696
-            ],
-            [
-              1784674800000,
-              20.2547
-            ],
-            [
-              1784761200000,
-              20.128
-            ],
-            [
-              1784847600000,
-              20.5825
-            ],
-            [
-              1785106800000,
-              20.4669
-            ],
-            [
-              1785193200000,
-              20.4744
-            ],
-            [
-              1785279600000,
-              20.3798
-            ],
-            [
-              1785366000000,
-              20.4832
-            ],
-            [
-              1785452400000,
-              20.4751
-            ],
-            [
-              1785711600000,
-              20.3946
-            ],
-            [
-              1785798000000,
-              20.3882
-            ],
-            [
-              1785884400000,
-              20.2461
-            ],
-            [
-              1785970800000,
-              20.2117
-            ],
-            [
-              1786057200000,
-              20.1171
-            ],
-            [
-              1786316400000,
-              19.9759
-            ],
-            [
-              1786402800000,
-              19.9843
-            ],
-            [
-              1786489200000,
-              19.9533
-            ],
-            [
-              1786575600000,
-              19.8421
-            ],
-            [
-              1786662000000,
-              19.879
-            ],
-            [
-              1786921200000,
-              19.9208
-            ],
-            [
-              1787007600000,
-              20.01
-            ],
-            [
-              1787094000000,
-              20.0084
-            ],
-            [
-              1787180400000,
-              20.172
-            ],
-            [
-              1787266800000,
-              20.1435
-            ],
-            [
-              1787526000000,
-              19.9728
-            ],
             [
               1787612400000,
               19.9456
@@ -3355,8 +3195,168 @@
               19.7012
             ],
             [
-              1789766999000,
-              19.786
+              1789945200000,
+              19.7514
+            ],
+            [
+              1790031600000,
+              19.7806
+            ],
+            [
+              1790118000000,
+              19.7062
+            ],
+            [
+              1790204400000,
+              19.8344
+            ],
+            [
+              1790290800000,
+              19.8435
+            ],
+            [
+              1790550000000,
+              19.6916
+            ],
+            [
+              1790636400000,
+              19.717
+            ],
+            [
+              1790722800000,
+              19.6466
+            ],
+            [
+              1790809200000,
+              19.6478
+            ],
+            [
+              1790895600000,
+              20.1035
+            ],
+            [
+              1791154800000,
+              20.109
+            ],
+            [
+              1791241200000,
+              20.0146
+            ],
+            [
+              1791327600000,
+              19.8622
+            ],
+            [
+              1791414000000,
+              19.9654
+            ],
+            [
+              1791500400000,
+              19.9441
+            ],
+            [
+              1791759600000,
+              19.8849
+            ],
+            [
+              1791846000000,
+              19.8329
+            ],
+            [
+              1791932400000,
+              19.7938
+            ],
+            [
+              1792018800000,
+              19.9379
+            ],
+            [
+              1792105200000,
+              19.9341
+            ],
+            [
+              1792364400000,
+              19.9707
+            ],
+            [
+              1792450800000,
+              19.854
+            ],
+            [
+              1792537200000,
+              19.8512
+            ],
+            [
+              1792623600000,
+              19.8622
+            ],
+            [
+              1792710000000,
+              20.0985
+            ],
+            [
+              1792972800000,
+              20.1774
+            ],
+            [
+              1793059200000,
+              20.0918
+            ],
+            [
+              1793145600000,
+              20.0719
+            ],
+            [
+              1793232000000,
+              20.059
+            ],
+            [
+              1793318400000,
+              20.1578
+            ],
+            [
+              1793577600000,
+              20.2331
+            ],
+            [
+              1793664000000,
+              20.2796
+            ],
+            [
+              1793750400000,
+              20.2538
+            ],
+            [
+              1793836800000,
+              20.0764
+            ],
+            [
+              1793923200000,
+              20.1911
+            ],
+            [
+              1794182400000,
+              20.1653
+            ],
+            [
+              1794268800000,
+              19.9855
+            ],
+            [
+              1794355200000,
+              20.0249
+            ],
+            [
+              1794441600000,
+              19.944
+            ],
+            [
+              1794528000000,
+              20.0379
+            ],
+            [
+              1794635370000,
+              20.1739
             ]
           ]
         },
@@ -3364,177 +3364,21 @@
           "code": "CNYZAR",
           "label": "CNY/ZAR",
           "foreign": "CNY",
-          "spot": 2.426,
-          "previous": 2.4234,
-          "changePct": 0.11,
+          "spot": 2.5112,
+          "previous": 2.4888,
+          "changePct": 0.9,
           "windows": {
-            "1W": 0.59,
-            "1M": 1.3,
-            "3M": -0.38,
-            "6M": -1.82,
-            "1Y": 0.08
+            "1W": 1.92,
+            "1M": 1.35,
+            "3M": 4.35,
+            "6M": 3.79,
+            "1Y": 2.78
           },
-          "high1y": 2.4872,
+          "high1y": 2.5112,
           "low1y": 2.2589,
-          "avg1y": 2.4009,
-          "sessions": 261,
+          "avg1y": 2.4079,
+          "sessions": 260,
           "series": [
-            [
-              1782774000000,
-              2.4166
-            ],
-            [
-              1782860400000,
-              2.4102
-            ],
-            [
-              1782946800000,
-              2.413
-            ],
-            [
-              1783033200000,
-              2.3955
-            ],
-            [
-              1783292400000,
-              2.3894
-            ],
-            [
-              1783378800000,
-              2.3814
-            ],
-            [
-              1783465200000,
-              2.3989
-            ],
-            [
-              1783551600000,
-              2.4107
-            ],
-            [
-              1783638000000,
-              2.4016
-            ],
-            [
-              1783897200000,
-              2.4133
-            ],
-            [
-              1783983600000,
-              2.4288
-            ],
-            [
-              1784070000000,
-              2.4143
-            ],
-            [
-              1784156400000,
-              2.4108
-            ],
-            [
-              1784242800000,
-              2.4215
-            ],
-            [
-              1784502000000,
-              2.4425
-            ],
-            [
-              1784588400000,
-              2.436
-            ],
-            [
-              1784674800000,
-              2.4327
-            ],
-            [
-              1784761200000,
-              2.4199
-            ],
-            [
-              1784847600000,
-              2.4827
-            ],
-            [
-              1785106800000,
-              2.4672
-            ],
-            [
-              1785193200000,
-              2.4798
-            ],
-            [
-              1785279600000,
-              2.4666
-            ],
-            [
-              1785366000000,
-              2.4623
-            ],
-            [
-              1785452400000,
-              2.4425
-            ],
-            [
-              1785711600000,
-              2.4378
-            ],
-            [
-              1785798000000,
-              2.4469
-            ],
-            [
-              1785884400000,
-              2.4258
-            ],
-            [
-              1785970800000,
-              2.4156
-            ],
-            [
-              1786057200000,
-              2.4214
-            ],
-            [
-              1786316400000,
-              2.3937
-            ],
-            [
-              1786402800000,
-              2.3985
-            ],
-            [
-              1786489200000,
-              2.399
-            ],
-            [
-              1786575600000,
-              2.3927
-            ],
-            [
-              1786662000000,
-              2.3999
-            ],
-            [
-              1786921200000,
-              2.4011
-            ],
-            [
-              1787007600000,
-              2.4066
-            ],
-            [
-              1787094000000,
-              2.41
-            ],
-            [
-              1787180400000,
-              2.3909
-            ],
-            [
-              1787266800000,
-              2.395
-            ],
             [
               1787526000000,
               2.3796
@@ -3616,8 +3460,164 @@
               2.4234
             ],
             [
-              1789770120000,
-              2.426
+              1789945200000,
+              2.4258
+            ],
+            [
+              1790031600000,
+              2.4226
+            ],
+            [
+              1790118000000,
+              2.4144
+            ],
+            [
+              1790204400000,
+              2.4389
+            ],
+            [
+              1790290800000,
+              2.4482
+            ],
+            [
+              1790550000000,
+              2.4342
+            ],
+            [
+              1790636400000,
+              2.4448
+            ],
+            [
+              1790722800000,
+              2.4452
+            ],
+            [
+              1790809200000,
+              2.449
+            ],
+            [
+              1790895600000,
+              2.4907
+            ],
+            [
+              1791154800000,
+              2.4837
+            ],
+            [
+              1791241200000,
+              2.482
+            ],
+            [
+              1791327600000,
+              2.4649
+            ],
+            [
+              1791414000000,
+              2.4808
+            ],
+            [
+              1791500400000,
+              2.4749
+            ],
+            [
+              1791759600000,
+              2.465
+            ],
+            [
+              1791846000000,
+              2.4722
+            ],
+            [
+              1791932400000,
+              2.4634
+            ],
+            [
+              1792018800000,
+              2.4778
+            ],
+            [
+              1792105200000,
+              2.4677
+            ],
+            [
+              1792364400000,
+              2.4589
+            ],
+            [
+              1792450800000,
+              2.4538
+            ],
+            [
+              1792537200000,
+              2.4544
+            ],
+            [
+              1792623600000,
+              2.4513
+            ],
+            [
+              1792710000000,
+              2.4676
+            ],
+            [
+              1792972800000,
+              2.4893
+            ],
+            [
+              1793059200000,
+              2.4934
+            ],
+            [
+              1793145600000,
+              2.4952
+            ],
+            [
+              1793232000000,
+              2.4915
+            ],
+            [
+              1793318400000,
+              2.4926
+            ],
+            [
+              1793577600000,
+              2.5052
+            ],
+            [
+              1793664000000,
+              2.4969
+            ],
+            [
+              1793750400000,
+              2.4876
+            ],
+            [
+              1793836800000,
+              2.4577
+            ],
+            [
+              1793923200000,
+              2.464
+            ],
+            [
+              1794182400000,
+              2.4756
+            ],
+            [
+              1794268800000,
+              2.4548
+            ],
+            [
+              1794355200000,
+              2.4771
+            ],
+            [
+              1794441600000,
+              2.4888
+            ],
+            [
+              1794528000000,
+              2.5112
             ]
           ]
         }
@@ -3625,356 +3625,356 @@
       "zarIndex": {
         "label": "Equal-weighted ZAR vs majors",
         "note": "Derived: each cross rebased to 100 at the start of the window, then averaged and inverted (up = rand stronger).",
-        "level": 99.875,
-        "changePct": -0.06,
+        "level": 97.358,
+        "changePct": -0.77,
         "series": [
           [
-            1782774000000,
+            1787612400000,
             100.0
           ],
           [
-            1782860400000,
-            100.289
-          ],
-          [
-            1782946800000,
-            100.188
-          ],
-          [
-            1783033200000,
-            100.682
-          ],
-          [
-            1783292400000,
-            100.824
-          ],
-          [
-            1783378800000,
-            101.07
-          ],
-          [
-            1783465200000,
-            100.594
-          ],
-          [
-            1783551600000,
-            99.929
-          ],
-          [
-            1783638000000,
-            100.338
-          ],
-          [
-            1783897200000,
-            100.141
-          ],
-          [
-            1783983600000,
-            99.7
-          ],
-          [
-            1784070000000,
-            100.032
-          ],
-          [
-            1784156400000,
-            99.883
-          ],
-          [
-            1784242800000,
-            99.597
-          ],
-          [
-            1784502000000,
-            98.839
-          ],
-          [
-            1784588400000,
-            99.113
-          ],
-          [
-            1784674800000,
-            99.521
-          ],
-          [
-            1784761200000,
-            99.997
-          ],
-          [
-            1784847600000,
-            97.743
-          ],
-          [
-            1785106800000,
-            98.214
-          ],
-          [
-            1785193200000,
-            97.974
-          ],
-          [
-            1785279600000,
-            98.446
-          ],
-          [
-            1785366000000,
-            98.369
-          ],
-          [
-            1785452400000,
-            98.602
-          ],
-          [
-            1785711600000,
-            98.535
-          ],
-          [
-            1785798000000,
-            98.408
-          ],
-          [
-            1785884400000,
-            99.089
-          ],
-          [
-            1785970800000,
-            99.428
-          ],
-          [
-            1786057200000,
-            99.472
-          ],
-          [
-            1786316400000,
-            100.421
-          ],
-          [
-            1786402800000,
-            100.336
-          ],
-          [
-            1786489200000,
-            100.359
-          ],
-          [
-            1786575600000,
-            100.719
-          ],
-          [
-            1786662000000,
-            100.452
-          ],
-          [
-            1786921200000,
-            100.211
-          ],
-          [
-            1787007600000,
-            99.931
-          ],
-          [
-            1787094000000,
-            99.867
-          ],
-          [
-            1787180400000,
-            100.182
-          ],
-          [
-            1787266800000,
-            100.123
-          ],
-          [
-            1787526000000,
-            100.742
-          ],
-          [
-            1787612400000,
-            100.8
-          ],
-          [
             1787698800000,
-            101.252
+            100.295
           ],
           [
             1787785200000,
-            101.238
+            100.459
           ],
           [
             1787871600000,
-            100.888
+            100.17
           ],
           [
             1788130800000,
-            100.166
+            99.599
           ],
           [
             1788217200000,
-            100.473
+            99.587
           ],
           [
             1788303600000,
-            100.3
+            99.581
           ],
           [
             1788390000000,
-            100.829
+            99.968
           ],
           [
             1788476400000,
-            100.739
+            100.089
           ],
           [
             1788735600000,
-            100.993
+            100.12
           ],
           [
             1788822000000,
-            100.536
+            99.999
           ],
           [
             1788908400000,
-            100.356
+            99.637
           ],
           [
             1788994800000,
-            100.164
+            99.411
           ],
           [
             1789081200000,
-            99.483
+            98.911
           ],
           [
             1789340400000,
-            99.614
+            98.865
           ],
           [
             1789426800000,
-            99.397
+            98.636
           ],
           [
             1789513200000,
-            99.461
+            98.624
           ],
           [
             1789599600000,
-            99.229
+            98.554
           ],
           [
             1789686000000,
-            99.932
+            98.913
           ],
           [
-            1789768362000,
-            99.875
+            1789945200000,
+            99.074
+          ],
+          [
+            1790031600000,
+            99.212
+          ],
+          [
+            1790118000000,
+            99.604
+          ],
+          [
+            1790204400000,
+            99.3
+          ],
+          [
+            1790290800000,
+            98.92
+          ],
+          [
+            1790550000000,
+            99.248
+          ],
+          [
+            1790636400000,
+            99.019
+          ],
+          [
+            1790722800000,
+            99.1
+          ],
+          [
+            1790809200000,
+            99.093
+          ],
+          [
+            1790895600000,
+            97.995
+          ],
+          [
+            1791154800000,
+            97.6
+          ],
+          [
+            1791241200000,
+            97.801
+          ],
+          [
+            1791327600000,
+            98.192
+          ],
+          [
+            1791414000000,
+            98.153
+          ],
+          [
+            1791500400000,
+            98.108
+          ],
+          [
+            1791759600000,
+            98.465
+          ],
+          [
+            1791846000000,
+            98.636
+          ],
+          [
+            1791932400000,
+            98.648
+          ],
+          [
+            1792018800000,
+            98.359
+          ],
+          [
+            1792105200000,
+            98.464
+          ],
+          [
+            1792364400000,
+            98.586
+          ],
+          [
+            1792450800000,
+            98.875
+          ],
+          [
+            1792537200000,
+            98.958
+          ],
+          [
+            1792623600000,
+            98.95
+          ],
+          [
+            1792710000000,
+            98.446
+          ],
+          [
+            1792972800000,
+            97.588
+          ],
+          [
+            1793059200000,
+            97.507
+          ],
+          [
+            1793145600000,
+            97.603
+          ],
+          [
+            1793232000000,
+            97.636
+          ],
+          [
+            1793318400000,
+            97.581
+          ],
+          [
+            1793577600000,
+            97.276
+          ],
+          [
+            1793664000000,
+            97.369
+          ],
+          [
+            1793750400000,
+            97.571
+          ],
+          [
+            1793836800000,
+            98.305
+          ],
+          [
+            1793923200000,
+            98.489
+          ],
+          [
+            1794182400000,
+            98.445
+          ],
+          [
+            1794268800000,
+            98.76
+          ],
+          [
+            1794355200000,
+            98.734
+          ],
+          [
+            1794441600000,
+            98.562
+          ],
+          [
+            1794528000000,
+            98.118
+          ],
+          [
+            1794633674000,
+            97.358
           ]
         ]
       }
     }
   },
   "bonds": {
-    "fetchedAt": 1789772340.6867313,
-    "fetchedAtIso": "2026-09-19 00:59:00 SAST",
+    "fetchedAt": 1794638534.357257,
+    "fetchedAtIso": "2026-11-14 08:42:14 SAST",
     "source": "World Government Bonds - JSE benchmark yields",
-    "sessionKey": "2026-09-18",
+    "sessionKey": "2026-11-13",
     "data": {
-      "asOf": "18 September 2026",
-      "lastUpdate": "18 Sep 2026, 17:15",
-      "fetchedAt": "2026-09-18T17:59:00",
+      "asOf": "14 November 2026",
+      "lastUpdate": "14 Nov 2026, 0:15",
+      "fetchedAt": "2026-11-14T00:42:14",
       "source": "World Government Bonds (JSE daily benchmark yields)",
       "currency": "ZAR",
       "policyRate": {
         "label": "SARB policy (repo) rate",
-        "rate": 7.0,
-        "asOf": "May 2026"
+        "rate": 7.25,
+        "asOf": "September 2026"
       },
-      "benchmark10y": 8.84,
+      "benchmark10y": 8.675,
       "curve": [
         {
           "months": 3,
           "label": "3M",
-          "yield": 6.42,
-          "change1mBp": -5.0,
-          "change6mBp": 14.0,
-          "change12mBp": -18.0,
-          "zeroCouponPrice": 98.46,
-          "capitalGrowth": 1.015
+          "yield": 6.61,
+          "change1mBp": 7.0,
+          "change6mBp": 6.0,
+          "change12mBp": 19.0,
+          "zeroCouponPrice": 98.41,
+          "capitalGrowth": 1.016
         },
         {
           "months": 60,
           "label": "5Y",
-          "yield": 8.29,
-          "change1mBp": 23.5,
-          "change6mBp": 8.0,
-          "change12mBp": 40.5,
-          "zeroCouponPrice": 67.15,
-          "capitalGrowth": 1.489
+          "yield": 8.105,
+          "change1mBp": -24.0,
+          "change6mBp": 3.5,
+          "change12mBp": 44.0,
+          "zeroCouponPrice": 67.73,
+          "capitalGrowth": 1.476
         },
         {
           "months": 120,
           "label": "10Y",
-          "yield": 8.84,
-          "change1mBp": 13.5,
-          "change6mBp": -12.0,
-          "change12mBp": -34.0,
-          "zeroCouponPrice": 42.87,
-          "capitalGrowth": 2.332
+          "yield": 8.675,
+          "change1mBp": -23.5,
+          "change6mBp": 1.0,
+          "change12mBp": 2.0,
+          "zeroCouponPrice": 43.52,
+          "capitalGrowth": 2.297
         },
         {
           "months": 144,
           "label": "12Y",
-          "yield": 9.075,
-          "change1mBp": 9.5,
-          "change6mBp": -18.0,
-          "change12mBp": -65.0,
-          "zeroCouponPrice": 35.26,
-          "capitalGrowth": 2.835
+          "yield": 8.86,
+          "change1mBp": -27.0,
+          "change6mBp": -11.5,
+          "change12mBp": -22.0,
+          "zeroCouponPrice": 36.11,
+          "capitalGrowth": 2.769
         },
         {
           "months": 240,
           "label": "20Y",
-          "yield": 9.39,
-          "change1mBp": 2.0,
-          "change6mBp": -13.5,
-          "change12mBp": -103.5,
-          "zeroCouponPrice": 16.61,
-          "capitalGrowth": 6.019
+          "yield": 9.17,
+          "change1mBp": -26.5,
+          "change6mBp": -20.5,
+          "change12mBp": -40.0,
+          "zeroCouponPrice": 17.3,
+          "capitalGrowth": 5.781
         },
         {
           "months": 300,
           "label": "25Y",
-          "yield": 9.33,
-          "change1mBp": 1.0,
-          "change6mBp": -20.0,
-          "change12mBp": -110.5,
-          "zeroCouponPrice": 10.75,
-          "capitalGrowth": 9.3
+          "yield": 9.125,
+          "change1mBp": -25.0,
+          "change6mBp": -20.5,
+          "change12mBp": -40.5,
+          "zeroCouponPrice": 11.27,
+          "capitalGrowth": 8.873
         },
         {
           "months": 360,
           "label": "30Y",
-          "yield": 9.2,
-          "change1mBp": -5.5,
-          "change6mBp": -24.5,
-          "change12mBp": -111.5,
-          "zeroCouponPrice": 7.13,
-          "capitalGrowth": 14.017
+          "yield": 8.955,
+          "change1mBp": -28.5,
+          "change6mBp": -29.5,
+          "change12mBp": -45.0,
+          "zeroCouponPrice": 7.63,
+          "capitalGrowth": 13.104
         }
       ],
       "history": [
         {
-          "period": "Sep 2026",
+          "period": "Nov 2026",
           "yields": {
             "1M": null,
-            "3M": 6.42,
+            "3M": 6.61,
             "6M": null,
             "1Y": null,
             "2Y": null,
             "3Y": null,
-            "5Y": 8.29,
+            "5Y": 8.105,
             "7Y": null,
-            "10Y": 8.84,
-            "30Y": 9.2
+            "10Y": 8.675,
+            "30Y": 8.955
           },
           "spread10y2yBp": null
         },
@@ -4159,26 +4159,26 @@
         {
           "months": 3,
           "label": "3M",
-          "yield": 6.42,
-          "spreadOverPolicyBp": -58.0
+          "yield": 6.61,
+          "spreadOverPolicyBp": -64.0
         },
         {
           "months": 60,
           "label": "5Y",
-          "yield": 8.29,
-          "spreadOverPolicyBp": 129.0
+          "yield": 8.105,
+          "spreadOverPolicyBp": 85.5
         },
         {
           "months": 120,
           "label": "10Y",
-          "yield": 8.84,
-          "spreadOverPolicyBp": 184.0
+          "yield": 8.675,
+          "spreadOverPolicyBp": 142.5
         },
         {
           "months": 360,
           "label": "30Y",
-          "yield": 9.2,
-          "spreadOverPolicyBp": 220.0
+          "yield": 8.955,
+          "spreadOverPolicyBp": 170.5
         }
       ],
       "ratings": [
@@ -4207,12 +4207,12 @@
           "asOf": null
         }
       ],
-      "cds5yBp": 116.43,
+      "cds5yBp": 121.42,
       "shape": {
-        "policySpread10yBp": 184.0,
-        "slope3m10yBp": 242.0,
-        "slope5y10yBp": 55.0,
-        "slope10y30yBp": 36.0,
+        "policySpread10yBp": 142.5,
+        "slope3m10yBp": 206.5,
+        "slope5y10yBp": 57.0,
+        "slope10y30yBp": 28.0,
         "longEndInverted": true,
         "peakMonths": 240
       }

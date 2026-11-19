@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 530" width="940" height="530" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect width="940" height="530" fill="#ffffff"/>
+
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1a1a1a">Pultrusion line: fibre in, rod out</text>
+  <text x="30" y="64" font-size="13" fill="#666">Continuous process: the fibres are pulled, never pushed</text>
+
+  <path d="M60 200 L880 200" stroke="#007A4D" stroke-width="5" fill="none"/>
+  <path d="M60 200 L880 200" stroke="#b2dfdb" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
+
+  <rect x="50" y="118" width="118" height="84" fill="#f6fbf8" stroke="#007A4D" stroke-width="2.5"/>
+  <g stroke="#1a1a1a" stroke-width="2" fill="#cfd8dc">
+    <circle cx="79" cy="147" r="12"/><circle cx="113" cy="147" r="12"/><circle cx="147" cy="147" r="12"/>
+    <circle cx="79" cy="176" r="12"/><circle cx="113" cy="176" r="12"/><circle cx="147" cy="176" r="12"/>
+  </g>
+  <text x="109" y="222" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Creel</text>
+  <text x="109" y="240" font-size="11.5" fill="#666" text-anchor="middle">tension per tow</text>
+
+  <rect x="198" y="118" width="118" height="84" fill="#fff7e6" stroke="#e65100" stroke-width="2.5"/>
+  <g stroke="#e65100" stroke-width="2.5" fill="none">
+    <path d="M230 172 q10 -16 20 0 q10 16 20 0"/>
+    <path d="M268 172 q10 -16 20 0 q10 16 20 0"/>
+  </g>
+  <text x="257" y="146" font-size="11.5" font-weight="700" fill="#e65100" text-anchor="middle">DRY</text>
+  <text x="257" y="222" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Preheat oven</text>
+  <text x="257" y="240" font-size="11.5" fill="#666" text-anchor="middle">removes moisture</text>
+
+  <rect x="346" y="148" width="118" height="54" fill="#dde7fb" stroke="#002395" stroke-width="2.5"/>
+  <path d="M352 165 q14 8 28 0 q14 -8 28 0 q14 8 28 0" stroke="#002395" stroke-width="2" fill="none"/>
+  <text x="405" y="222" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Resin bath</text>
+  <text x="405" y="240" font-size="11.5" fill="#666" text-anchor="middle">wet-out, squeeze</text>
+
+  <rect x="494" y="110" width="128" height="100" fill="#f6dede" stroke="#c62828" stroke-width="2.5"/>
+  <rect x="515" y="136" width="86" height="19" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <rect x="515" y="160" width="86" height="19" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <rect x="515" y="184" width="86" height="19" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <text x="558" y="130" font-size="10.5" font-weight="700" fill="#c62828" text-anchor="middle">ZONES 1 - 2 - 3</text>
+  <text x="558" y="232" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Heated die</text>
+  <text x="558" y="250" font-size="11.5" fill="#666" text-anchor="middle">compaction + cure</text>
+
+  <rect x="652" y="128" width="108" height="68" fill="#eceff1" stroke="#546e7a" stroke-width="2.5"/>
+  <g stroke="#546e7a" stroke-width="2" fill="none">
+    <path d="M668 149 h76"/><path d="M668 163 h76"/><path d="M668 177 h76"/>
+  </g>
+  <text x="706" y="222" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Cooling</text>
+  <text x="706" y="240" font-size="11.5" fill="#666" text-anchor="middle">controlled</text>
+
+  <rect x="790" y="128" width="82" height="68" fill="#f6fbf8" stroke="#007A4D" stroke-width="2.5"/>
+  <circle cx="831" cy="162" r="16" fill="#ffffff" stroke="#007A4D" stroke-width="2.5"/>
+  <text x="831" y="222" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Haul-off</text>
+  <text x="831" y="240" font-size="11.5" fill="#666" text-anchor="middle">wind to spool</text>
+
+  <path d="M872 192 L902 192" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+
+  <rect x="30" y="282" width="880" height="96" fill="#fff5f5" stroke="#c62828" stroke-width="2.5"/>
+  <text x="48" y="308" font-size="14" font-weight="700" fill="#c62828">The process window is the product</text>
+  <text x="48" y="330" font-size="13" fill="#333">Die temperature profile, residence time and pull speed must hold within tight limits for the whole run.</text>
+  <text x="48" y="350" font-size="13" fill="#333">A step change in die temperature, or a drop in bath condition, produces voids, incomplete cure or</text>
+  <text x="48" y="368" font-size="13" fill="#333">fibre misalignment: defects that pass a visual check and fail years later under vibration.</text>
+
+  <rect x="30" y="398" width="880" height="76" fill="#f6fbf8" stroke="#007A4D" stroke-width="2.5"/>
+  <text x="48" y="422" font-size="13" font-weight="700" fill="#007A4D">Output properties controlled at the end of the line:</text>
+  <text x="48" y="442" font-size="13" fill="#333">fibre volume fraction, glass coverage of the carbon core, straightness, void content,</text>
+  <text x="48" y="462" font-size="13" fill="#333">degree of cure and surface features for mechanical interlock</text>
+
+  <text x="30" y="502" font-size="11" fill="#888">Schematic. Die zoning and component proportions are indicative.</text>
+</svg>

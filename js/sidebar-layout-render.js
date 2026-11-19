@@ -43,13 +43,14 @@ window.SASidebarLayoutRender = (function () {
     return badge;
   }
 
-  function linkNode(item) {
+  function linkNode(item, depth) {
     var cls = 'list-group-item list-group-item-action small';
     if (item.extraClass) cls += ' ' + item.extraClass;
     var anchor = el('a', cls);
     anchor.href = item.href || '#';
     if (item.style) anchor.setAttribute('style', item.style);
-    anchor.textContent = (item.arrow === false ? '' : ARROW) + item.label;
+    var showArrow = depth > 0 && item.arrow !== false;
+    anchor.textContent = (showArrow ? ARROW : '') + item.label;
     return anchor;
   }
 
@@ -87,7 +88,7 @@ window.SASidebarLayoutRender = (function () {
     if (!item) return;
 
     if (item.type !== 'section') {
-      container.appendChild(linkNode(item));
+      container.appendChild(linkNode(item, depth));
       return;
     }
 

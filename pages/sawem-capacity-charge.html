@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capacity Charge • Pricing • SAWEM • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .formula-card {
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .formula-card .math-label {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      color: #007A4D;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .callout-box {
+      border-left: 5px solid #007A4D;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-warn {
+      border-left: 5px solid #e65100;
+      background: #fff8f0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-idea {
+      border-left: 5px solid #FFCD00;
+      background: #fffdf0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+      height: 100%;
+    }
+    .stat-card .num { font-size: 1.35rem; font-weight: 800; color: #007A4D; }
+    .stat-card .label { font-size: 0.78rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card .sub { font-size: 0.75rem; color: #999; }
+    .cc-section { scroll-margin-top: 1rem; }
+    .cc-section > h2 {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.4rem;
+      margin: 2rem 0 1rem;
+    }
+    .layer-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .layer-card h3 { font-size: 1rem; font-weight: 800; color: #002395; }
+    table.fact th { width: 32%; background: #f8f9fa; }
+    .source-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+    .source-cpa { background: #e3f2fd; color: #0d47a1; }
+    .source-spec { background: #e8f5e9; color: #1b5e20; }
+    .source-ner { background: #fff3e0; color: #e65100; }
+    .source-tar { background: #f3e5f5; color: #6a1b9a; }
+    .badge-mid {
+      display: inline-block;
+      background: #e8f3ee;
+      border: 1px solid #b7d8c8;
+      color: #145c38;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 0.1rem 0.15rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="sawem-smp.html" class="btn btn-light btn-sm">💰 SMP</a>
+        <a href="sawem-legacy-charge.html" class="btn btn-light btn-sm">Legacy Charge</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 mb-4">
+    <header class="mb-4">
+      <p class="small text-muted mb-1">Power · SAWEM · Pricing</p>
+      <h1 class="display-6 fw-bold text-sa-green mb-2">Generation Capacity Charge</h1>
+      <p class="lead mb-3">The regulated demand charge in NERSA’s wholesale pricing formula. It pays for keeping plant available. Energy that is left after this charge and the <a href="sawem-legacy-charge.html">legacy charge</a> is what goes into the TOU wholesale energy price — not the other way around.</p>
+      <p class="mb-0">
+        <span class="badge-mid">NERSA methodology §11.8–11.11</span>
+        <span class="badge-mid">R/MW on rolling 12-month MD</span>
+        <span class="badge-mid">Payable by downstream MPs</span>
+        <span class="badge-mid">Not a market price</span>
+      </p>
+    </header>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">R 9.40</div>
+          <div class="label">Today’s Megaflex line</div>
+          <div class="sub">per kVA per month, 2025/26</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">R/MW</div>
+          <div class="label">SAWEM form</div>
+          <div class="sub">12-month rolling max demand</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">OCGT</div>
+          <div class="label">Benchmark plant</div>
+          <div class="sub">annualised capex + O&amp;M / 8 760 h</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">CPA</div>
+          <div class="label">Holds the volume gap</div>
+          <div class="sub">payment vs charge → legacy</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>What it recovers</th><td>A share of generation fixed costs, raised as a cost signal so that plant stays available. NERSA’s label: “contribution to generation capacity.” <span class="source-tag source-ner">§11.1, 11.8</span></td></tr>
+        <tr><th>Who pays</th><td>All downstream Market Participants buying energy through the wholesale market. <span class="source-tag source-ner">§11.1, 11.8</span></td></tr>
+        <tr><th>Who is paid</th><td>Generators, via a separate <em>Generation Capacity Payment</em> from NTCSA. Charge and payment are two entries, not one number. <span class="source-tag source-ner">Definitions</span></td></tr>
+        <tr><th>Billing base</th><td>R/MW on maximum demand in all time periods over a 12-month rolling average. Spec 5.4 uses maximum consumption in any hour of the previous 12 months. <span class="source-tag source-ner">§11.10</span></td></tr>
+        <tr><th>Today’s cousin</th><td>Megaflex 2025/26 Generation Capacity Charge of <strong>R 9.40/kVA/month</strong>. Same job (a seat fee for plant), different unit. That number is not the SAWEM R/MW charge.</td></tr>
+        <tr><th>Status</th><td>NERSA wholesale methodology in consolidation. Issued 18 May 2026, comments closed 4 August, hearing 14 August 2026. No decision date published. Applies from SAWEM commencement (April 2027) for the MYPD6 period or until replaced.</td></tr>
+        <tr><th>Primary documents</th><td>
+          <a href="../data/power/NERSA-Wholesale-Electricity-Pricing-Methodology-2026.pdf" target="_blank" rel="noreferrer">NERSA Wholesale Electricity Pricing Methodology (May 2026)</a>,
+          <a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Specification §5.4</a>,
+          <a href="../data/power/NERSA-Transitional-Generation-Pricing-and-Vesting-Framework-2026.pdf" target="_blank" rel="noreferrer">Vesting framework Part 1</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <section class="cc-section" id="formula">
+      <h2>1) Where it sits in the wholesale formula</h2>
+      <p>NERSA’s wholesale energy price is a residual. Allowed generation cost is split three ways. Capacity and legacy come off first. What is left is spread across time-of-use periods as the R/kWh energy charge.</p>
+      <div class="formula-card mb-3">
+        <div class="math-label">Wholesale energy residual — NERSA §11.6 term A</div>
+<pre class="mb-0" style="white-space:pre-wrap;">A  =  allowed generation cost
+    −  expected Generation Capacity Charge revenue
+    −  expected Legacy Charge revenue
+    −  any other revenue payable to generators
+
+TOU energy rate  =  A  allocated by TOU ratios and expected volumes</pre>
+      </div>
+      <p>The consultation paper works an illustration with <strong>R250 billion</strong> of MYPD6 generation revenue allocated across six TOU blocks. Stakeholders were asked whether that split is the right one. The R250 billion is the residual after capacity and legacy have been taken out — it is not a capacity-charge number. <span class="source-tag source-ner">Table 1, Question 4c</span></p>
+      <div class="callout-box">
+        <p class="mb-0">Raise the share recovered as a capacity charge and the energy rates fall. Cut it and the TOU c/kWh rates rise. NERSA will decide the percentage of generation fixed costs that sit in the capacity charge; the applicant must show the retail impact of moving that percentage. <span class="source-tag source-ner">§11.11</span></p>
+      </div>
+    </section>
+
+    <section class="cc-section" id="what">
+      <h2>2) Charge versus payment</h2>
+      <p>The methodology defines two terms on purpose. Mixing them is how people double-count.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Generation Capacity Charge</h3>
+            <p class="small mb-0">Raised by NTCSA on downstream Market Participants and Balance Responsible Parties. A demand charge. Cost signal to the buyer: you reserved plant. This is the wholesale-formula line.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Generation Capacity Payment</h3>
+            <p class="small mb-0">Paid by NTCSA to generators that provide capacity. On the vesting side this is Part 1 / the Spec availability payment — return, depreciation, fixed O&amp;M, insurance, compliance, scaled by actual versus benchmark availability. See <a href="sawem-smp-gbr-benchmark-strike-price.html">GBR Benchmark Strike</a>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout-box-warn">
+        <p class="mb-0"><strong>The volume gap sits with the CPA.</strong> If what NTCSA pays generators does not equal what it collects as the wholesale capacity charge, the difference is a CPA residual and “may impact the Legacy Charge due to potential volume risk.” A licensed distributor is not exposed to that upstream/downstream volume gap; NERSA still tests whether any volume-risk cost was efficient. <span class="source-tag source-ner">§11.9</span></p>
+      </div>
+    </section>
+
+    <section class="cc-section" id="how">
+      <h2>3) How the rate is built</h2>
+      <div class="formula-card mb-3">
+        <div class="math-label">NERSA methodology — balancing-plant benchmark</div>
+<pre class="mb-0" style="white-space:pre-wrap;">Capacity charge rate  =
+  (annualised capital + O&amp;M of an appropriate plant
+   that can provide balancing services, e.g. OCGT)
+  /  8 760 hours</pre>
+      </div>
+      <p>The Specification writes the same idea as a customer bill. A qualifying customer — initially Eskom Distribution, later any qualifying offtaker — pays a capacity charge on maximum consumption in any hour of the previous 12 months. The rate is “currently set as the amortised hourly fixed cost of a combined cycle gas turbine plant,” multiplied by the hours in the month. A capacity rebate applies when load-shedding events have been issued. <span class="source-tag source-spec">Spec 5.4</span></p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Billing unit</h3>
+            <p class="small mb-0">Methodology table: R/kW/month. Body text §11.10: R/MW on 12-month rolling max demand across all time periods. Spec: max hourly consumption in the last 12 months. Megaflex today: R/kVA/month. Do not convert these as if they were the same number.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Why OCGT / CCGT</h3>
+            <p class="small mb-0">The charge is a cost signal for <em>capacity that can balance</em>, not a postage stamp of the whole coal RAB. Peaking plant is the standard “next MW of firm capacity” proxy. The percentage of total generation fixed costs that actually sit in this charge is a NERSA decision, not the OCGT unit rate itself.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Load-shedding rebate</h3>
+            <p class="small mb-0">Spec 5.4: if the System Operator has issued load shedding, a capacity rebate applies. You were charged for capacity that was not delivered. That rebate is on the customer charge, not a rewrite of the generator payment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-section" id="cousins">
+      <h2>4) Four things that look like a capacity charge</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Where</th>
+              <th>What it is</th>
+              <th>Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>This page — SAWEM wholesale GCC</strong></td>
+              <td>Regulated demand charge on downstream market participants. Recovers a NERSA-set share of generation fixed costs. Cost signal for availability.</td>
+              <td>R/MW (methodology); Spec uses 12-month max hourly demand</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Megaflex 2025/26</strong></td>
+              <td>Live “Generation Capacity” line. Seat fee for plant to meet your peak. See <a href="eskom-tariffs.html">Eskom Tariffs</a>.</td>
+              <td>R 9.40 / kVA / month</td>
+            </tr>
+            <tr>
+              <td><strong>Vesting Part 1 / Spec availability payment</strong></td>
+              <td>Money <em>to</em> each Eskom station: return, depreciation, fixed O&amp;M, insurance, compliance, availability cone and penalty. The generator-side twin of the charge.</td>
+              <td>R/MW/h availability rate, plant by plant</td>
+            </tr>
+            <tr>
+              <td><strong>Municipal / Dx “generation capacity” copies</strong></td>
+              <td>Distributors have copied unbundled capacity charges onto retail bills. NERSA’s June 2026 draft inquiry found negotiated price agreements have not given industry enough relief. <a href="distributor-charges-inquiry.html">Distributor charges inquiry</a>.</td>
+              <td>Varies by municipality</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-box-idea">
+        <p class="mb-0">The England &amp; Wales Pool capacity charge was <code>LOLP × (VOLL − SMP)</code> — a scarcity adder on the energy price. SAWEM does not use that formula. The SAWEM capacity charge is a regulated demand charge, recovered whether or not the lights were close to going out that hour. See <a href="england-wales-pool.html">England &amp; Wales Pool</a> if you want the other design.</p>
+      </div>
+    </section>
+
+    <section class="cc-section" id="not">
+      <h2>5) What it is not</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <ul class="mb-0">
+              <li><strong>Not the SMP.</strong> SMP is the unconstrained DAM clear. Capacity charge does not set dispatch and does not move with the last accepted offer.</li>
+              <li><strong>Not the GBR strike.</strong> The strike is the energy-hedge fixed leg. Part 1 capacity payments to generators feed the strike build-up; the wholesale GCC is the customer-side recovery of a share of those fixed costs.</li>
+              <li><strong>Not the legacy charge.</strong> Legacy recovers contract-versus-market gaps and CPA services, mostly as c/kWh on gross consumption. Capacity is a demand charge for availability. The CPA holds the gap between the two.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <ul class="mb-0">
+              <li><strong>Not TUoS.</strong> Transmission use-of-system is R/kVA (loads) or R/MW export capacity (generators) for the wires. Generation capacity is for plant. Both can appear on the same wholesale bill.</li>
+              <li><strong>Not LCOE.</strong> LCOE is a planning cost per MWh of new plant. The capacity charge is a tariff line on existing and balancing capacity.</li>
+              <li><strong>Not avoidable by going merchant.</strong> It is a cost signal on wholesale buyers. Downstream vesting with distributors is allowed to include generation capacity charges, legacy charges and subsidy charges. <span class="source-tag source-ner">§6.17</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-section" id="who">
+      <h2>6) Who feels it</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Participant</th>
+              <th>Pays the charge?</th>
+              <th>How it reaches them</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Downstream Market Participants</strong></td>
+              <td>Yes</td>
+              <td>R/MW on rolling 12-month max demand. NERSA §11.1 / 11.8.</td>
+            </tr>
+            <tr>
+              <td><strong>Regulated retail traders that are MPs</strong></td>
+              <td>Yes, then pass through</td>
+              <td>Recover it in retail tariffs from captive customers. §11.14. During the transition they also pay the TOU wholesale energy charge.</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Distribution / qualifying customers</strong></td>
+              <td>Yes, from day one in the Spec</td>
+              <td>Spec 5.4 sales agreement: energy hedge plus capacity charge on 12-month max hourly demand, with a load-shedding rebate.</td>
+            </tr>
+            <tr>
+              <td><strong>Central Purchasing Agency</strong></td>
+              <td>Collects the charge, pays the payment</td>
+              <td>Holds any volume mismatch; overflow can hit the legacy charge. §11.9.</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Generation stations</strong></td>
+              <td>Receive the payment, not the charge</td>
+              <td>Part 1 / availability payment, EAF- or readiness-linked. Plant-by-plant vesting.</td>
+            </tr>
+            <tr>
+              <td><strong>Captive retail customers</strong></td>
+              <td>Indirectly</td>
+              <td>Retail tariff copies of unbundled generation-capacity charges — the thing the distributor inquiry is about.</td>
+            </tr>
+            <tr>
+              <td><strong>Wheeled / behind-the-meter load</strong></td>
+              <td>Depends on the billing base</td>
+              <td>A kW/kVA demand charge still bites if NMD or rolling max demand stays up. Energy-only bypass does not kill it the way it kills a c/kWh legacy line.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cc-section" id="stack">
+      <h2>7) The pricing stack</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Layer</th>
+              <th>Page</th>
+              <th>Job</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Market energy</td>
+              <td><a href="sawem-smp.html">System Marginal Price</a></td>
+              <td>Pay-as-clear DAM. Not part of the regulated wholesale tariff.</td>
+            </tr>
+            <tr>
+              <td>Energy hedge strike</td>
+              <td><a href="sawem-smp-gbr-benchmark-strike-price.html">GBR Benchmark Strike Price</a></td>
+              <td>Fixed leg of vesting. Part 1 capacity costs sit inside the GRR benchmark that produces the strike.</td>
+            </tr>
+            <tr>
+              <td>Regulated capacity</td>
+              <td>This page</td>
+              <td>Demand charge. Comes off allowed generation cost before the TOU energy residual is calculated.</td>
+            </tr>
+            <tr>
+              <td>Regulated residual</td>
+              <td><a href="sawem-legacy-charge.html">Legacy Charge</a></td>
+              <td>Contract-versus-market and CPA services. Also comes off before the TOU energy residual.</td>
+            </tr>
+            <tr>
+              <td>TOU wholesale energy</td>
+              <td><a href="wholesale-pricing-methodology.html">Wholesale pricing methodology</a></td>
+              <td>A = generation cost − capacity − legacy, then spread by TOU ratios. Illustration: R250 billion.</td>
+            </tr>
+            <tr>
+              <td>New-build cost</td>
+              <td><a href="lcoe.html">LCOE</a></td>
+              <td>Planning metric. Not a tariff line.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cc-section" id="sources">
+      <h2>8) Sources</h2>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Document</th><th></th><th>What it contributes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="../data/power/NERSA-Wholesale-Electricity-Pricing-Methodology-2026.pdf" target="_blank" rel="noreferrer">NERSA Wholesale Electricity Pricing Methodology</a>, May 2026 (Gazette 54738)</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Definitions of Generation Capacity Charge vs Payment; §11.1 structure (R/kW/month); §11.6 energy residual after capacity and legacy; §11.8–11.11 recovery, volume risk to CPA/legacy, R/MW on 12-month rolling MD, percentage of fixed costs as a NERSA decision; OCGT/8760 formula. Hearing 14 August 2026. Also at <a href="https://energycouncil.org.za/wp-content/uploads/2026/05/Consultation-document-Wholesale-tariff-methodology.pdf" target="_blank" rel="noreferrer">Energy Council</a>.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Market Specification</a> §5.2 and §5.4</td>
+              <td><span class="source-tag source-spec">Spec</span></td>
+              <td>Availability/capacity payment to plant (CRM). Customer-side capacity charge on 12-month max hourly demand, CCGT amortised hourly rate, load-shedding rebate. Qualifying customer starts as Eskom Distribution.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/NERSA-Transitional-Generation-Pricing-and-Vesting-Framework-2026.pdf" target="_blank" rel="noreferrer">NERSA Transitional Generation Pricing and Vesting Contract Framework</a>, May 2026</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Part 1 capacity cost recovery paid to Eskom stations (the payment side). Hearing 19 August 2026.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/eskom_megaflex_rates_2025_26.csv">Eskom Megaflex 2025/26 schedule</a></td>
+              <td><span class="source-tag source-tar">Tariff</span></td>
+              <td>Live Generation Capacity Charge R 9.40/kVA/month. Current bundled analogue, not the SAWEM R/MW number.</td>
+            </tr>
+            <tr>
+              <td><a href="distributor-charges-inquiry.html">NERSA draft inquiry: fixed and generation-capacity charges by distributors</a>, 25 June 2026</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Retail copies of unbundled capacity charges. Comments closed 27 July 2026.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-2">
+      <a href="sawem-smp.html" class="btn btn-outline-dark">← System Marginal Price (SMP)</a>
+      <a href="sawem-smp-gbr-benchmark-strike-price.html" class="btn btn-outline-dark">GBR Benchmark Strike Price</a>
+      <a href="sawem-legacy-charge.html" class="btn btn-outline-dark">Legacy Charge</a>
+      <a href="lcoe.html" class="btn btn-outline-dark">LCOE</a>
+      <a href="wholesale-pricing-methodology.html" class="btn btn-outline-dark">Wholesale Pricing Methodology</a>
+      <a href="vesting-contracts.html" class="btn btn-outline-dark">Vesting Contracts</a>
+      <a href="distributor-charges-inquiry.html" class="btn btn-outline-dark">Distributor Charges Inquiry</a>
+      <a href="eskom-tariffs.html" class="btn btn-outline-dark">Eskom Tariffs</a>
+    </div>
+  </main>
+</body>
+</html>

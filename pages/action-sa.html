@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Action SA • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .asa-green { color: #007A4D; }
+    .section-card {
+      border: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+    .section-card .card-header {
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-bottom: 3px solid;
+    }
+    .card-header.fail { background: #c62828; color: white; border-bottom-color: #8e0000; }
+    .card-header.rise { background: #007A4D; color: white; border-bottom-color: #004d33; }
+    .card-header.era { background: #111; color: white; border-bottom-color: #000; }
+    .card-header.econ { background: #002395; color: white; border-bottom-color: #001a6b; }
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid #007A4D;
+    }
+    .timeline-year { font-weight: 700; color: #007A4D; }
+    .quotation {
+      border-left: 4px solid #FFCD00;
+      background: #fffde7;
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-style: italic;
+    }
+    .stat-fail {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #007A4D;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">&#127482;&#127462; South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">&larr; Back</button>
+        <a href="../index.html" class="btn btn-light btn-sm">&#127968; Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid mt-4 px-4">
+    <div class="row">
+      <div class="col-lg-2 d-none d-lg-block">
+        <nav class="nav nav-pills flex-column sticky-top" style="top: 1rem;">
+          <a class="nav-link" href="#introduction">Introduction</a>
+          <a class="nav-link" href="#founding">Founding</a>
+          <a class="nav-link" href="#ideology">Ideology</a>
+          <a class="nav-link" href="#leadership">Leadership</a>
+          <a class="nav-link" href="#performance">Electoral Performance</a>
+          <a class="nav-link" href="#gnu">GNU stance</a>
+          <a class="nav-link" href="#policies">Key Policies</a>
+          <a class="nav-link" href="#sources">Sources</a>
+        </nav>
+      </div>
+
+      <div class="col-lg-10">
+        <p class="small text-muted mb-1">Politics · Parties · Action SA</p>
+        <h1 class="display-4 fw-bold asa-green">Action SA</h1>
+        <p class="lead text-muted mb-3">Herman Mashaba's party — founded after he left the DA and Johannesburg's mayoralty. A 2024 national flop, then a 2026 metro surge that put it in the middle of Gauteng coalition maths.</p>
+        <p class="small mb-4">
+          Also: <a href="action-sa-mashaba.html">Herman Mashaba</a> ·
+          <a href="action-sa-2026.html">2026 Local Elections</a>
+        </p>
+
+        <div class="section-card card" id="introduction">
+          <div class="card-header rise">Introduction</div>
+          <div class="card-body">
+            <div class="quotation">
+              <strong>ActionSA, party line:</strong><br>
+              &ldquo;A party for all South Africans who love their country, hate what is being done to it, and refuse to stay silent. The time for talk is over.&rdquo;
+              <div class="small not-italic mt-1" style="font-style:normal;">— <a href="https://actionsa.org.za" target="_blank" rel="noopener">actionsa.org.za</a></div>
+            </div>
+            <p>
+              ActionSA (often written Action SA) is a national party launched by businessman and former Johannesburg mayor <a href="action-sa-mashaba.html">Herman Mashaba</a> in August 2020, after he resigned from the Democratic Alliance. It sells itself as non-racial, anti-corruption, and hard on illegal immigration and crime. It is strongest in Gauteng's three metros — Johannesburg, Tshwane and Ekurhuleni — and almost absent as a national force until the 2026 local government elections.
+            </p>
+            <p class="mb-0">
+              The 2024 general election was a shock: <strong>1.20%</strong> nationally, six National Assembly seats, and a decision to stay out of the Government of National Unity. Mashaba later blamed the 2023–24 Moonshot Pact with the DA for scaring off Black voters. Two years later the 4 November 2026 local elections flipped the story: the party more than doubled its 2021 vote share, won tens of Gauteng wards it had never held, and became a required partner in hung metro councils. See <a href="action-sa-2026.html">2026 Local Elections</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-card card" id="founding">
+          <div class="card-header era">Founding — from the DA to ActionSA</div>
+          <div class="card-body">
+            <div class="timeline-item">
+              <div class="timeline-year">2016–2019 — Mashaba as DA mayor of Johannesburg</div>
+              <p class="small mb-0">Mashaba, founder of Black Like Me, is elected Johannesburg mayor in August 2016 on a DA-led multi-party ticket. He lasts three years. Inner-city by-law blitzes, a fight with illegal occupation, and a hard line on undocumented migrants define the term — and the later ActionSA brand. He resigns as mayor and from the DA in October 2019, after a public break with Helen Zille and the party's federal leadership. <a href="https://www.sahistory.org.za" target="_blank" rel="noopener">[SA History]</a></p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">29 August 2020 — Launch</div>
+              <p class="small mb-0">ActionSA is launched at Constitution Hill. Mashaba is president. Michael Beaumont, who had been Mashaba's chief of staff in the Joburg mayoral office, becomes the organisational engine (later national chair). The first target is the 2021 local elections, not a national ballot. Official site: <a href="https://actionsa.org.za" target="_blank" rel="noopener">actionsa.org.za</a>.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2021 — First locals</div>
+              <p class="small mb-0">The party contests a handful of municipalities and takes <strong>2.33%</strong> of the vote it stood in (about 548,000 votes) and 90 council seats, with no Gauteng wards won outright. It becomes a coalition player in Johannesburg and Tshwane. <a href="https://www.elections.org.za" target="_blank" rel="noopener">[IEC]</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card card" id="ideology">
+          <div class="card-header econ">Ideology — jobs, crime, borders</div>
+          <div class="card-body">
+            <p class="small">ActionSA sits to the right of the ANC on immigration and crime, and to the right of much of the DA's federal messaging on race. The usual bundle:</p>
+            <ul class="small mb-0">
+              <li><strong>Non-racial liberalism with an enforcement streak.</strong> The party rejects race-based cadre deployment and BEE as practised, and talks about a capable state that actually collects rates and polices by-laws.</li>
+              <li><strong>Illegal immigration.</strong> Mashaba has run this line since his first 100 days as Joburg mayor in 2016. Critics call it xenophobic; the party calls it the law. It was a core 2026 local message. <a href="https://www.ewn.co.za/mashaba-rejects-claims-of-election-populism-over-actionsas-immigration-hardline/" target="_blank" rel="noopener">[EWN, Nov 2026]</a></li>
+              <li><strong>Crime and inner-city decay.</strong> Hijacked buildings, cable theft, and metro police are treated as the daily test of government, not a side issue.</li>
+              <li><strong>Independence from the DA.</strong> After the Moonshot Pact, Mashaba's public line is that ActionSA is not a DA farm team. Coalition talks in 2026 are framed around service-delivery tests, not a standing anti-ANC pact.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-card card" id="leadership">
+          <div class="card-header rise">Leadership</div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <h5 class="fw-bold">Herman Mashaba</h5>
+                <p class="small">President and public face. Former Joburg mayor (DA, 2016–19). 2026 Johannesburg mayoral candidate. Full page: <a href="action-sa-mashaba.html">Herman Mashaba</a>.</p>
+              </div>
+              <div class="col-md-4">
+                <h5 class="fw-bold">Michael Beaumont</h5>
+                <p class="small">National chair. Ran Mashaba's Joburg office, then built the party machine. The person who talks seats, wards and coalition arithmetic at the IEC results centre.</p>
+              </div>
+              <div class="col-md-4">
+                <h5 class="fw-bold">Dr Nasiphi Moya</h5>
+                <p class="small">Tshwane mayor from October 2024 (ANC–ActionSA–EFF and others). The 2026 Tshwane mayoral candidate. ActionSA's growth in the capital is widely tied to her two-year term. Deputy leader Mbahare Kekana sits with her on the Tshwane ticket.</p>
+              </div>
+            </div>
+            <p class="small mb-0 mt-2">National spokesperson: Lerato Ngobeni.</p>
+          </div>
+        </div>
+
+        <div class="section-card card" id="performance">
+          <div class="card-header era">Electoral performance</div>
+          <div class="card-body">
+            <div class="timeline-item">
+              <div class="timeline-year">2021 locals — 2.33%, 90 seats, 0 Gauteng wards</div>
+              <p class="small mb-0">A debut in selected municipalities. Useful in hung councils; no township ward base yet. <a href="https://www.elections.org.za" target="_blank" rel="noopener">[IEC]</a></p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2024 national — 1.20%, 6 National Assembly seats</div>
+              <p class="small mb-0">192,373 votes. Five provincial seats, mostly Gauteng. Analysts called it a hammering relative to 2021. The party stayed in opposition and did not join the GNU. Mashaba later said Black voters punished the Moonshot Pact with the DA. <a href="https://www.elections.org.za" target="_blank" rel="noopener">[IEC]</a> · <a href="https://www.thesouthafrican.com/news/elections/herman-mashaba-says-moonshot-pact-cost-actionsa-votes-democratic-alliance-helen-zille/" target="_blank" rel="noopener">[The South African, Sep 2026]</a></p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2026 locals — ~5.7%, 225+ seats, 55 wards</div>
+              <p class="small mb-0">Voted 4 November 2026. IEC declared the poll free and fair on 8 November. ActionSA crossed a million votes, took former ANC township wards in Gauteng, and posted about 22% in Tshwane, 18.5% in Ekurhuleni and 16% in Johannesburg. Detail on <a href="action-sa-2026.html">2026 Local Elections</a>.</p>
+            </div>
+
+            <div class="row g-2 small mt-3">
+              <div class="col-md-4">
+                <div class="p-3 border rounded bg-white text-center">
+                  <div class="stat-fail">1.20%</div>
+                  <div>2024 national vote</div>
+                  <small class="text-muted">6 NA seats · stayed out of the GNU</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded bg-white text-center">
+                  <div class="stat-fail">~5.7%</div>
+                  <div>2026 local vote share</div>
+                  <small class="text-muted">News24 / IEC dashboard, 99% counted</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded bg-white text-center">
+                  <div class="stat-fail">55</div>
+                  <div>Wards in 2026</div>
+                  <small class="text-muted">Zero Gauteng wards in 2021</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card card" id="gnu">
+          <div class="card-header fail">GNU stance — opposition, not cabinet</div>
+          <div class="card-body">
+            <p class="small">
+              After 2024 ActionSA took its six MPs onto the opposition benches. It did not sign the GNU statement of intent. That is the opposite of the Patriotic Alliance, which put Gayton McKenzie into cabinet. Mashaba's 2026 line is that the 2024 DA association was the party's biggest mistake, and that any 2026 metro deal with the DA is not automatic — especially if Helen Zille is the Johannesburg mayoral face.
+            </p>
+            <p class="small mb-0">
+              In Tshwane the party already governed with the ANC (and others) from late 2024 under Mayor Moya. That existing working relationship, not the national GNU, is the template ActionSA takes into 2026 coalition rooms.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-card card" id="policies">
+          <div class="card-header econ">Key policies</div>
+          <div class="card-body">
+            <ul class="small mb-0">
+              <li><strong>Immigration:</strong> Enforce the Borders Act and Immigration Act; deport people who are here illegally; stop undocumented work in metros. Mashaba treats this as unfinished business from 2016, not a 2026 gimmick.</li>
+              <li><strong>Crime and by-laws:</strong> Metro police, hijacked buildings, illegal connections, and inner-city reclaim. The Joburg 2016–19 mayoralty is the exhibit.</li>
+              <li><strong>Jobs and small business:</strong> Cut red tape for traders and SMEs; oppose what the party calls ANC patronage in procurement.</li>
+              <li><strong>Corruption:</strong> Lifestyle audits, end cadre deployment in the municipalities ActionSA runs or co-runs.</li>
+              <li><strong>Federal-ish metros:</strong> Cities should collect their own revenue and not wait on a captured national centre — the same argument Mashaba used against national ANC while he was still in the DA.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-card card" id="sources">
+          <div class="card-header" style="background:#002395;color:white;">Sources</div>
+          <div class="card-body">
+            <ul class="small mb-0">
+              <li><a href="https://actionsa.org.za" target="_blank" rel="noopener">ActionSA official site</a></li>
+              <li><a href="https://www.elections.org.za" target="_blank" rel="noopener">IEC</a> — 2021, 2024, LGE 2026 dashboards</li>
+              <li><a href="https://www.news24.com/politics/actionsa-says-straight-talk-and-no-gimmicks-helped-it-surge-from-zero-to-55-wards-20261107-1094" target="_blank" rel="noopener">News24, 7 Nov 2026</a> — 55 wards, 5.68%, 225 seats</li>
+              <li><a href="https://www.citizen.co.za/news/south-africa/elections/final-2026-local-government-election-results-eight-metros/" target="_blank" rel="noopener">The Citizen, 8 Nov 2026</a> — eight-metro shares</li>
+              <li><a href="https://www.thesouthafrican.com/news/elections/herman-mashaba-says-moonshot-pact-cost-actionsa-votes-democratic-alliance-helen-zille/" target="_blank" rel="noopener">The South African, 29 Sep 2026</a> — Moonshot Pact</li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="politics.html" class="btn btn-outline-secondary mb-4">&larr; Back to Politics</a>
+        <hr>
+        <p class="text-muted text-center">Action SA — Mashaba's party, Gauteng's coalition hinge after LGE 2026.</p>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

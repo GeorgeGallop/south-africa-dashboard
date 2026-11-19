@@ -1,0 +1,118 @@
+
+--- stack start 2026-11-07T00:45:37.429056+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================
+
+--- stack start 2026-11-11T19:40:22.401794+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================
+----------------------------------------
+Exception occurred during processing of request from ('::ffff:127.0.0.1', 55356, 0, 0)
+----------------------------------------
+Exception occurred during processing of request from ('::ffff:127.0.0.1', 64498, 0, 0)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\server.py", line 87, in __init__
+    super().__init__(*args, directory=str(ROOT), **kwargs)
+  File "C:\Program Files\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Program Files\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Program Files\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+  File "C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\server.py", line 87, in __init__
+    super().__init__(*args, directory=str(ROOT), **kwargs)
+  File "C:\Program Files\Python312\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Program Files\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Program Files\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Program Files\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+
+--- stack start 2026-11-16T22:32:11.665932+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================
+
+--- stack start 2026-11-17T16:17:42.204557+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================
+
+--- stack start 2026-11-17T21:17:03.709808+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================
+
+--- stack start 2026-11-18T15:59:50.459703+00:00 ---
+============================================================
+South Africa Dashboard
+  Root:         C:\Users\ggall\Downloads\Project\south-africa-dashboard-main
+  To-Do page:   http://localhost:3101/pages/todo.html
+  To-Do API:    http://localhost:3101/api/todo
+  Todo file:    C:\Users\ggall\Downloads\Project\south-africa-dashboard-main\data\todo.json
+  Market API:   http://localhost:3101/api/market/equities
+                /api/market/fx | /api/market/bonds | /api/market/overview
+  Stop with Ctrl+C
+============================================================

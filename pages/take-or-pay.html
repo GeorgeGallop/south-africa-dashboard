@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take or Pay vs As Produced • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 26%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .fix-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .warn-box {
+      background: #fdecea;
+      border-left: 4px solid #c62828;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+    }
+    .structure-head {
+      border-radius: 12px 12px 0 0;
+      padding: 0.7rem 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.85rem;
+      border: 2px solid #212529;
+      border-bottom: none;
+    }
+    .structure-top { background: #00DFE6; color: #002395; }
+    .structure-ap { background: #A6FF00; color: #002395; }
+    .structure-body { border: 2px solid #212529; border-radius: 0 0 12px 12px; background: #fff; padding: 1rem 1.1rem; }
+    .structure-body dl { margin-bottom: 0; }
+    .structure-body dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6c757d; margin-top: 0.6rem; }
+    .structure-body dt:first-child { margin-top: 0; }
+    .structure-body dd { margin-bottom: 0; font-size: 0.9rem; }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.25rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-top { border-left: 8px solid #00DFE6; }
+    .res-ap { border-left: 8px solid #9bd400; }
+    .res-gap { border-left: 8px solid #FF3CAC; }
+    .chart-wrap { border: 2px solid #212529; border-radius: 10px; background: #fff; padding: 0.5rem; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .legend { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #495057; }
+    .legend i { display: inline-block; width: 14px; height: 9px; border: 2px solid #212529; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="wheeling.html" class="btn btn-light btn-sm">Wheeling</a>
+        <a href="sawem-market-structure.html" class="btn btn-light btn-sm">SAWEM</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Take or Pay vs As Produced</p>
+    <h1 class="display-6 fw-bold text-sa-green">Take or Pay vs As Produced</h1>
+    <p class="lead">Two ways to write a generation contract, and the one question that separates them: if the plant does not deliver, who still pays? South Africa built its grid on the first, contracted its renewables on a hybrid of both, and is now trying to make the second work through wheeling — with mixed results.</p>
+    <p class="mb-4">
+      <span class="status-badge status-approved">Deemed energy live since REIPPPP BW1</span>
+      <span class="status-badge status-consolidation ms-1">SAWEM settlement April 2027</span>
+      <span class="status-badge status-watch ms-1">Wheeling still thin</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>22 October 2026</td></tr>
+        <tr><th>What it is</th><td>Take-or-pay: the buyer commits to a contracted quantity and pays for it whether or not it takes delivery. As-produced: the buyer pays only for metered output. Everything in between — capacity charges, minimum bills, deemed energy, CfDs — is a way of splitting the same volume risk between the two parties.</td></tr>
+        <tr><th>Who carries what</th><td>Take-or-pay puts demand, offtake and often dispatch risk on the buyer and leaves delivery risk with the producer. As-produced reverses it: the producer owns the volume risk and needs a higher price per MWh, or cheaper capital, to earn the same return.</td></tr>
+        <tr><th>South African lineage</th><td>Eskom bought as the single buyer for a century, so almost every large generation asset was underwritten by a buyer-backed contract. That is why the country has 117 public IPP PPAs covering 10,083 MW and about R45 billion a year of payments — with take-or-pay-style protections written into them.</td></tr>
+        <tr><th>Where it binds today</th><td>Deemed energy under Section 34 / REIPPPP PPAs (the take-or-pay clause firing on curtailment: ~R1.5 billion of verified claims in July 2026); capacity charges on the Avon and Dedisa peakers; the treaty-backed Cahora Bassa import. Private wheels carry no equivalent national protection.</td></tr>
+        <tr><th>What changes it</th><td>SAWEM, from April 2027: the Unconstrained and Constrained Schedules turn a PPA claim into a market settlement, and vesting contracts (CfDs) replace the deemed-energy clause for contracted volume. See <a href="vesting-contracts.html">Vesting contracts</a>.</td></tr>
+        <tr><th>Why wheeling is thin</th><td>A wheel moves energy, not capacity. The grid charge stays regulated, transfer capacity is scarce in the Cape corridors, there is no central counterparty before the Market Operator runs, and the arithmetic has to beat the bundled retail tariff. Cape Town had wheeled about 3.1 GWh by 22 September 2026.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="vesting-contracts.html">Vesting contracts</a> ·
+          <a href="sawem-smp.html">SMP</a> ·
+          <a href="sawem-market-structure.html">Market structure</a> ·
+          <a href="ntcsa-market-code.html">Market Code</a> ·
+          <a href="era-2024.html">ERA 2024</a> ·
+          <a href="electricity-trading-rules.html">Trading rules</a> ·
+          <a href="ipp-gas-programme.html">Gas IPP programme</a> ·
+          <a href="itipp.html">ITIPP</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#two">The two structures</a> ·
+        <a href="#hybrids">Everything in between</a> ·
+        <a href="#sa">How South Africa actually contracted</a> ·
+        <a href="#calc">What the difference is worth</a> ·
+        <a href="#risk">Who carries what, line by line</a> ·
+        <a href="#sawem">What SAWEM does to it</a> ·
+        <a href="#wheeling">Why as-produced has not displaced it</a> ·
+        <a href="#shift">What would change the balance</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="two" class="w-section">
+      <h2>The two structures</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="structure-head structure-top">Take or pay — capacity backed</div>
+          <div class="structure-body">
+            <p class="small mb-0">The buyer commits to a contracted quantity — energy, capacity, or both — and pays for it regardless of delivery. Take less than the minimum and the shortfall is invoiced as a deficiency payment. Most contracts let the buyer make that volume up later, so it behaves like a prepayment rather than a fine.</p>
+            <dl>
+              <dt>Volume risk</dt>
+              <dd><strong>Buyer.</strong> Demand falls; the bill does not.</dd>
+              <dt>Delivery risk</dt>
+              <dd><strong>Producer.</strong> Failure to deliver against the obligation can be a breach, not just a lost sale.</dd>
+              <dt>Why it exists</dt>
+              <dd>It turns a merchant asset into a bond. Lenders will fund a pipeline, a CCGT or a nuclear station only against contracted cash flow.</dd>
+              <dt>Where you see it</dt>
+              <dd>Gas pipelines and LNG, cross-border hydro, peaking plant with capacity charges, any PPA with a minimum bill.</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="structure-head structure-ap">As produced — energy only</div>
+          <div class="structure-body">
+            <p class="small mb-0">The buyer pays for metered output and nothing else. A calm, cloudy week means a small invoice; a windy one means a large one. The generator carries the volume risk and therefore needs a higher price per MWh — or a cheaper capital structure — to earn the same return.</p>
+            <dl>
+              <dt>Volume risk</dt>
+              <dd><strong>Producer.</strong> Output is weather, availability and dispatch.</dd>
+              <dt>Buyer exposure</dt>
+              <dd>Price, not volume — but the buyer then has to solve the missing megawatt-hours in the market at whatever the market charges.</dd>
+              <dt>Why it exists</dt>
+              <dd>The natural fit for variable renewables and for a real wholesale market with a liquid reference price.</dd>
+              <dt>Where you see it</dt>
+              <dd>REIPPPP energy payments, cogeneration, behind-the-meter supply, bilateral trades into a market.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The distinction only bites when output is uncertain — a coal station with poor availability, a wind farm in a low-wind year, a solar plant the System Operator turns down at midday. In each case the contract decides whether the cost lands on the buyer’s balance sheet or the producer’s lender. In South Africa the answer has been the buyer, which is why the 2026 curtailment spike turned into a claims file rather than a generator problem.
+      </div>
+    </section>
+
+    <section id="hybrids" class="w-section">
+      <h2>Everything in between</h2>
+      <p>Almost no real contract is a pure example of either. The South African ones are hybrids, and the hybrid is usually where the argument happens.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th>Mechanism</th><th>How it works</th><th>Effect on risk</th><th>Where it appears</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Deficiency payment</strong></td>
+              <td>Buyer nominates below the contracted minimum and pays for the gap, usually creditable against later nominations (“make-up”).</td>
+              <td>Volume risk moves to the buyer.</td>
+              <td>Gas and LNG, pipeline capacity, classic take-or-pay.</td>
+            </tr>
+            <tr>
+              <td><strong>Capacity charge + energy charge</strong></td>
+              <td>A standing payment for availability (R/kW/month or R/kW/year), then a separate price per MWh actually dispatched.</td>
+              <td>Availability risk to the producer, standing cost to the buyer.</td>
+              <td>Avon and Dedisa peakers; the gas IPP programme; most two-part industrial tariffs.</td>
+            </tr>
+            <tr>
+              <td><strong>Minimum bill</strong></td>
+              <td>The buyer pays the greater of metered energy or an agreed floor as a share of contracted volume.</td>
+              <td>A soft take-or-pay, common where the buyer is also the network operator.</td>
+              <td>Municipal and distributor bulk-supply agreements.</td>
+            </tr>
+            <tr>
+              <td><strong>Deemed energy</strong></td>
+              <td>The buyer pays for energy the plant could have produced but was instructed not to — <a href="curtailment.html">curtailment</a>, dispatch failure, network unavailability.</td>
+              <td>Dispatch risk moves to the buyer while resource risk stays with the producer.</td>
+              <td>Section 34 / REIPPPP PPAs. The clause that generated the 2026 claims backlog.</td>
+            </tr>
+            <tr>
+              <td><strong>Availability guarantee</strong></td>
+              <td>Producer promises a capacity factor or availability percentage, with liquidated damages below it.</td>
+              <td>Performance risk to the producer, but a floor for the buyer.</td>
+              <td>Baseload and dispatchable IPPs; peakers.</td>
+            </tr>
+            <tr>
+              <td><strong>Contract for difference / vesting</strong></td>
+              <td>The generator sells into the market and receives (or pays) strike minus reference price on contracted volume.</td>
+              <td>Volume risk back to the generator, price risk to the contract counterparty.</td>
+              <td>SAWEM vesting contracts from April 2027; the UK CfD model.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix-box mb-0">
+        Read the table as a menu, not a ladder. A contract that looks as-produced on energy can still be take-or-pay on dispatch, and that is precisely the South African renewables design: the producer owns the wind, the buyer owns the curtailment.
+      </div>
+    </section>
+<section id="sa" class="w-section">
+      <h2>How South Africa actually contracted</h2>
+      <p>The country did not choose take-or-pay as a policy. It inherited it from a vertically integrated utility that built, owned and paid for everything, then wrote the same logic into the first IPP contracts because the lenders required it. The network is a set of wires; the contracts behind it are a single-buyer balance sheet.</p>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <colgroup>
+            <col style="width: 19%;">
+            <col style="width: 11%;">
+            <col style="width: 22%;">
+            <col style="width: 48%;">
+          </colgroup>
+          <thead class="table-light">
+            <tr><th>Contract book</th><th>Period</th><th>Structure</th><th>What it actually says</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eskom’s own fleet</strong></td>
+              <td>1923 – present</td>
+              <td><span class="badge bg-dark">Take or pay, by statute</span></td>
+              <td>Not a PPA at all — generation capital is recovered through the tariff, so the customer pays for the capacity whether or not it is used. Everything that came later replicated this logic. The difference is that a private IPP needs the same promise in writing.</td>
+            </tr>
+            <tr>
+              <td><strong>Cahora Bassa (HCB)</strong></td>
+              <td>1990s – present</td>
+              <td><span class="badge bg-dark">Take or pay</span></td>
+              <td>A firm, treaty-backed import of roughly 1,075 MW from Mozambique, paid for as contracted capacity across a multi-decade agreement. Eskom pays whether or not it needs the energy that hour. The archetype: cheap, dependable, and entirely insensitive to South African demand.</td>
+            </tr>
+            <tr>
+              <td><strong>Cogeneration and short-term purchases</strong></td>
+              <td>1980s – present</td>
+              <td><span class="badge bg-success">As produced</span></td>
+              <td>Sugar mills, chemical plants and paper producers sell surplus power under medium-term agreements priced against avoided cost, paid on energy delivered. The one part of the book that genuinely behaves as produced, because the generator is a factory first and a power station second.</td>
+            </tr>
+            <tr>
+              <td><strong>REIPPPP, bid windows 1–7</strong></td>
+              <td>2011 – 2024</td>
+              <td><span class="badge bg-warning text-dark">As produced + deemed energy</span></td>
+              <td>20-year PPAs priced in rand per kWh on <em>metered</em> output, so the producer carries the wind and the sun. But the contract pays deemed energy when the System Operator curtails or fails to dispatch, so dispatch risk migrated back to the buyer. 117 PPAs, 10,083 MW, roughly R45 billion a year. Volume risk is the producer’s; curtailment risk is the buyer’s — and in 2026 that clause cost about R1.5 billion in verified claims. Full detail: <a href="curtailment.html">Curtailment</a>.</td>
+            </tr>
+            <tr>
+              <td><strong>Peakers — Avon and Dedisa</strong></td>
+              <td>2015 – present</td>
+              <td><span class="badge bg-dark">Take or pay</span></td>
+              <td>Roughly 670 MW in KwaZulu-Natal and 335 MW in the Eastern Cape under 15-year PPAs with a capacity charge for availability and an energy charge on dispatch. The closest thing in South Africa to a textbook take-or-pay generation contract: standing payment first, top-up second.</td>
+            </tr>
+            <tr>
+              <td><strong>RMIPPPP and emergency gas</strong></td>
+              <td>2021 – present</td>
+              <td><span class="badge bg-secondary">Take or pay (proposed)</span></td>
+              <td>The risk-mitigation round and the emergency powership procurement proposed 20-year contracts with capacity payments — take-or-pay by another name, because a moored powership has no merchant option. Most of the round stalled in litigation, grid-connection approvals and cost challenges; only a fraction reached financial close.</td>
+            </tr>
+            <tr>
+              <td><strong>Gas IPP Programme (GIPPPP)</strong></td>
+              <td>2025 – present</td>
+              <td><span class="badge bg-secondary">Two-part, capacity-backed (proposed)</span></td>
+              <td>Dispatchable gas priced as capacity plus energy, which is a take-or-pay shape whether or not the word appears. The buying entity and the risk allocation are still being settled. See <a href="ipp-gas-programme.html">Gas IPP programme</a>.</td>
+            </tr>
+            <tr>
+              <td><strong>Private trading and wheeled PPAs</strong></td>
+              <td>2022 – present</td>
+              <td><span class="badge bg-success">As produced</span></td>
+              <td>Licensed traders and generators sign bilateral as-produced contracts with mines, farms and factories and pay a regulated use-of-system charge to move the energy. The structure is as-produced; the bottleneck is everything around it — the tariff, the settlement, the connection queue. See <a href="wheeling.html">Wheeling</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-fact mb-3">
+        The pattern is almost mechanical. Every contract written to build a large capital asset came out take-or-pay or capacity-backed. Every contract written to buy energy that already exists came out as-produced. South Africa’s private-market ambition sits in the second column; the assets that kept the lights on were financed in the first.
+      </div>
+
+      <h3 class="h5 fw-bold">Why the renewables contract is the interesting one</h3>
+      <p>REIPPPP is often described as an as-produced contract, and on energy it is: no minimum bill, no deficiency payment, no guaranteed capacity factor. A wind farm that produces nothing in a still week is paid nothing. That is genuine volume risk on the producer, financed by 20-year debt against a resource assessment rather than a demand forecast.</p>
+      <p>But the deemed-energy clause quietly reinstates the take-or-pay logic on the one risk the producer cannot manage: being told to stop. If the System Operator instructs a plant down for congestion, or Eskom fails to dispatch it, the buyer pays as if the energy had been delivered. So the contract is as-produced on weather and take-or-pay on dispatch — which is exactly the risk that materialised in 2026, when congestion and overgeneration instructions to solar IPPs rose from roughly 100 a month to more than 1,000 a month.</p>
+      <p class="mb-0">For a private wheel there is no equivalent national protection. A curtailment instruction on a wheeled plant is a contract problem between two private parties, and outside the Cape the regulator has not created a fallback. That asymmetry — public PPA protected, private wheel exposed — is one of the reasons the as-produced model has not spread as fast as the policy intended.</p>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>What the difference is worth</h2>
+      <p>The numbers below are a teaching model, not a tariff determination: one plant, one year, two contract shapes. Move the sliders to see how the bill responds when delivery falls short of the contracted minimum.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <div class="calc-label">Contracted capacity <span class="calc-unit">MW</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cMw" min="10" max="500" step="10" value="100">
+                <input type="number" class="form-control form-control-sm" id="cMwNum" min="1" max="2000" step="1" value="100" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Actual delivery <span class="calc-unit">% of capacity</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cLoad" min="10" max="100" step="1" value="55">
+                <input type="number" class="form-control form-control-sm" id="cLoadNum" min="0" max="100" step="1" value="55" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Take-or-pay minimum <span class="calc-unit">% of contracted</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cMin" min="0" max="100" step="5" value="85">
+                <input type="number" class="form-control form-control-sm" id="cMinNum" min="0" max="100" step="1" value="85" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Standing charge <span class="calc-unit">R / kW / year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cCap" min="0" max="2400" step="20" value="620">
+                <input type="number" class="form-control form-control-sm" id="cCapNum" min="0" max="6000" step="10" value="620" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="calc-label">Energy charge <span class="calc-unit">R / MWh</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cEnergy" min="200" max="3200" step="25" value="1150">
+                <input type="number" class="form-control form-control-sm" id="cEnergyNum" min="0" max="9000" step="5" value="1150" style="width: 88px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-1" id="cReset">Reset to a peaker-style PPA</button>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="row g-2 mb-2">
+              <div class="col-md-4">
+                <div class="res-box res-top">
+                  <div class="rl">Take-or-pay bill</div>
+                  <div class="rv" id="resTop">—</div>
+                  <div class="rn" id="resTopNote">—</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="res-box res-ap">
+                  <div class="rl">As-produced bill</div>
+                  <div class="rv" id="resAp">—</div>
+                  <div class="rn" id="resApNote">—</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="res-box res-gap">
+                  <div class="rl">Buyer eats</div>
+                  <div class="rv" id="resGap">—</div>
+                  <div class="rn" id="resGapNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="payChart" aria-label="Annual bill against delivery: take-or-pay versus as-produced"></div>
+              <div class="legend mt-1">
+                <span class="me-3"><i style="background:#00DFE6;"></i>Take or pay</span>
+                <span class="me-3"><i style="background:#A6FF00;"></i>As produced</span>
+                <span class="me-3"><i style="background:#FF3CAC;"></i>Shortfall</span>
+                <span><i style="background:#212529;"></i>Your delivery</span>
+              </div>
+              <p class="small text-muted mb-1 mt-2" id="chartFoot">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-0">Two habits of mind come out of this. First, the shortfall payment is not a penalty — it is the price of the capacity having been built at all, and most contracts let the buyer recover it later. Second, the difference between the two bills is <em>largest exactly when the buyer is least able to pay it</em>: when demand is weak, when the plant is curtailed, when the year is bad. That is why the structure is a financing question before it is a procurement question.</p>
+    </section>
+
+    <section id="risk" class="w-section">
+      <h2>Who carries what, line by line</h2>
+      <p>The same project, two contracts. Read the two columns together: everything one party gains, the other pays for somewhere in the price.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 18%;">Risk</th><th style="width: 41%;">Take or pay</th><th style="width: 41%;">As produced</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Demand and offtake</th>
+              <td class="table-info"><strong>Buyer.</strong> A factory closes, a municipality shrinks, the system needs less — the contracted bill still arrives.</td>
+              <td class="table-success"><strong>Producer.</strong> The invoice shrinks with the offtake and the fixed costs do not.</td>
+            </tr>
+            <tr>
+              <th>Resource and availability</th>
+              <td class="table-info"><strong>Producer</strong>, unless the shortfall is excused. Failing to deliver against a take-or-pay obligation can be a breach, not just a lost sale.</td>
+              <td class="table-success"><strong>Producer.</strong> Low wind, a poor heat rate, a boiler outage — it lands directly in revenue.</td>
+            </tr>
+            <tr>
+              <th>Curtailment and dispatch</th>
+              <td class="table-info">Split by deeming clauses: the buyer usually pays for energy it could have taken but did not dispatch.</td>
+              <td class="table-success">The same in South Africa: deemed energy is paid on curtailment, so the buyer still carries dispatch risk.</td>
+            </tr>
+            <tr>
+              <th>Price</th>
+              <td class="table-info">Fixed or CPI-indexed for the term — a stable number a lender can model.</td>
+              <td class="table-success">Also fixed, on the energy delivered. What floats is the <em>volume</em>, not the tariff.</td>
+            </tr>
+            <tr>
+              <th>Term and bankability</th>
+              <td class="table-info">15–25 years, investment-grade counterparty, project-finance friendly. This is the structure that builds things.</td>
+              <td class="table-success">Bankable only with a credible market behind it, or a sponsor balance sheet strong enough to absorb lean years.</td>
+            </tr>
+            <tr>
+              <th>Imbalance and settlement</th>
+              <td class="table-info">Buyer nominates and the generator follows the schedule. The buyer faces the balancing market.</td>
+              <td class="table-success">The generator schedules what it can produce and carries the imbalance — unless it sells through a trader that aggregates.</td>
+            </tr>
+            <tr>
+              <th>Regulatory change</th>
+              <td class="table-info">Usually a change-in-law clause with pass-through, because the buyer is often the regulated entity anyway.</td>
+              <td class="table-success">Shared or capped by contract. A private wheel exposed to a tariff redesign has no statutory fallback.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box mb-0">
+        One asymmetry worth stating plainly: a public PPA buyer (Eskom, NTCSA) can recover a deemed-energy payment through the regulated tariff base. A private offtaker cannot. That is why the same clause is a manageable accounting event for a utility and an unhedged risk for a mine.
+      </div>
+    </section>
+<section id="sawem" class="w-section">
+      <h2>What SAWEM does to it</h2>
+      <p>From April 2027 the take-or-pay question does not disappear; it moves. The Market Code replaces the PPA claim file with two schedules and a settlement, and the vesting contract takes over the job the deemed-energy clause does today.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Two schedules</h3>
+            <p class="small mb-0">Every trading day the Market Operator solves an <strong>Unconstrained Schedule</strong> — least cost, ignoring network limits — and then a <strong>Constrained Schedule</strong> that respects the System Operator’s transmission and security constraints. The Constrained Schedule is what is dispatched. Both publish by 14:00 on D−1.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Constrained-off is paid</h3>
+            <p class="small mb-0">A unit the unconstrained run would have taken, but the constrained run turns down, is made whole relative to the unconstrained outcome — in effect (SMP − bid) × volume constrained off. That is the same money as today’s deemed-energy claim, now settled inside the market and recovered as an ancillary service.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Vesting replaces the clause</h3>
+            <p class="small mb-0">For contracted volume, a CfD pays the strike minus the reference price. The generator sells into the market and carries volume risk; the contract counterparty carries price risk. That is the as-produced structure with a price hedge bolted on — and it is the direction the <a href="vesting-contracts.html">vesting</a> design points.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The important shift is who holds the paper. Today a deemed-energy payment is a claim against Eskom or NTCSA and lands in the regulated tariff base. Under SAWEM it is a market settlement recovered through an ancillary service, which is more transparent and, for a private trader, finally possible — because a settlement system exists to be used.
+      </div>
+    </section>
+
+    <section id="wheeling" class="w-section">
+      <h2>Why as-produced has not displaced it</h2>
+      <p>Wheeling is the mechanism that lets private energy use a public grid: a generator injects in one place, a customer draws in another, and the network charges for the ride. In theory it is the as-produced model at national scale. In practice wheeled volumes are small, and the reasons are mostly not about generation economics.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>There was no market to wheel into</h3>
+            <p class="small mb-0">For most of the last century Eskom was buyer, carrier and price-setter. A bilateral trade needs a reference price, a schedule and a settlement system. Until the Market Operator runs one, both sides are guessing at value and negotiating credit bilaterally.</p>
+            <p class="small text-muted mb-0 mt-2">Now: the 2024 Electricity Regulation Amendment Act creates the framework; the Market Code rev 2.3 and the Trading Rules are being consolidated; go-live April 2027.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>The wheeling charge is still a regulated stack</h3>
+            <p class="small mb-0">Network use, transformation, losses, ancillary services and scheduling are added on top of the generation price, and the national use-of-system rules were only gazetted on 30 May 2025 (GN 6263 / GG 52781). The wires stay a regulated monopoly — which is correct, but it means the wheel’s economics are set by a tariff the wheeler does not control.</p>
+            <p class="small text-muted mb-0 mt-2">Now: Eskom’s wheeling policy Rev 2 (July 2026) drops grandfathering and moves to hourly reconciliation; the company still needs NERSA to approve an updated generator-wheeling tariff and an explicit WEPS credit, and full implementation is unlikely before about 2029.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>The municipal layer is patchy</h3>
+            <p class="small mb-0">Wheeling across a metro’s network brings municipal charges and a political argument about who funds the local grid when a large customer stops buying bundled electricity. A handful of metros have policies; most are still resolving the tariff before they resolve the volume.</p>
+            <p class="small text-muted mb-0 mt-2">Now: Cape Town completed the first pooled allocation in April 2026 and had wheeled about 3.1 GWh by 22 September 2026, with a 200 MW aim; George has taken Enpower wheeled energy since 2022. Those are pilots, not a national market.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Transfer capacity, and who pays for curtailment</h3>
+            <p class="small mb-0">The best renewable resource sits behind constrained corridors. A private PPA must answer who pays when the line is congested and the energy cannot move. Public PPAs have deemed energy; private wheels have no national fallback, and congestion cover exists only in the Eastern and Western Cape until 31 March 2028.</p>
+            <p class="small text-muted mb-0 mt-2">Now: more than 1,000 curtailment instructions a month to solar IPPs; IGCAR is the connection queue; TDP and ITIPP are the structural fix. See <a href="curtailment.html">Curtailment</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">5</span>Credit and contract cost</h3>
+            <p class="small mb-0">Two private companies trading energy need guarantees, collateral and a settlement rule. Without a central counterparty every deal carries a credit negotiation that a factory and a wind farm are badly placed to have — and the legal bill for a 20 MW wheel is close to the bill for a 200 MW one.</p>
+            <p class="small text-muted mb-0 mt-2">Now: traders aggregate to spread that cost, which is why the deal flow runs through a handful of licensed intermediaries rather than direct bilateral contracts.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">6</span>A wheel sells energy, not capacity</h3>
+            <p class="small mb-0">This is the deepest reason. A take-or-pay PPA underwrites a new build; a wheel monetises energy that already exists. Nothing in a wheel obliges anyone to pay for capacity if demand falls, so nothing in a wheel can finance a power station on its own. That is why the private market has grown fastest behind the meter and in existing plant.</p>
+            <p class="small text-muted mb-0 mt-2">Now: Sasol has roughly 600 MW of signed wind and solar PPAs wheeled toward Secunda, and Eskom’s virtual wheeling completed year one with Vodacom — both as-produced, both built on someone else’s balance sheet or an existing asset.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fix-box mb-0">
+        Put plainly: wheeling gives South Africa an energy market, not a capacity market. Until SAWEM settles, or until a capacity remuneration mechanism exists alongside it, the thing a lender will accept as security for a new plant is still a contract that promises to pay whether or not the energy is taken.
+      </div>
+    </section>
+
+    <section id="shift" class="w-section">
+      <h2>What would change the balance</h2>
+      <ul>
+        <li><strong>A live market with a settlement system.</strong> The Market Operator, Market Code and Trading Rules running together — then a private trader has a reference price and a counterparty, and does not have to write both sides of the deal.</li>
+        <li><strong>A wheeling tariff that separates network cost from energy.</strong> The accredited use-of-system charge, an explicit WEPS credit and hourly rather than monthly reconciliation, approved by NERSA rather than promised by policy.</li>
+        <li><strong>A tradable curtailment product.</strong> If congestion risk can be priced and traded, a private wheel can hedge it. Today it can only be argued about, and only in two provinces.</li>
+        <li><strong>Vesting contracts that actually vest.</strong> A CfD converts the deemed-energy clause into a price hedge, which makes an as-produced plant bankable without a buyer-backed offtake.</li>
+        <li><strong>A standardised private PPA.</strong> When a 20 MW deal costs the same to paper as a 200 MW one, the long tail of industrial demand becomes addressable.</li>
+        <li><strong>Wires.</strong> None of the above fixes a corridor at its transfer limit. TDP and ITIPP are the only durable answer to Cape curtailment.</li>
+      </ul>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th>Item</th><th>Status as at 22 Oct 2026</th><th>Next mark</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Deemed-energy claims</td>
+              <td>Backlog cleared 31 Aug 2026; SCADA-first 100% provisional pay; ~R1.5bn verified in July</td>
+              <td>Whether the 100%/verify model survives into market settlement</td>
+            </tr>
+            <tr>
+              <td>SAWEM go-live</td>
+              <td>Market Code rev 2.3 in NERSA consolidation; ELS hearing 1 Jul 2026</td>
+              <td>Regulator approval; settlement from April 2027. See <a href="ntcsa-market-code.html">Market Code</a></td>
+            </tr>
+            <tr>
+              <td>Vesting / CfD design</td>
+              <td>Being settled alongside the market structure</td>
+              <td>Strike methodology and which existing PPAs are vested. See <a href="vesting-contracts.html">Vesting contracts</a></td>
+            </tr>
+            <tr>
+              <td>Generator-wheeling tariff and WEPS credit</td>
+              <td>Eskom policy Rev 2 (Jul 2026); NERSA approval outstanding</td>
+              <td>Approved tariff; hourly reconciliation, unlikely before ~2029</td>
+            </tr>
+            <tr>
+              <td>Private wheel volumes</td>
+              <td>Cape Town ~3.1 GWh (22 Sep 2026); George since 2022; Sasol ~600 MW; Vodacom virtual year 1 complete</td>
+              <td>Whether the pipeline converts at scale or stays a premium product for large, flat loads</td>
+            </tr>
+            <tr>
+              <td>Curtailment cover for private plant</td>
+              <td>EC/WC only, 1 Apr 2025 – 31 Mar 2028</td>
+              <td>Any request to extend geography or make it a standing product</td>
+            </tr>
+            <tr>
+              <td>Gas IPP Programme</td>
+              <td>Capacity-plus-energy shape; buyer and risk allocation being settled</td>
+              <td>Whether it is written as explicit take-or-pay, and who carries the volume risk. See <a href="ipp-gas-programme.html">Gas IPP programme</a></td>
+            </tr>
+            <tr>
+              <td>New build finance</td>
+              <td>Nothing in the current market pays for capacity when demand is absent</td>
+              <td>Whether a capacity mechanism is added to SAWEM — the missing half of the reform</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Sources: REIPPPP implementation and PPA practice (DMRE / IPP Office); NTCSA briefings on 117 PPAs, 10,083 MW and ~R45bn/year, and the 2026 curtailment claims (~R1.5bn verified, July 2026); NTCSA IBG Curtailment Guideline 559-64328579 Rev 1 (Sep 2026); NERSA congestion-curtailment ancillary decision (29 Apr 2025; RfD 20 Jun 2025; EC/WC, 1 Apr 2025 – 31 Mar 2028); SAWEM Market Code rev 2.3 (Feb 2026) ss 2.1, 9.5, 9.7, 9.8; SAWEM Specification (use-of-system tariff as the wheeling tariff); ERAA 38 of 2024 ss 21 and 34B; GN 6263 / GG 52781 (30 May 2025, national UoS rules); Eskom wheeling and net-billing policy 240-52443922 Rev 2 (July 2026); COGTA municipal framework (July 2025); City of Cape Town (22 Sep 2026, 3.1 GWh); Etana / Growthpoint pooled allocation (Apr 2026); Vodacom/Eskom virtual wheeling year-one statements (1 Oct 2026); Cresco Rev 2 note (Aug 2026); public reporting on Avon and Dedisa PPAs and the Cahora Bassa treaty supply; dashboard pages on Wheeling, Curtailment, Vesting, SMP, Market Code, TDP and ITIPP. The calculator is illustrative and ignores escalation, taxes, losses and deeming mechanics.</p>
+    </section>
+
+    <hr>
+    <a href="transmission-system-basics.html" class="btn btn-outline-secondary">← Transmission basics</a>
+    <a href="wheeling.html" class="btn btn-outline-secondary ms-2">Wheeling</a>
+    <a href="curtailment.html" class="btn btn-outline-secondary ms-2">Curtailment</a>
+    <a href="vesting-contracts.html" class="btn btn-outline-dark ms-2">Vesting contracts</a>
+    <a href="ntcsa-market-code.html" class="btn btn-outline-dark ms-2">Market Code</a>
+    <a href="ipp-gas-programme.html" class="btn btn-outline-dark ms-2">Gas IPP programme</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var HOURS_PER_YEAR = 8760;
+      var DEFAULTS = { mw: 100, load: 55, min: 85, cap: 620, energy: 1150 };
+      var FIELDS = [
+        { key: 'mw', slider: 'cMw', num: 'cMwNum' },
+        { key: 'load', slider: 'cLoad', num: 'cLoadNum' },
+        { key: 'min', slider: 'cMin', num: 'cMinNum' },
+        { key: 'cap', slider: 'cCap', num: 'cCapNum' },
+        { key: 'energy', slider: 'cEnergy', num: 'cEnergyNum' }
+      ];
+
+      var state = {};
+      var els = {};
+
+      function toNum(value, fallback) {
+        var n = Number(value);
+        return isFinite(n) ? n : fallback;
+      }
+
+      function clampNum(n, lo, hi) {
+        return Math.min(hi, Math.max(lo, n));
+      }
+
+      function rand(n) {
+        if (!isFinite(n)) return 'R—';
+        if (Math.abs(n) >= 1000000) return 'R' + (n / 1000000).toFixed(2) + 'm';
+        if (Math.abs(n) >= 1000) return 'R' + Math.round(n / 1000) + 'k';
+        return 'R' + Math.round(n);
+      }
+
+      function mwhLabel(n) {
+        if (!isFinite(n)) return '—';
+        if (n >= 1000000) return (n / 1000000).toFixed(2) + 'm MWh';
+        return Math.round(n).toLocaleString('en-ZA') + ' MWh';
+      }
+
+      function bill(inputs, deliveryPct) {
+        var contracted = inputs.mw * HOURS_PER_YEAR;
+        var delivered = contracted * (deliveryPct / 100);
+        var minimum = contracted * (inputs.min / 100);
+        var standing = inputs.cap * inputs.mw * 1000;
+        var topEnergy = inputs.energy * Math.max(delivered, minimum);
+        var apEnergy = inputs.energy * delivered;
+        var shortfallMWh = Math.max(0, minimum - delivered);
+
+        return {
+          contractedMWh: contracted,
+          deliveredMWh: delivered,
+          minimumMWh: minimum,
+          shortfallMWh: shortfallMWh,
+          topBill: standing + topEnergy,
+          apBill: standing + apEnergy,
+          shortfallCost: inputs.energy * shortfallMWh
+        };
+      }
+
+      function drawChart(current) {
+        var W = 720, H = 250, padL = 64, padR = 14, padT = 14, padB = 30;
+        var samples = [];
+        var i;
+        for (i = 0; i <= 100; i += 1) {
+          var b = bill(state, i);
+          samples.push({ load: i, top: b.topBill, ap: b.apBill });
+        }
+
+        var rawMin = Infinity, rawMax = -Infinity;
+        samples.forEach(function (s) {
+          rawMin = Math.min(rawMin, s.ap, s.top);
+          rawMax = Math.max(rawMax, s.ap, s.top);
+        });
+        var span = Math.max(1, rawMax - rawMin);
+        var yMin = Math.max(0, rawMin - span * 0.12);
+        var yMax = rawMax + span * 0.12;
+
+        var unit = yMax >= 1000000 ? 1000000 : (yMax >= 1000 ? 1000 : 1);
+        var suffix = unit === 1000000 ? 'm' : (unit === 1000 ? 'k' : '');
+        function tick(v) {
+          if (Math.abs(v) < 1) return 'R0';
+          return 'R' + Math.round(v / unit) + suffix;
+        }
+
+        function sx(pctValue) {
+          return padL + (pctValue / 100) * (W - padL - padR);
+        }
+        function sy(value) {
+          var t = (value - yMin) / (yMax - yMin);
+          return H - padB - t * (H - padT - padB);
+        }
+
+        function pathFor(key) {
+          var d = '';
+          samples.forEach(function (s, idx) {
+            d += (idx === 0 ? 'M' : 'L') + sx(s.load).toFixed(1) + ' ' + sy(s[key]).toFixed(1) + ' ';
+          });
+          return d.trim();
+        }
+
+        var upper = [], lower = [], band = '';
+        samples.forEach(function (s) {
+          if (s.top > s.ap + 0.5) {
+            upper.push(sx(s.load).toFixed(1) + ' ' + sy(s.top).toFixed(1));
+            lower.push(sx(s.load).toFixed(1) + ' ' + sy(s.ap).toFixed(1));
+          }
+        });
+        if (upper.length) {
+          band = 'M' + upper.join(' L') + ' L' + lower.reverse().join(' L') + ' Z';
+        }
+
+        var grid = '';
+        var g;
+        for (g = 0; g <= 4; g += 1) {
+          var value = yMin + ((yMax - yMin) * g) / 4;
+          var y = sy(value);
+          grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e2e2" stroke-width="1" />';
+          grid += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#6c757d">' + tick(value) + '</text>';
+        }
+
+        var xlab = '';
+        for (g = 0; g <= 100; g += 20) {
+          xlab += '<line x1="' + sx(g).toFixed(1) + '" y1="' + (H - padB) + '" x2="' + sx(g).toFixed(1) + '" y2="' + (H - padB + 4) + '" stroke="#212529" stroke-width="2" />';
+          xlab += '<text x="' + sx(g).toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6c757d">' + g + '%</text>';
+        }
+
+        var marker = '';
+        var mx = sx(clampNum(current.load, 0, 100));
+        marker += '<line x1="' + mx.toFixed(1) + '" y1="' + padT + '" x2="' + mx.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#212529" stroke-width="2" stroke-dasharray="4 4" />';
+        marker += '<circle cx="' + sx(current.load).toFixed(1) + '" cy="' + sy(current.topBill).toFixed(1) + '" r="5" fill="#00DFE6" stroke="#212529" stroke-width="2" />';
+        marker += '<circle cx="' + sx(current.load).toFixed(1) + '" cy="' + sy(current.apBill).toFixed(1) + '" r="5" fill="#A6FF00" stroke="#212529" stroke-width="2" />';
+
+        els.chart.innerHTML =
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Annual bill against delivery">' +
+          '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff" />' +
+          grid +
+          (band ? '<path d="' + band + '" fill="rgba(255,60,172,0.22)" />' : '') +
+          '<path d="' + pathFor('ap') + '" fill="none" stroke="#A6FF00" stroke-width="3" />' +
+          '<path d="' + pathFor('top') + '" fill="none" stroke="#00DFE6" stroke-width="3" />' +
+          xlab +
+          '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#212529" stroke-width="2" />' +
+          marker +
+          '<text x="' + (padL + 2) + '" y="' + (padT + 10) + '" font-family="ui-monospace, monospace" font-size="9" fill="#6c757d">annual bill →</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 4) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#6c757d">delivery as % of contracted capacity →</text>' +
+          '</svg>';
+      }
+
+      function render() {
+        var b = bill(state, state.load);
+        var aboveMinimum = state.load >= state.min;
+
+        els.resTop.textContent = rand(b.topBill);
+        els.resTopNote.textContent = aboveMinimum
+          ? 'paid on ' + mwhLabel(b.deliveredMWh) + ' delivered — above the minimum'
+          : 'paid on ' + mwhLabel(b.minimumMWh) + ' minimum, of which ' + mwhLabel(b.deliveredMWh) + ' arrived';
+
+        els.resAp.textContent = rand(b.apBill);
+        els.resApNote.textContent = 'paid on ' + mwhLabel(b.deliveredMWh) + ' delivered only';
+
+        els.resGap.textContent = rand(b.shortfallCost);
+        els.resGapNote.textContent = b.shortfallMWh > 0
+          ? mwhLabel(b.shortfallMWh) + ' × R' + Math.round(state.energy) + '/MWh'
+          : 'no shortfall — delivery is above the minimum';
+
+        var unitTop = b.deliveredMWh > 0 ? b.topBill / b.deliveredMWh : 0;
+        var unitAp = b.deliveredMWh > 0 ? b.apBill / b.deliveredMWh : 0;
+
+        els.chartFoot.textContent =
+          'At ' + Math.round(state.load) + '% delivery the take-or-pay contract bills ' + rand(b.topBill) +
+          ' against ' + rand(b.apBill) + ' as-produced — ' + rand(b.shortfallCost) +
+          ' for energy never received (' + Math.round(state.min) + '% minimum, ' +
+          Math.round(state.load) + '% actual). Per delivered MWh the two contracts cost R' +
+          Math.round(unitTop) + ' and R' + Math.round(unitAp) + '.';
+
+        drawChart({ load: state.load, topBill: b.topBill, apBill: b.apBill });
+      }
+
+      function bindField(field) {
+        var slider = els[field.slider];
+        var box = els[field.num];
+        if (!slider || !box) return;
+
+        slider.addEventListener('input', function () {
+          state[field.key] = toNum(slider.value, state[field.key]);
+          box.value = slider.value;
+          render();
+        });
+
+        box.addEventListener('input', function () {
+          var raw = toNum(box.value, state[field.key]);
+          state[field.key] = raw;
+          slider.value = String(clampNum(raw, toNum(slider.min, 0), toNum(slider.max, 100000)));
+          render();
+        });
+
+        box.addEventListener('blur', function () {
+          var lo = toNum(slider.min, 0);
+          var hi = toNum(slider.max, 100000);
+          var snapped = clampNum(toNum(box.value, state[field.key]), lo, hi);
+          state[field.key] = snapped;
+          slider.value = String(snapped);
+          box.value = String(snapped);
+          render();
+        });
+      }
+
+      function reset() {
+        FIELDS.forEach(function (field) {
+          state[field.key] = DEFAULTS[field.key];
+          if (els[field.slider]) els[field.slider].value = String(DEFAULTS[field.key]);
+          if (els[field.num]) els[field.num].value = String(DEFAULTS[field.key]);
+        });
+        render();
+      }
+
+      function boot() {
+        els.chart = document.getElementById('payChart');
+        els.resTop = document.getElementById('resTop');
+        els.resAp = document.getElementById('resAp');
+        els.resGap = document.getElementById('resGap');
+        els.resTopNote = document.getElementById('resTopNote');
+        els.resApNote = document.getElementById('resApNote');
+        els.resGapNote = document.getElementById('resGapNote');
+        els.chartFoot = document.getElementById('chartFoot');
+
+        if (!els.chart || !els.resTop) return;
+
+        FIELDS.forEach(function (field) {
+          els[field.slider] = document.getElementById(field.slider);
+          els[field.num] = document.getElementById(field.num);
+          state[field.key] = DEFAULTS[field.key];
+          bindField(field);
+        });
+
+        var resetBtn = document.getElementById('cReset');
+        if (resetBtn) resetBtn.addEventListener('click', reset);
+
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>

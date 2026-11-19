@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect width="900" height="580" fill="#ffffff"/>
+
+  <text x="34" y="38" font-size="22" font-weight="700" fill="#1a1a1a">Thermal sag: steel core vs composite core</text>
+  <text x="34" y="62" font-size="13" fill="#666">Indicative shape only. Real sag depends on span, tension, weight and design temperature.</text>
+
+  <line x1="90" y1="430" x2="830" y2="430" stroke="#1a1a1a" stroke-width="2.5"/>
+  <line x1="90" y1="90" x2="90" y2="430" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <g stroke="#e0e0e0" stroke-width="1">
+    <line x1="90" y1="380" x2="820" y2="380"/><line x1="90" y1="330" x2="820" y2="330"/>
+    <line x1="90" y1="280" x2="820" y2="280"/><line x1="90" y1="230" x2="820" y2="230"/>
+    <line x1="90" y1="180" x2="820" y2="180"/><line x1="90" y1="130" x2="820" y2="130"/>
+  </g>
+  <g font-size="12" fill="#555" text-anchor="end">
+    <text x="80" y="434">0</text>
+    <text x="80" y="384">2</text>
+    <text x="80" y="334">4</text>
+    <text x="80" y="284">6</text>
+    <text x="80" y="234">8</text>
+    <text x="80" y="184">10</text>
+    <text x="80" y="134">12</text>
+    <text x="80" y="94">14</text>
+  </g>
+  <text x="34" y="260" font-size="13" font-weight="700" fill="#333" transform="rotate(-90 34 260)" text-anchor="middle">Sag (m)</text>
+
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="90" y="452">0</text>
+    <text x="272" y="452">50</text>
+    <text x="455" y="452">100</text>
+    <text x="637" y="452">150</text>
+    <text x="820" y="452">200</text>
+  </g>
+  <text x="455" y="474" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Conductor temperature (°C)</text>
+
+  <polyline points="90,280 236,265 364,240 455,190 528,120 638,80"
+            fill="none" stroke="#c62828" stroke-width="4.5" stroke-linejoin="round"/>
+  <polyline points="90,280 309,273 455,265 601,255 747,240 820,220"
+            fill="none" stroke="#007A4D" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <line x1="364" y1="430" x2="364" y2="240" stroke="#c62828" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="747" y1="430" x2="747" y2="240" stroke="#007A4D" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <rect x="236" y="180" width="132" height="40" fill="#fff5f5" stroke="#c62828" stroke-width="2"/>
+  <text x="302" y="196" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">ACSR</text>
+  <text x="302" y="212" font-size="11" fill="#333" text-anchor="middle">75 °C continuous</text>
+
+  <rect x="660" y="272" width="152" height="40" fill="#f6fbf8" stroke="#007A4D" stroke-width="2"/>
+  <text x="736" y="288" font-size="12" font-weight="700" fill="#007A4D" text-anchor="middle">Composite core</text>
+  <text x="736" y="304" font-size="11" fill="#333" text-anchor="middle">180-210 °C continuous</text>
+
+  <line x1="300" y1="330" x2="334" y2="330" stroke="#c62828" stroke-width="4.5"/>
+  <text x="342" y="335" font-size="13" font-weight="700" fill="#c62828">Steel core (ACSR)</text>
+
+  <line x1="300" y1="358" x2="334" y2="358" stroke="#007A4D" stroke-width="4.5"/>
+  <text x="342" y="363" font-size="13" font-weight="700" fill="#007A4D">Composite core</text>
+
+  <rect x="34" y="492" width="832" height="70" fill="#f6fbf8" stroke="#007A4D" stroke-width="2"/>
+  <text x="50" y="516" font-size="13" font-weight="700" fill="#007A4D">The gap that matters</text>
+  <text x="50" y="536" font-size="13" fill="#333">Once the aluminium has taken up its expansion, the steel core drives sag up steeply. A composite core</text>
+  <text x="50" y="554" font-size="13" fill="#333">keeps the curve flat to far higher temperatures: capacity added on the existing towers.</text>
+</svg>

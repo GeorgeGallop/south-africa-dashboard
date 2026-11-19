@@ -12,7 +12,7 @@
 window.SASidebarReorder = (function () {
   'use strict';
 
-  var STORAGE_KEY = 'sa-dashboard-sidebar-order-v1';
+  var STORAGE_KEY = 'sa-dashboard-sidebar-order-v6';
   var sidebar = null;
   var toggleWired = false;
 

@@ -288,8 +288,7 @@
       ].join(', ') },
       { label: '🌍 All Africa', cls: 'btn-outline-dark', keys: 'South Africa, Africa, African Union, SADC' }
     ];
-
-    // ---- RECENCY SCREENING ----
+// ---- RECENCY SCREENING ----
     // Every story shown must carry a real publication date inside the lookback
     // window set next to Keywords (default 3 days). Anything older — or with
     // no reliable date at all — is dropped before render.
@@ -359,6 +358,11 @@
       { name: "Eskom Media",       url: "https://www.eskom.co.za/category/news/feed/",            credibility: 4, status: "working", tags: ["energy", "power", "eskom", "south-africa"] },
       { name: "SABC News",         url: "https://www.sabcnews.com/sabcnews/feed/",                credibility: 4, status: "working", tags: ["general", "politics", "south-africa"] },
       { name: "Business Insider Africa", url: "https://africa.businessinsider.com/rss",           credibility: 4, status: "working", tags: ["economy", "business", "africa"] },
+      // Forbes Africa moved off WordPress: /feed/ is a 404 now, but the
+      // Next.js site still publishes RSS 2.0 at /feed.xml. Google News for
+      // the same masthead is the fallback if that wire ever goes quiet.
+      { name: "Forbes Africa",     url: "https://www.forbesafrica.com/feed.xml",                  credibility: 5, status: "working", tags: ["business", "economy", "africa"],
+        fallbacks: [GN("site:forbesafrica.com")] },
       { name: "DA Newsroom",       url: "https://content.voteda.org/feed/",                       credibility: 4, status: "working", tags: ["politics", "south-africa"] },
       { name: "Freight News",      url: "https://www.freightnews.co.za/rss",                      credibility: 4, status: "working", tags: ["transport", "logistics", "freight", "south-africa"] },
       { name: "Engineering News",  url: "https://www.engineeringnews.co.za/page/latest-news/feed", credibility: 4, status: "working", tags: ["engineering", "mining", "south-africa"] },
@@ -388,6 +392,12 @@
       { name: "E & MJ",            url: "https://www.e-mj.com/feed/",                             credibility: 4, status: "working", tags: ["mining", "commodities", "global"] },
       { name: "Northern Miner",    url: "https://www.northernminer.com/feed/",                    credibility: 3, status: "working", tags: ["mining", "commodities", "global"] },
       { name: "Harmony Gold",      url: "https://www.harmony.co.za/feed",                         credibility: 3, status: "working", tags: ["mining", "gold", "south-africa"] },
+      // Prospect Intelligence (prospect-intel.com) — African energy, mining and
+      // oil & gas, WordPress RSS, updated hourly. The category feed narrows the
+      // wire to its mining desk so commodities stories are not drowned out by
+      // the oil & gas and hydrogen output.
+      { name: "Prospect Intelligence", url: "https://prospect-intel.com/feed/",                   credibility: 4, status: "working", tags: ["energy", "mining", "oil-gas", "africa"] },
+      { name: "Prospect Intelligence Mining", url: "https://prospect-intel.com/category/mining/feed/", credibility: 4, status: "working", tags: ["mining", "commodities", "africa"] },
 
       // South African Government news hub — https://www.gov.za/news
       // (no public RSS; scrape each listing, Google News as fallback)
@@ -445,8 +455,7 @@
       if (isNaN(dt.getTime())) return "";
       return dt.toLocaleString('en-ZA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
-
-    function calculateImportanceScore(item) {
+function calculateImportanceScore(item) {
       const text = (item.title + ' ' + (item.description || '') + ' ' + (item.source || '')).toLowerCase();
       const ts = itemTimestamp(item);
       const ageHours = ts === null ? getLookbackDays() * 24 : (Date.now() - ts) / (1000 * 60 * 60);
@@ -669,8 +678,7 @@
       document.getElementById('banner-sources').textContent =
         `last ${days} day${days === 1 ? '' : 's'}`;
     }
-
-    // ---- FETCHING ----
+// ---- FETCHING ----
     async function fetchTextWithTimeout(url, timeoutMs) {
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), timeoutMs);
@@ -1051,8 +1059,7 @@
       }
       return parseFlexibleDate(root.textContent || '');
     }
-
-    // A date baked into the URL slug is the most reliable signal for many sites:
+// A date baked into the URL slug is the most reliable signal for many sites:
     //   Business Day  /companies/2026-09-13-slug/
     //   Semafor       /article/09/11/2026/slug
     function extractDateFromUrl(href, baseUrl) {

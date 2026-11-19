@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aluminium Composite Core Rod Pultrusion • Lines • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .content-card { border: 3px solid #ddd; border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,0.08); }
+    .content-card h5, .content-card h6 { font-weight: 800; }
+    .stat-box { background: #f8f9fa; border: 3px solid #000; padding: 1.25rem; text-align: center; box-shadow: 6px 6px 0 rgba(0,0,0,0.12); }
+    .stat-box h3 { font-weight: 800; margin: 0; color: #007A4D; }
+    .stat-box small { display: block; margin-top: 6px; color: #444; }
+    .step-flow { counter-reset: step; }
+    .step-item { position: relative; padding-left: 54px; padding-bottom: 18px; }
+    .step-item::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: -2px; width: 32px; height: 32px;
+      background: #007A4D; color: #fff; font-weight: 800; text-align: center;
+      line-height: 32px; border: 3px solid #000;
+    }
+    .step-item::after { content: ''; position: absolute; left: 17px; top: 34px; bottom: 0; width: 3px; background: #cfd8dc; }
+    .step-item:last-child::after { display: none; }
+    .pull-quote { border-left: 8px solid #007A4D; padding: .75rem 1rem; background: #f6fbf8; font-style: italic; }
+    .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; font-weight: 700; color: #777; }
+    .spec-table td { vertical-align: top; }
+    .warn-card { border: 3px solid #c62828; border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,0.08); }
+    .fig-img { border: 3px solid #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.15); max-width: 100%; height: auto; background: #fff; }
+    .fig-caption { font-size: 0.82rem; color: #555; font-style: italic; margin-top: 8px; }
+    .hero-fig { border: 4px solid #000; box-shadow: 8px 8px 0 rgba(0,0,0,0.15); width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+    .cmp-card { border: 3px solid #000; border-radius: 0; box-shadow: 6px 6px 0 rgba(0,0,0,0.12); background: #fff; }
+    .cmp-head { background: #0b2545; color: #fff; font-weight: 800; text-align: center; padding: .6rem; }
+    .cmp-head.alt { background: #cfe0f5; color: #0b2545; }
+    .cmp-sub { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; opacity: .9; display: block; font-weight: 700; }
+    .metric-row { display: flex; justify-content: space-between; gap: 12px; padding: .45rem 0; border-bottom: 1px solid #e3e8ee; font-size: .86rem; }
+    .metric-row:last-child { border-bottom: 0; }
+    .metric-label { font-weight: 700; color: #22303f; }
+    .metric-baseline { color: #6b7684; }
+    .metric-adv { color: #1565c0; font-weight: 700; }
+    .cmp-list { font-size: .84rem; padding-left: 1.1rem; margin-bottom: 0; }
+    .cmp-list li { margin-bottom: .3rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="power.html" class="btn btn-light btn-sm">⚡ Power</a>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">🗼 Transmission</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+
+    <p class="kicker mb-1">Power &middot; Transmission &middot; Lines</p>
+    <h1 class="display-5 fw-bold" style="color: #007A4D;">Aluminium Composite Core Rod Pultrusion</h1>
+    <h5 class="text-muted mb-4">How a continuous fibre-reinforced rod replaces the steel core of an overhead line &mdash; and why the extrusion process, not the materials list, is what decides whether a conductor survives twenty years in the wind</h5>
+
+    <figure class="mb-5">
+      <img src="../images/power/composite-core-stringing.jpg" alt="Overhead transmission conductor running through a stringing pulley block on a steel lattice tower" class="hero-fig">
+      <figcaption class="fig-caption">Stringing an overhead conductor. The strength member inside the aluminium is what carries the span &mdash; and what determines how much current the line can carry before it sags into its clearance limit.</figcaption>
+    </figure>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-8">
+        <p class="lead fw-bold">Every overhead transmission conductor is two things fighting each other: a conductive aluminium outer that carries current, and a strength member in the middle that carries the tension. For a century that strength member has been stranded steel &mdash; galvanised, or Invar, or aluminium-clad. The alternative is a <strong>pultruded composite rod</strong>: continuous fibres pulled through a resin bath and a heated die to form a solid, one-piece core.</p>
+        <p>The point of the change is that steel sets the line's thermal and fatigue limits. Steel expands roughly eleven parts per million per &deg;C; a composite core can be an order of magnitude lower. Steel is heavy, and every kilogram of core is a kilogram not available for aluminium. Steel corrodes, and its conductivity bleeds current as heat.</p>
+        <p class="mb-0">Pultrusion is the manufacturing route that makes the alternative viable at kilometre lengths. It is also where most of the engineering risk sits: the rod that emerges from the die has to be straight, void-free, fully cured, and free of any fibre misalignment that would later become a crack under aeolian vibration.</p>
+      </div>
+      <div class="col-lg-4">
+        <div class="alert alert-light border border-dark p-3" style="border-width: 3px !important; border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,0.1);">
+          <strong>What it is:</strong> a continuous-fibre composite strength member for overhead conductors<br>
+          <strong>Process:</strong> pultrusion &mdash; continuous pulling through impregnation and a heated forming die<br>
+          <strong>Typical architecture:</strong> carbon-fibre inner core, electrical-grade glass outer<br>
+          <strong>Matrix:</strong> high-temperature thermoset (epoxy) for ACCC-type; aluminium for ACCR-type<br>
+          <strong>Core CTE:</strong> ~1.6&nbsp;ppm/&deg;C versus ~11.6 for steel<br>
+          <strong>Operating temperature:</strong> 180&nbsp;&deg;C continuous for ACCC, 210&nbsp;&deg;C for ACCR<br>
+          <strong>Companion standard:</strong> ASTM B987 / B987M for carbon-fibre thermoset cores
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <h3>~70%</h3>
+          <small>Lighter than the steel core it replaces, freeing weight for conductor aluminium</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <h3>1.6</h3>
+          <small>ppm/&deg;C axial thermal expansion of a carbon composite core, against ~11.6 for steel</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <h3>25&ndash;40%</h3>
+          <small>Typical reduction in line losses where the extra aluminium and annealed strands are used</small>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <h3>2.5&ndash;3&times;</h3>
+          <small>The conductor cost premium over ACSR &mdash; the trade against towers, servitudes and time</small>
+        </div>
+      </div>
+    </div>
+
+    <figure class="mb-5">
+      <img src="../images/power/composite-core-cross-section.svg" alt="Cross-section diagram of a composite core conductor showing carbon fibre core, glass fibre layer and annealed aluminium strands" class="fig-img">
+      <figcaption class="fig-caption">Cross-section: a solid pultruded rod of carbon fibre inside a glass-fibre shell, surrounded by stranded annealed aluminium. The glass layer is a dielectric barrier, not decoration &mdash; carbon in contact with aluminium and water is a corrosion cell.</figcaption>
+    </figure>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #1565c0; padding-left: 16px;">ACSR versus composite core, side by side</h3>
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4">
+        <div class="cmp-card h-100">
+          <div class="cmp-head">Industry standard<span class="cmp-sub">ACSR &mdash; aluminium conductor, steel reinforced</span></div>
+          <div class="p-3">
+            <div class="metric-row"><span class="metric-label">Ampacity</span><span class="metric-baseline">1&times; (baseline)</span></div>
+            <div class="metric-row"><span class="metric-label">Thermal sag</span><span class="metric-baseline">High</span></div>
+            <div class="metric-row"><span class="metric-label">Line losses</span><span class="metric-baseline">Higher</span></div>
+            <div class="metric-row"><span class="metric-label">Conductor weight</span><span class="metric-baseline">Heavier</span></div>
+            <div class="metric-row"><span class="metric-label">Max continuous temp.</span><span class="metric-baseline">~75&ndash;90&nbsp;&deg;C</span></div>
+            <div class="metric-row"><span class="metric-label">Initial cost</span><span class="metric-baseline">Lowest</span></div>
+            <div class="metric-row"><span class="metric-label">Reconductoring potential</span><span class="metric-baseline">Limited</span></div>
+            <hr class="my-2">
+            <p class="fw-bold small mb-1" style="color:#007A4D;">Strengths</p>
+            <ul class="cmp-list">
+              <li>Low material cost</li>
+              <li>Proven over decades</li>
+              <li>Widely available hardware</li>
+            </ul>
+            <p class="fw-bold small mb-1 mt-3" style="color:#c62828;">Limits</p>
+            <ul class="cmp-list">
+              <li>Sag constrains capacity</li>
+              <li>Steel core corrodes</li>
+              <li>Capacity upgrade needs new towers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="cmp-card h-100 p-3">
+          <p class="kicker mb-3 text-center">Head to head</p>
+          <div class="metric-row"><span class="metric-label">Ampacity</span><span><span class="metric-baseline">1&times;</span> &rarr; <span class="metric-adv">1.5&ndash;2&times;</span></span></div>
+          <div class="metric-row"><span class="metric-label">Thermal sag</span><span><span class="metric-baseline">High</span> &rarr; <span class="metric-adv">Very low</span></span></div>
+          <div class="metric-row"><span class="metric-label">Line losses</span><span><span class="metric-baseline">Higher</span> &rarr; <span class="metric-adv">25&ndash;40% lower</span></span></div>
+          <div class="metric-row"><span class="metric-label">Weight</span><span><span class="metric-baseline">Heavier</span> &rarr; <span class="metric-adv">Lighter</span></span></div>
+          <div class="metric-row"><span class="metric-label">Max continuous temp.</span><span><span class="metric-baseline">~90&nbsp;&deg;C</span> &rarr; <span class="metric-adv">up to 180&nbsp;&deg;C</span></span></div>
+          <div class="metric-row"><span class="metric-label">Initial cost</span><span><span class="metric-adv">Higher</span> &larr; <span class="metric-baseline">Lower</span></span></div>
+          <div class="metric-row"><span class="metric-label">Reconductoring</span><span><span class="metric-baseline">Limited</span> &rarr; <span class="metric-adv">Excellent</span></span></div>
+          <p class="small text-muted mt-3 mb-0">Indicative industry figures for equivalent conductor sizes. Real values depend on the specific design, span and operating assumptions.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="cmp-card h-100">
+          <div class="cmp-head alt">Advanced conductor<span class="cmp-sub">Composite core &mdash; ACCC / ACCR</span></div>
+          <div class="p-3">
+            <div class="metric-row"><span class="metric-label">Ampacity</span><span class="metric-adv">1.5&ndash;2&times;</span></div>
+            <div class="metric-row"><span class="metric-label">Thermal sag</span><span class="metric-adv">Very low</span></div>
+            <div class="metric-row"><span class="metric-label">Line losses</span><span class="metric-adv">25&ndash;40% lower</span></div>
+            <div class="metric-row"><span class="metric-label">Conductor weight</span><span class="metric-adv">Lighter</span></div>
+            <div class="metric-row"><span class="metric-label">Max continuous temp.</span><span class="metric-adv">Up to 180&nbsp;&deg;C</span></div>
+            <div class="metric-row"><span class="metric-label">Initial cost</span><span class="metric-adv">Higher</span></div>
+            <div class="metric-row"><span class="metric-label">Reconductoring potential</span><span class="metric-adv">Excellent</span></div>
+            <hr class="my-2">
+            <p class="fw-bold small mb-1" style="color:#007A4D;">Strengths</p>
+            <ul class="cmp-list">
+              <li>Much higher capacity in the same corridor</li>
+              <li>Low thermal sag at high temperature</li>
+              <li>Lower line losses, higher efficiency</li>
+              <li>Corrosion-resistant core</li>
+            </ul>
+            <p class="fw-bold small mb-1 mt-3" style="color:#c62828;">Limits</p>
+            <ul class="cmp-list">
+              <li>Higher conductor cost (2.5&ndash;3&times; ACSR)</li>
+              <li>Specialised fittings and clamps</li>
+              <li>Requires careful installation and trained crews</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #007A4D; padding-left: 16px;">Why the core decides the line</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Three properties of the strength member set what the conductor can do:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width:22%;">Property</th><th>What it controls</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Coefficient of thermal expansion</strong></td>
+              <td>How far the conductor sags as it heats up under load. Sag &mdash; not current-carrying capacity &mdash; is usually the binding constraint on an existing line, because sag sets the statutory clearance to ground, buildings and crossings.</td>
+            </tr>
+            <tr>
+              <td><strong>Specific strength and mass</strong></td>
+              <td>Every kilogram of core is weight that cannot become aluminium. A lighter core with the same tensile rating means more conductive cross-section in the same overall diameter.</td>
+            </tr>
+            <tr>
+              <td><strong>Temperature tolerance and creep</strong></td>
+              <td>The continuous operating temperature the assembly can hold without permanent elongation. Conventional ACSR runs to about 75&nbsp;&deg;C continuous; composite-core designs reach 180&nbsp;&deg;C and above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">The result is the category the industry calls <strong>HTLS</strong> &mdash; high-temperature, low-sag conductor. The important consequence for a utility is not simply more capacity: it is that capacity can be added to an <em>existing</em> line, on the existing towers, without new servitudes or a fresh environmental authorisation. Where the constraint is sag clearance rather than tower strength, the towers stay and the conductor is replaced.</p>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #002395; padding-left: 16px;">The pultrusion process, step by step</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Pultrusion is continuous, not batch. Fibre is pulled &mdash; not pushed &mdash; through the line, which is what keeps the reinforcement straight and the finished rod in axial tension rather than compression. A typical line for a conductor core runs as follows:</p>
+
+      <figure class="mb-4">
+        <img src="../images/power/pultrusion-line.svg" alt="Schematic of a pultrusion line: creel, preheat oven, resin bath, heated forming die, cooling, haul-off and winding" class="fig-img">
+        <figcaption class="fig-caption">A conductor-core pultrusion line. The die is the whole process in one component: it sets the diameter, compacts out the voids and cures the resin in a single pass.</figcaption>
+      </figure>
+      <div class="step-flow">
+        <div class="step-item">
+          <strong>Creel and tension control</strong>
+          <p class="mb-0">Continuous fibre tows are drawn from spools in a rack, each spool with its own brake so tension is individually adjustable. Tension matters for two reasons: it prevents catenary and cross-over of the tows, and it controls how well the resin wets the fibre.</p>
+        </div>
+        <div class="step-item">
+          <strong>Preheat and dry</strong>
+          <p class="mb-0">Tows pass through a preheat oven that drives out moisture with continuous circulating hot air. Residual water in a carbon or glass tow becomes steam in the die and leaves voids behind.</p>
+        </div>
+        <div class="step-item">
+          <strong>Resin impregnation</strong>
+          <p class="mb-0">The tows are drawn through a wet-out bath of heat-resistant resin and squeezed on exit to strip excess. The target is a controlled fibre volume fraction &mdash; enough resin to bind and protect, not so much that the rod loses stiffness and gains nothing.</p>
+        </div>
+        <div class="step-item">
+          <strong>Fibre architecture</strong>
+          <p class="mb-0">The hybrid core is built concentrically: a high-modulus carbon-fibre inner section for strength and low thermal expansion, enclosed by a glass-fibre outer layer. The glass does two jobs &mdash; it provides flexibility and damage tolerance at the surface, and it forms a dielectric barrier so the carbon is never in contact with the aluminium strands.</p>
+        </div>
+        <div class="step-item">
+          <strong>Forming and curing die</strong>
+          <p class="mb-0">The impregnated bundle enters a heated multi-zone die that compacts it to final diameter and cures the resin as it travels. Die temperature profile, residence time and pull speed are the core process variables. A step change in temperature at this stage is enough to break the rod &mdash; the process is stable or it fails.</p>
+        </div>
+        <div class="step-item">
+          <strong>Cooling</strong>
+          <p class="mb-0">The cured rod cools under controlled conditions before it is handled, so that shrinkage stresses are distributed rather than concentrated at the die exit.</p>
+        </div>
+        <div class="step-item">
+          <strong>Haul-off and winding</strong>
+          <p class="mb-0">A pulling mechanism sets line speed and holds the whole process in tension; the finished rod is wound onto a spool in continuous lengths. Surface features can be formed in the die to promote mechanical interlock with the conductor and to disrupt vortex shedding in wind.</p>
+        </div>
+        <div class="step-item">
+          <strong>Inspection and testing</strong>
+          <p class="mb-0">Diameter, straightness, void content, fibre volume, cure state and glass-fibre coverage are checked, then mechanical and thermal-ageing samples are pulled. Glass coverage of the carbon is a critical acceptance item &mdash; a bare carbon patch in contact with aluminium plus water is a galvanic cell.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #e65100; padding-left: 16px;">Two families of composite core</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>The term "aluminium composite core" gets used loosely. There are two distinct technologies under it, with different matrices and different process routes:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle spec-table">
+          <thead class="table-light">
+            <tr><th style="width:24%;">Attribute</th><th>Carbon&ndash;glass / thermoset (ACCC type)</th><th>Alumina fibre / aluminium matrix (ACCR type)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Reinforcement</strong></td><td>Continuous carbon fibre inner, boron-free electrical-grade glass outer</td><td>Continuous alumina (ceramic) fibre</td></tr>
+            <tr><td><strong>Matrix</strong></td><td>Toughened high-temperature thermoset resin</td><td>Aluminium metal matrix</td></tr>
+            <tr><td><strong>Process</strong></td><td>Proprietary pultrusion through a multi-zone die</td><td>Metal-matrix composite forming route</td></tr>
+            <tr><td><strong>Continuous rating</strong></td><td>About 180&nbsp;&deg;C (200&nbsp;&deg;C emergency)</td><td>About 210&nbsp;&deg;C</td></tr>
+            <tr><td><strong>Outer strands</strong></td><td>Fully annealed aluminium, often trapezoidal to pack more metal into the diameter</td><td>Aluminium&ndash;zirconium alloy, round or trapezoidal</td></tr>
+            <tr><td><strong>Galvanic protection</strong></td><td>Glass layer between carbon and aluminium is essential; core ends must be sealed against water ingress</td><td>No intermediate coating needed, because the matrix is itself aluminium</td></tr>
+            <tr><td><strong>Core mass</strong></td><td>Roughly 70% lighter than an equivalent steel core</td><td>Roughly half the weight of an equivalent ACSR core</td></tr>
+            <tr><td><strong>Reference standard</strong></td><td>ASTM B987 / B987M for carbon-fibre thermoset composite cores</td><td>Manufacturer specifications and type tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">Both families are sold on the same promise: lower sag at higher temperature, more aluminium in the same envelope, and better corrosion behaviour than steel. The difference is the chemistry. A thermoset carbon core is lighter and thermally stiffer but brings an electrochemical hazard at the carbon&ndash;aluminium interface that has to be engineered out. An aluminium-matrix alumina core sidesteps that hazard and takes a higher continuous temperature, at the cost of a heavier and less thermally inert rod.</p>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #007A4D; padding-left: 16px;">What it buys a transmission system</h3>
+    <figure class="mb-4">
+      <img src="../images/power/sag-temperature-comparison.svg" alt="Chart comparing conductor sag against temperature for a steel core and a composite core conductor" class="fig-img">
+      <figcaption class="fig-caption">Thermal sag curves. A steel core drives sag up steeply once the aluminium has taken up its expansion; a composite core keeps the line flatter to far higher temperatures &mdash; which is the capacity that can be added without rebuilding the line.</figcaption>
+    </figure>
+
+    <div class="content-card card p-4 mb-4">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p class="fw-bold mb-1">Capacity without new towers</p>
+          <p>Where clearance to ground is the limit, a low-sag core lets an existing line carry materially more current at the same voltage &mdash; typically described as up to roughly double the capacity of an ACSR conductor of the same size and weight, depending on the design and temperature assumed.</p>
+          <p class="fw-bold mb-1">Losses</p>
+          <p class="mb-0">More aluminium area and fully annealed strands cut resistive losses, with published figures in the 25&ndash;40% range for the conductor itself. Those losses are energy that was paid for and never delivered.</p>
+        </div>
+        <div class="col-md-6">
+          <p class="fw-bold mb-1">Longer spans, fewer structures</p>
+          <p>A stiffer core in thermal terms permits longer spans, which can reduce the number of towers &mdash; a capital and visual-impact saving on new build, and the reason the technology is used on crossings and difficult terrain.</p>
+          <p class="fw-bold mb-1">Reconductoring as maintenance</p>
+          <p class="mb-0">Because the towers, foundations and servitudes are unchanged, a reconductoring can often be executed as a maintenance and repair operation rather than new construction &mdash; avoiding the multi-year permitting and land process that a new line requires.</p>
+        </div>
+      </div>
+    </div>
+<h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #c62828; padding-left: 16px;">Where it goes wrong</h3>
+    <div class="card warn-card p-4 mb-4">
+      <p>The failure modes are well documented and they are mostly about handling, not about the material concept:</p>
+      <ul>
+        <li><strong>Galvanic corrosion at the carbon&ndash;aluminium interface.</strong> Carbon fibre and aluminium in sustained contact, with water or condensate as the electrolyte, corrode aggressively. That is why every carbon-based design puts glass, basalt or a thermoplastic layer between them, and why exposed core ends must be sealed. ASTM B987 exists largely to govern this.</li>
+        <li><strong>Rod damage before stringing.</strong> Post-mortem investigations of composite-core conductor failures repeatedly find the core already damaged or broken before the aluminium tube was compressed over it. Once the rod is compromised, the soft annealed aluminium and the splice hardware carry tension they were never designed to take, and the conductor fails under a combination of night-time contraction and wind-induced movement.</li>
+        <li><strong>Bend radius and soft aluminium.</strong> These conductors need a larger minimum bend radius and special stringing equipment, and fully annealed aluminium is easily scarred. Installation crews trained on ACSR will damage the product unless they are specifically trained for it.</li>
+        <li><strong>Ice and axial stiffness.</strong> A carbon composite core has very low axial stiffness, so under ice loading it sags more than other HTLS designs; a higher-modulus version exists at a premium. Outer strand loosening under ice load is also reported.</li>
+        <li><strong>Fittings and joints.</strong> Standard dead-ends, splices and tension clamps do not transfer. Specialised hardware is required, and it must match the specific core diameter and surface finish.</li>
+        <li><strong>Process fragility.</strong> On the manufacturing side, the pultrusion line tolerates little variation. Small excursions in die temperature, pull speed or resin bath condition produce voids, incomplete cure or fibre misalignment &mdash; defects that pass a visual inspection and surface years later as a fatigue failure.</li>
+        <li><strong>Cost.</strong> The conductor itself runs roughly 2.5 to 3 times the price of ACSR. The case only closes where the alternative is a new line &mdash; towers, servitudes, environmental authorisation and years of delay.</li>
+      </ul>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #FFCD00; padding-left: 16px;">Why it matters for South Africa</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>The South African grid has a specific shape of problem that composite-core conductors address directly.</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p class="fw-bold mb-1">A constrained network with slow build</p>
+          <p>New transmission lines take years &mdash; route selection, land acquisition, environmental authorisation, then construction. The renewable build programme has been outpacing the grid's ability to connect it, and curtailment in capacity-constrained areas is a live constraint on new generation. Reconductoring an existing corridor is the fastest lever available, because it does not require a new servitude.</p>
+          <p class="fw-bold mb-1">Long, high-loss corridors</p>
+          <p class="mb-0">Power moves long distances from generation in the north and the coast to load centres in Gauteng. On those corridors, a 25&ndash;40% reduction in conductor losses is not a rounding error &mdash; it is generation capacity that stops being wasted.</p>
+        </div>
+        <div class="col-md-6">
+          <p class="fw-bold mb-1">Clearance and servitude pressure</p>
+          <p>Where a line runs through built-up areas, agricultural land or along road reserves, the binding limit is usually statutory clearance to what is underneath. A conductor that sags less at the same current is the difference between uprating a line and rebuilding it.</p>
+          <p class="fw-bold mb-1">The honest caveat</p>
+          <p class="mb-0">None of this is free. It requires qualified fittings suppliers, trained stringing crews, import lead times and a specification that enforces the core standard rather than just the conductor diameter. A low-sag conductor installed by an ACSR-trained crew with improvised hardware is a liability, not an upgrade &mdash; and the international failure record is largely a record of exactly that.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #002395; padding-left: 16px;">What a specification has to pin down</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>If a utility is procuring a pultruded composite core, the following are the items that separate a real qualification from a datasheet claim:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width:34%;">Item</th><th>Why it is specified</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core standard conformance</strong></td><td>ASTM B987 / B987M for carbon-fibre thermoset cores &mdash; covers the rod itself, not the finished conductor.</td></tr>
+            <tr><td><strong>Glass coverage and end sealing</strong></td><td>Verifies the dielectric barrier between carbon and aluminium is continuous, and that water cannot reach the core at terminations.</td></tr>
+            <tr><td><strong>Axial CTE and thermal knee point</strong></td><td>Determines the sag &mdash; and therefore the capacity &mdash; at operating temperature. The knee point is where the aluminium begins to carry load and expansion accelerates.</td></tr>
+            <tr><td><strong>Continuous and emergency temperature rating</strong></td><td>Sets the ampacity used in the thermal rating calculation, and the short-term overload the line can survive.</td></tr>
+            <tr><td><strong>Creep and long-term hold</strong></td><td>Confirms the rod does not elongate permanently under sustained tension at temperature.</td></tr>
+            <tr><td><strong>Hardware qualification</strong></td><td>Dead-ends, splices and clamps type-tested with the specific core &mdash; not cross-matched from another product.</td></tr>
+            <tr><td><strong>Installation competence</strong></td><td>Bend radius limits, tensioner settings, training and supervision &mdash; the largest single cause of field failures.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pull-quote mb-0">The core is a structural component manufactured to a millimetre-level process window and then asked to hold several tonnes of tension for decades in wind, sun and ice. Treating it as a commodity rod is the mistake; the whole engineering value sits in the process control and the hardware that interfaces with it.</p>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #007A4D; padding-left: 16px;">Where it fits among conductor options</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Composite-core conductor is one answer among several to the same question &mdash; how to move more power down an existing corridor. The alternatives each trade differently:</p>
+      <ul class="mb-0">
+        <li><strong>ACSR:</strong> the baseline. Cheap, well understood, universally available hardware, but limited to around 75&nbsp;&deg;C continuous and high thermal sag.</li>
+        <li><strong>ACSS (steel supported, annealed aluminium):</strong> higher temperature capability and better conductivity than ACSR, but the steel core still sags, and the semi-conductive steel core can run hotter than the aluminium around it.</li>
+        <li><strong>Gap and Invar designs:</strong> reduce sag by managing the thermal knee point; effective but limited in how far the temperature can be pushed.</li>
+        <li><strong>Composite core (ACCC / ACCR):</strong> the lowest thermal sag and highest temperature capability, at the highest materials cost and with the most demanding installation requirements.</li>
+        <li><strong>Dynamic line rating</strong> and <strong>grid-enhancing technologies:</strong> software and sensor-based headroom rather than new metal &mdash; complementary, and far cheaper, but with no physical substitute for a conductor that cannot carry the current.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <p class="text-muted"><strong>Related:</strong> <a href="transmission-system-basics.html">Transmission System Basics</a> · <a href="dynamic-line-rating.html">Dynamic Line Rating</a> · <a href="curtailment.html">Curtailment</a> · <a href="wheeling.html">Wheeling</a> · <a href="renewable-energy-development-zones.html">Renewable Energy Development Zones</a> · <a href="power.html">Power overview</a></p>
+    <p class="text-muted"><strong>Sources:</strong> ASTM B987 / B987M, Standard Specification for Carbon Fiber Thermoset Polymer Matrix Composite Core for use in Overhead Electrical Conductors · CTC Global technical literature on ACCC conductor and composite core comparison · 3M ACCR conductor product and test literature · Parvizi & Dearn, "Beyond traditional conductors: Aluminium conductor composite core's role in next-generation high-temperature low-sag technologies &mdash; a review", <em>Electric Power Systems Research</em> (2025) · published Chinese conductor-failure analyses of composite-core rod damage during stringing · patent literature on pultruded hybrid carbon/glass core manufacture and pre-tensioning.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

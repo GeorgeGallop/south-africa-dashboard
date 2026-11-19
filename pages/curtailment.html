@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curtailment • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 34%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .fix-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="sawem-market-structure.html" class="btn btn-light btn-sm">SAWEM</a>
+        <a href="ntcsa.html" class="btn btn-light btn-sm">NTCSA</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Curtailment</p>
+    <h1 class="display-6 fw-bold text-sa-green">Curtailment</h1>
+    <p class="lead">When the System Operator tells a generator to produce less than it could. Today that is a Grid Code instruction plus a PPA claim. From SAWEM go-live it is the difference between the Unconstrained Schedule and the Constrained Schedule, settled in the Market Code.</p>
+    <p class="mb-4">
+      <span class="status-badge status-watch">Instructions elevated 2026</span>
+      <span class="status-badge status-approved ms-1">NERSA congestion ancillary live</span>
+      <span class="status-badge status-consolidation ms-1">SAWEM settlement April 2027</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>22 October 2026</td></tr>
+        <tr><th>What it is</th><td>A System Operator (or network operator) restriction on a generator’s Active Power because the system cannot take the energy — either the country is long (overgeneration) or a corridor / local network cannot carry it (congestion / local constraint). Load-shedding is a separate customer-side instrument.</td></tr>
+        <tr><th>Who issues it</th><td>NTCSA System Operator — National Control, implemented through Distribution Network Management Centres. Until the automated curtailment system is commissioned, instructions are manual. Authorised by Gav Hurford (Acting GM, System Operator) in the IBG Curtailment Guideline, Rev 1, September 2026 (doc 559-64328579).</td></tr>
+        <tr><th>Three operational kinds</th><td>Overgeneration (energy balance, typically midday). Congestion (transmission corridor). Local network (breakdown, maintenance, local contingency). Only the second is the NERSA-approved Constrained Generation ancillary service.</td></tr>
+        <tr><th>Who is paid today</th><td>Section 34 / REIPPPP PPAs: deemed-energy compensation when instructed off. Private wheels: no regulated payout for oversupply; congestion cover only in the Eastern and Western Cape under the NERSA ancillary, 1 April 2025 – 31 March 2028.</td></tr>
+        <tr><th>2026 volumes</th><td>Solar instructions from ~100 a month earlier in 2026 to more than 1,000 a month. Winter 2026 peak ~3 GW in a day (Hurford). Claims backlog ~R2 billion mid-June → ~R1.5 billion 24 July; processing back to normal 31 August after ~3,000 claims in July–August. NTCSA administers 117 IPP PPAs, 10,083 MW, ~R45 billion a year.</td></tr>
+        <tr><th>SAWEM change</th><td>Market Code rev 2.3 (February 2026). SMP is set on the Unconstrained Schedule. Physical dispatch follows the Constrained Schedule. Differences settle as Constrained Schedule Adjustments (s 9.8.2), recovered as an ancillary service. Defined term: Generator Curtailment (s 2.1(96)). Go-live April 2027.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="sawem-smp.html">SMP</a> ·
+          <a href="sawem-market-structure.html">Market structure</a> ·
+          <a href="sawem-network-model.html">Network Model</a> ·
+          <a href="ntcsa-market-code.html">Market Code</a> ·
+          <a href="ntcsa.html">NTCSA</a> ·
+          <a href="TDP2025.html">TDP 2025</a> ·
+          <a href="itipp.html">ITIPP</a> ·
+          <a href="vesting-contracts.html">Vesting</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#what">What it is</a> ·
+        <a href="#today">How it is done today</a> ·
+        <a href="#three">Three kinds</a> ·
+        <a href="#pay">Who is paid</a> ·
+        <a href="#2026">2026 state of play</a> ·
+        <a href="#nersa">NERSA congestion ancillary, GCCA, IGCAR</a> ·
+        <a href="#sawem">How SAWEM changes it</a> ·
+        <a href="#code">Market Code clauses</a> ·
+        <a href="#fix">TDP and ITIPP as the structural fix</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="what" class="w-section">
+      <h2>What curtailment is</h2>
+      <p>Generation curtailment is a reduction in a plant’s output on instruction from the System Operator or a network operator. The plant is available. The resource (wind, sun, water, steam) is there. The grid will not take the megawatts. The instruction is the System Operator’s tool for keeping frequency, voltages and corridor flows inside limits.</p>
+      <p>It is a different instrument from <strong>load-shedding</strong> and from <strong>NRS 048 load curtailment</strong>. Load-shedding disconnects customers. NRS 048 is a distribution-side demand-reduction code. Generator curtailment leaves the lights on and turns the power station down. The Market Code keeps the same split in its definitions: Generator Curtailment is a restriction on Active Power at a Trading Unit; Load Curtailment / Load Shedding are reductions of customer demand.</p>
+      <p class="mb-0">In South Africa the instruction lands on inverter-based generation first — wind and solar — because coal units have a minimum stable generation (mingen) they cannot drop below if they are to be available for the evening peak, and because the Cape corridors that carry that wind and solar are the tightest wires on the system. Hydro and pumped storage are moved first when they can be. Self-dispatching renewable IPPs are the residual balancing resource.</p>
+    </section>
+
+    <section id="today" class="w-section">
+      <h2>How it is done today</h2>
+      <p>Until SAWEM clears, curtailment is an operating instruction under the Grid Code, logged by National Control, implemented by the Distribution Network Management Centres, and (for public PPAs) claimed as deemed energy against the offtake contract. The working manual is NTCSA’s <em>Inverter-Based Generation Curtailment Guideline</em> (unique identifier 559-64328579, Rev 1, authorised September 2026, next review August 2029). The SAWEM Market Code is already listed as an informative reference in that guideline.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Who decides</h3>
+            <p class="small mb-0">NTCSA as System Operator is responsible for reliability of the Interconnected Power System. National Control issues the instruction and must classify it as overgeneration, congestion or local network. Until the automated system is in, Distribution NMCs apply the plant-specific setpoints and report the response back.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>How the instruction travels</h3>
+            <p class="small mb-0">Approved SCADA, telecontrol or a recorded communication channel. The SO sets the aggregate reduction; each NMC picks the controllable IPPs in its area. The SO watches frequency and corridor flows and tells the NMCs to tighten or withdraw. Appendix A of the guideline is the event log (zone, category, corridor, plant, setpoint, duration).</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>What “fair” means</h3>
+            <p class="small mb-0">Neither ERAA nor the Grid Code requires equal-share curtailment. The test is transparent, objective, non-discriminatory, and consistent with secure and efficient operation. Plants with different effects on a constraint need not be cut by the same MW. Over a long period, no generator or region is supposed to carry a disproportionate share relative to its resource.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Automation still outstanding</h3>
+            <p class="small mb-0">The guideline is explicit: congestion-curtailment instructions stay manual until NTCSA’s automated curtailment system is commissioned. SAPVIA’s 2025 note had targeted an automatic system by 31 October 2026; as of the September 2026 guideline that system is not in service. The SCADA framework (TPSCM Renewable Dispatch, TEMSE, RTSENH) is the intended end-state.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        Minimum-necessary is a written principle. The SO applies no more curtailment than is reasonably needed to restore balance or relieve the constraint, and withdraws it as soon as conditions permit. Congestion curtailment is also a least-cost test: it is a temporary network-management measure, not a substitute for building the line.
+      </div>
+    </section>
+
+    <section id="three" class="w-section">
+      <h2>Three kinds of generation curtailment</h2>
+      <p>The IBG guideline splits every instruction into one of three buckets. Classification drives compensation, NERSA reporting and the Ancillary Services Performance Review. Mixing them is the operational error the document is written to stop.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>Overgeneration</h3>
+            <p class="small">Energy balance. Generation exceeds demand while conventional plant is already at mingen. Frequency is the tell. Typical window is the midday trough, when solar is high, demand is modest, and coal units are being held online for the evening peak.</p>
+            <p class="small mb-0">Public <em>and</em> private IPPs can be instructed, irrespective of contracting model, where frequency requires it. Hydro and pumped storage move first. This bucket sits outside the Constrained Generation ancillary service and is monitored by National Operations, not the ancillary-services review.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>Congestion</h3>
+            <p class="small">A transmission corridor, voltage or stability limit. NERSA-approved Constrained Generation ancillary service. All three tests must hold or it is not a congestion-curtailment event:</p>
+            <ul class="small mb-0">
+              <li>the system is energy-balanced on the unconstrained schedule (not being used to manage overgeneration);</li>
+              <li>regional corridor transfer limits are exceeded or about to be;</li>
+              <li>the congestion is in an area where extra renewable plant was connected under the congestion-curtailment framework.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>Local network</h3>
+            <p class="small mb-0">A constraint that fails the congestion tests — a breakdown, planned maintenance, a local contingency on a transformer or a spur, rather than a major interregional corridor. Same physics as congestion at a smaller scale. Recorded separately because the cost allocation and the NERSA ancillary do not apply.</p>
+          </div>
+        </div>
+      </div>
+      <p>Where national overgeneration and Cape congestion overlap, the guideline says the methodology should preferentially preserve plant connected under the congestion-curtailment regime, provided system security is not compromised. That is how NERSA’s purpose — unlocking extra Cape wind — is protected when both problems fire at once.</p>
+      <p class="mb-0">Zones for automated congestion management are physical corridor constraints, not provincial boundaries. The guideline presents that zonal model as the bridge to SAWEM: the same geography the Market Operator will need when the Constrained Schedule starts to bind.</p>
+    </section>
+
+    <section id="pay" class="w-section">
+      <h2>Who is paid — and who is not</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr><th>Generator</th><th>Overgeneration</th><th>Congestion (EC / WC ancillary)</th><th>Local / other</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Section 34 / REIPPPP (Eskom or NTCSA as buyer)</td>
+              <td>Deemed energy under the PPA — take-or-pay style compensation for instructed-off energy</td>
+              <td>Same PPA machinery, plus the ancillary-service classification where the three congestion tests hold</td>
+              <td>PPA / Grid Code as written in the connection and offtake documents</td>
+            </tr>
+            <tr>
+              <td>Private wheel / bilateral IPP</td>
+              <td>No regulated compensation. NERSA: “buyer or as per bilateral PPA”</td>
+              <td>Offtaker’s account credited as if the IPP had supplied, but only in Eastern Cape and Western Cape, 1 Apr 2025 – 31 Mar 2028, inside the MYPD6 ancillary envelope</td>
+              <td>Contract. There is no national fallback</td>
+            </tr>
+            <tr>
+              <td>Behind-the-meter embedded</td>
+              <td>Usually none — the plant is not on the SO’s dispatch stack</td>
+              <td>Not in the ancillary</td>
+              <td>Distributor / connection agreement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Sapvia’s technical and policy manager Simphiwe Khuluse told TechCentral (15 October 2026) that, as far as the solar industry could see, every 2026 instruction known to them hit section 34 projects, not private offtake or wheeling plant. That is a solar-association view; it may not cover wind. NTCSA has not published the split of 2026 instructions between overgeneration and congestion.</p>
+      <p class="mb-0">The commercial consequence for a wheeled deal is the one already on the <a href="wheeling.html">Wheeling</a> page: a wheel is only as good as spare transfer capacity, and oversupply cuts have no regulated cheque. Congestion cover for private plant is a Cape-only, time-limited ancillary, not a national market product.</p>
+    </section>
+
+    <section id="2026" class="w-section">
+      <h2>State of play — 22 October 2026</h2>
+      <div class="key-fact mb-3">
+        Curtailment moved in 2026 from an occasional Grid Code event to a standing operating tool. Instructions to solar IPPs rose from about 100 a month earlier in the year to more than 1,000 a month. Gav Hurford told a briefing in October 2026 that winter had seen “curtailment of up to 3 GW in a particular day.”
+      </div>
+      <p><strong>Why it jumped.</strong> Coal units sit at mingen through the midday trough so they can make the evening peak. Hydro and pumped storage are already used as the first flexible stack. Self-dispatching renewables become the last lever. Cape corridors are also full: the GCCA has for several years shown no spare firm capacity in the resource-rich Cape regions without either new lines or an accepted curtailment cap. NTCSA has not split the year’s instructions between those two causes.</p>
+      <p><strong>The claims backlog.</strong> NTCSA administers 117 public PPAs covering 10,083 MW and pays about R45 billion a year to those IPPs. A sharp rise in volume and complexity in April–May 2026 produced a verification bottleneck. Outstanding claims were about R2 billion in mid-June (CEO Monde Bala; Chris Yelland had already flagged the lag). By 24 July the verified stock was about R1.5 billion, including new claims. A streamlined process from the end of June — SCADA-first estimates, 100% of the estimated claim paid up front, technical verification afterwards — let the company process just under 3,000 claims in July and August. On 1 September 2026 NTCSA said processing had returned to normal operating levels on 31 August, with only current claims in the cycle.</p>
+      <p><strong>Transparency complaint.</strong> IPPs (via Yelland / EE Business Intelligence) said they could not see the merit order, the sequence, or the basis on which particular projects were cut. Some reported 2026 revenues about 9% below budget from a mix of spilled energy and slow reimbursement. The IBG guideline and the Appendix A log are the SO’s answer on classification. They do not yet publish a public, plant-level curtailment dashboard.</p>
+      <p class="mb-0"><strong>Policy overlay.</strong> In the same October week as Hurford’s 3 GW remark, Minister Ramokgopa floated 4.6 GW of battery storage and 5 GW of gas, with batteries intended to charge from energy that would otherwise be spilled. That is the flexibility response. The wires response is still TDP / ITIPP.</p>
+    </section>
+
+    <section id="nersa" class="w-section">
+      <h2>NERSA congestion ancillary, GCCA and IGCAR</h2>
+      <p>On 29 April 2025 the Energy Regulator approved NTCSA’s application to classify congestion curtailment as a Constrained Generation ancillary service. Reasons for Decision followed on 20 June 2025. The approval runs <strong>1 April 2025 to 31 March 2028</strong> (MYPD6) and is a pilot, not a standing market product.</p>
+      <h3 class="h5 fw-bold">Conditions</h3>
+      <ul>
+        <li>Cost is capped at the MYPD6 ancillary-services and energy-imbalance allowable revenue. Anything above that is not passed to consumers.</li>
+        <li>Use is restricted to unlocking extra generation in the <strong>Eastern Cape and Western Cape</strong>.</li>
+        <li>Any extension to other regions needs a fresh NERSA approval backed by studies.</li>
+        <li>NTCSA reports six-monthly. NERSA’s RfD says the necessary transmission strengthening should be in before the end of MYPD6 so that congestion curtailment would no longer be required.</li>
+      </ul>
+      <h3 class="h5 fw-bold">From 10% / 3,470 MW to 4% / 1,580 MW</h3>
+      <p>The GCCA 2025 Addendum (January 2024) had tested a 10% curtailment assumption from 2026, which would have opened 3,470 MW of extra Cape wind (Western Cape 2,680 MW, Eastern Cape 790 MW). NERSA’s approval is tighter: a <strong>4% cap</strong>, which the updated GCCA of 31 October 2025 converts to <strong>1,580 MW</strong> of additional connectable wind — 1,180 MW in the Western Cape and 400 MW in the Eastern Cape — calibrated to transformer firm capacity and stability at named substations:</p>
+      <ul>
+        <li>Western Cape: Agulhas, Bacchus, Droërivier, Nuweveld / Galenia</li>
+        <li>Eastern Cape: Neptune, Pembroke</li>
+      </ul>
+      <p>SAPVIA’s November 2025 note puts the resulting provincial totals at about 7,205 MW by 2028. The Practice Note (October 2025) is currently <strong>wind-only</strong> in those two provinces.</p>
+      <h3 class="h5 fw-bold">IGCAR is the queue</h3>
+      <p>Congestion-curtailment capacity is allocated through the existing connection process read with the <strong>Interim Grid Capacity Allocation Rules (IGCAR)</strong>. Eligible: new applications, projects awaiting a Cost Estimate Letter, projects in IGCAR assessment, and projects with provisional capacity. Generally <strong>excluded</strong>: projects that already hold a valid or effective Budget Quote, because they are already in the upstream planning assumptions. After a successful IGCAR pass, congestion-curtailment capacity is reserved and the CEL carries the curtailment terms.</p>
+      <div class="fix-box mb-0">
+        IGCAR is the same queue that gated <a href="wheeling.html">wheeling</a> demand. A private offtake that needs a Cape connection is competing with REIPPPP wind for the 1,580 MW envelope, and both are waiting on TDP / ITIPP for a world in which the 4% cap can lapse.
+      </div>
+    </section>
+
+    <section id="sawem" class="w-section">
+      <h2>How SAWEM changes it</h2>
+      <p>From April 2027 the instruction is still a physical fact — the SO still has to keep the lights on — but the money moves from a PPA claim file to market settlement. The Market Code (rev 2.3, February 2026; NERSA consultation 21 April 2026, comments 17 June, ELS hearing 1 July; go-live April 2027) does three things that replace today’s deemed-energy paperwork.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>1. Two schedules</h3>
+            <p class="small mb-0">Every Trading Day the Market Operator first solves an <strong>Unconstrained Schedule</strong> — least-cost dispatch given offers, reserve requirements and interconnectors, ignoring network security constraints. It then solves a <strong>Constrained Schedule</strong> that adds the SO’s security and network constraints. The SO dispatches the Constrained Schedule. Both are published by 14:00 on D−1 (s 9.5–9.7).</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>2. One national SMP</h3>
+            <p class="small mb-0">System Marginal Price is the incremental price of the marginal <em>flexible</em> unit in the <strong>Unconstrained</strong> Schedule (s 2.1(196), s 9.7.2). Phase 1 has no locational prices. Congestion does not change the energy price; it changes who runs, and then who is paid an adjustment. Inflexible units (at mingen, declared inflexible, ramp-limited, or constrained by regulating down) cannot set SMP. If every unit is inflexible, SMP is zero.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>3. Adjustments, not claims</h3>
+            <p class="small mb-0">Day-ahead energy is paid on the Unconstrained Schedule at SMP (EPM, s 9.8.1). Differences between unconstrained and constrained volumes then settle as Constrained Schedule Adjustments (s 9.8.2). Those payments and charges accrue to the System Operator and are recovered as an Ancillary Service — the same cost-recovery idea as today’s Constrained Generation ancillary, now inside the market.</p>
+          </div>
+        </div>
+      </div>
+      <p>A generator that the unconstrained run would have taken, but that the constrained run has to turn down, is <strong>constrained off</strong> (curtailed for congestion). A generator the unconstrained run would have left off, but that the constrained run has to start to support a corridor, is <strong>constrained on</strong>. Both are made financially whole relative to the unconstrained outcome. Uplift is socialised across Balance Responsible Parties on net energy — the “cost of congestion” in a single pricing area. In an LMP market those costs would have shown up as locational price differences instead.</p>
+      <p>Overgeneration in SAWEM looks different from congestion. If the unconstrained schedule already has too much must-run / must-take energy, SMP falls (and can hit zero when everything is inflexible). Vesting and CfDs then do the work that today’s deemed-energy clause does: the IPP is paid the strike minus SMP on contracted volume, so a low or negative SMP is a small (or negative) top-up, and the incentive is to generate when SMP is high and to accept being turned down when it is not. That is the point already made on <a href="vesting-contracts.html">Vesting contracts</a>.</p>
+      <div class="key-fact mb-0">
+        SAWEM does not abolish the SO’s right to instruct. The Code’s defined term <strong>Generator Curtailment</strong> is still “the amount of Active Power that a Trading Unit is permitted to generate due to a restriction imposed by the SO, TNSP or other Network Operator due to network or system constraints as provided in the Codes.” What changes is that the restriction is supposed to be the Constrained Schedule (and real-time dispatch on that schedule), not an after-the-fact PPA file.
+      </div>
+    </section>
+
+    <section id="code" class="w-section">
+      <h2>What the Market Code actually says</h2>
+      <p>Local file: <a href="../data/power/SAWEM Market Code.pdf">SAWEM Market Code.pdf</a> — Draft 2.3 (Clean), February 2026, 125 pages. The dashboard pages on <a href="sawem-smp.html">SMP</a> and <a href="sawem-market-structure.html">market structure</a> paraphrase the economics; the Code’s own settlement algebra is slightly more precise, and two “lost opportunity” ideas sit next to each other.</p>
+
+      <h3 class="h5 fw-bold">Defined terms (Part 1)</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr><th>Term</th><th>Code</th><th>Meaning for curtailment</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unconstrained Schedule</td>
+              <td>s 2.1(216)</td>
+              <td>Day-ahead optimal dispatch for every Trading Period, without the SO’s extra security / network constraints.</td>
+            </tr>
+            <tr>
+              <td>Constrained Schedule</td>
+              <td>s 2.1(38)</td>
+              <td>The same optimisation plus the SO’s network and security-of-supply constraints. This is what is dispatched.</td>
+            </tr>
+            <tr>
+              <td>System Marginal Price</td>
+              <td>s 2.1(196), s 9.7.2</td>
+              <td>Incremental price of the marginal unit scheduled in the <em>Unconstrained</em> Schedule. National, not locational, in Phase 1.</td>
+            </tr>
+            <tr>
+              <td>Generator Curtailment</td>
+              <td>s 2.1(96)</td>
+              <td>Active Power a Trading Unit is permitted to generate after an SO / TNSP / Network Operator restriction for network or system constraints.</td>
+            </tr>
+            <tr>
+              <td>Cost of Lost Opportunity</td>
+              <td>s 2.1(41), s 9.6</td>
+              <td>Profit forgone in the energy market <em>because the unit is holding Instantaneous, Regulating Up or Ten-Minute reserve</em>. This is a reserve price, not the congestion payment.</td>
+            </tr>
+            <tr>
+              <td>Dispatch instruction</td>
+              <td>s 2.1(66)</td>
+              <td>SO instruction to change output, consumption or reserve, in real time or at a predetermined time. Real-time dispatch is Chapter 11; balancing is Chapter 13.</td>
+            </tr>
+            <tr>
+              <td>Load Curtailment / Load Shedding</td>
+              <td>s 2.1(117)–(119)</td>
+              <td>Customer-side reductions. Kept distinct from Generator Curtailment.</td>
+            </tr>
+            <tr>
+              <td>System Operator</td>
+              <td>s 2.1(198)</td>
+              <td>Real-time operation of the national transmission system, including dispatch, ancillary services, outage coordination, and <em>transmission congestion management</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h5 fw-bold">Dispatch (s 9.5)</h3>
+      <ol>
+        <li>The Market Operator determines the Unconstrained Schedule: minimise total generation cost (incremental production, start-up, DSU dispatch) subject to reserve requirements and unit capability, with no network constraints. Reserves are co-optimised with energy. Storage is optimised over a week.</li>
+        <li>The Market Operator then determines the Constrained Schedule: the same objective, plus the SO’s transmission and security constraints.</li>
+        <li>The SO dispatches the Constrained Schedule.</li>
+        <li>A detailed formulation of the algorithm is a Market Operator document, published and amendable only after a month of participant comment.</li>
+      </ol>
+      <p>Gate: day-ahead submissions by 10:00 on D−1 (rolled over if missing). Demand forecast and reserves from the SO by 10:00 D−1. Interconnector schedule by 13:30 D−1. Unit prices and system prices by 14:00 D−1.</p>
+
+      <h3 class="h5 fw-bold">Settlement of congestion (s 9.8.1–9.8.2)</h3>
+      <p>Energy is first paid as if the unconstrained run had happened:</p>
+      <div class="formula mb-3">EPM<sub>i,j</sub> = SG<sub>i,j</sub> × SMP<sub>j</sub>
+SG = Unconstrained scheduled energy (positive = generation)</div>
+      <p>The Constrained Schedule is then differenced out. Where constrained generation exceeds unconstrained (constrained-on), the Market Operator pays the extra energy at the unit’s day-ahead incremental offer (Constrained Purchases Payment, CPP). Where unconstrained exceeds constrained (constrained-off / curtailed), the Market Operator charges the reduced energy at that same incremental offer (Constrained Sales Charge, CSC). BRPs that did not submit a day-ahead price are deemed at R0/MWh. All of it accrues to the SO and is recovered as an Ancillary Service.</p>
+      <p>Economically that is the same as the formula used on the SMP page and in the thesis methods:</p>
+      <div class="formula mb-3">Net constrained-off compensation relative to unconstrained
+  = (SMP − bid) × volume constrained-off
+
+because the unit has already been paid SMP on the unconstrained volume
+and is then charged its bid on the MWh it did not produce.
+
+Constrained-on extra payment
+  = (bid − SMP) × volume constrained-on
+  (or, equivalently, the extra energy is simply paid at bid).</div>
+      <p>The thesis writes the same idea as LOP<sub>g,t</sub> = (λ<sub>t</sub> − C<sub>g</sub>) · (p<sup>unc</sup> − p<sup>con</sup>). That is a modelling identity, not a separate Code product. Do not confuse it with s 2.1(41) Cost of Lost Opportunity, which is the reserve-capacity price CLO = max(SMP − incremental price, 0) for regulating-up, instantaneous and ten-minute reserve (s 9.6.1, 9.6.3, 9.6.4).</p>
+
+      <h3 class="h5 fw-bold">What stays physical</h3>
+      <p class="mb-0">Real-time dispatch (Chapter 11) still takes the Constrained Schedule as the starting point and issues Dispatch Instructions. The Balancing Mechanism (Chapter 13) then settles instructed versus actual energy. A plant that ignores a curtailment instruction is an imbalance, not a PPA dispute. That is the deepest change from today’s claims file: non-compliance becomes a market imbalance with SBP/SSP consequences, not a delayed invoice argument.</p>
+    </section>
+
+    <section id="fix" class="w-section">
+      <h2>TDP and ITIPP as the structural fix</h2>
+      <p>NERSA’s RfD on the congestion ancillary is explicit: strengthen the network before the end of MYPD6 so that congestion curtailment would no longer be required. The operating guideline repeats the same least-cost test. Curtailment is what you do while the line is not there.</p>
+      <p>The line is the <a href="TDP2025.html">Transmission Development Plan</a> (~14,000 km of new high-voltage lines over 2025–2034, on the order of R210 billion) and the <a href="itipp.html">Independent Transmission Infrastructure Procurement Programme</a>, which is how private capital is supposed to close the NTCSA funding gap. Until those corridors (Cape → interior, Northern Cape solar → load) actually energise, the 4% wind cap, the IGCAR queue and the 2026 instruction spike are the same constraint seen from three sides.</p>
+      <p class="mb-0">Batteries and flexible gas change the <em>overgeneration</em> half of the problem — they give the SO somewhere to put midday surplus so coal mingen does not force spilled solar. They do not substitute for a 400 kV corridor that is already at its transfer limit. Both halves have to move, or SAWEM’s Constrained Schedule simply inherits today’s Cape bottleneck and socialises it as uplift.</p>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr><th>Item</th><th>Status as at 22 Oct 2026</th><th>Next mark</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instruction volumes</td>
+              <td>&gt;1,000 solar instructions / month; winter peak ~3 GW/day. Cause split unpublished</td>
+              <td>NTCSA public classification (overgeneration vs congestion vs local); Ancillary Service Performance Review</td>
+            </tr>
+            <tr>
+              <td>Claims process</td>
+              <td>Backlog cleared 31 Aug 2026; SCADA-first 100% provisional pay</td>
+              <td>Whether the 100%/verify model survives into SAWEM settlement</td>
+            </tr>
+            <tr>
+              <td>Automated curtailment system</td>
+              <td>Not commissioned. IBG guideline still manual via National Control + NMCs</td>
+              <td>TPSCM Renewable Dispatch / SCADA framework going live</td>
+            </tr>
+            <tr>
+              <td>NERSA congestion ancillary</td>
+              <td>Live 1 Apr 2025 – 31 Mar 2028; 4% / 1,580 MW wind, EC + WC</td>
+              <td>Six-monthly NTCSA reports; review before MYPD6 ends; any request to extend geography</td>
+            </tr>
+            <tr>
+              <td>IGCAR + GCCA</td>
+              <td>Practice Note Oct 2025; BQ holders generally out; CEL carries curtailment terms</td>
+              <td>How much of the 1,580 MW is actually allocated and built</td>
+            </tr>
+            <tr>
+              <td>Private wheels</td>
+              <td>No regulated oversupply compensation; 2026 solar spike reported as s.34-only</td>
+              <td>Whether private wind in the Cape is instructed; PPA drafting of spill risk</td>
+            </tr>
+            <tr>
+              <td>Market Code</td>
+              <td>Rev 2.3 in NERSA consolidation; ELS hearing 1 Jul 2026 ran</td>
+              <td>Energy Regulator approval; algorithm publication; April 2027 go-live. See <a href="ntcsa-market-code.html">Market Code</a></td>
+            </tr>
+            <tr>
+              <td>Constrained Schedule Adjustments</td>
+              <td>Written in s 9.8.2; not yet live</td>
+              <td>Whether Phase 1 keeps a single national SMP or NERSA later allows zonal / nodal prices</td>
+            </tr>
+            <tr>
+              <td>TDP / ITIPP</td>
+              <td>The structural alternative to perpetual congestion curtailment</td>
+              <td>Corridor CODs vs the 31 Mar 2028 ancillary sunset. See <a href="TDP2025.html">TDP 2025</a> and <a href="itipp.html">ITIPP</a></td>
+            </tr>
+            <tr>
+              <td>Flexibility (batteries / gas)</td>
+              <td>Ministerial 4.6 GW battery + 5 GW gas proposal (Oct 2026)</td>
+              <td>Whether midday surplus is stored rather than spilled</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">Sources: NTCSA IBG Curtailment Guideline 559-64328579 Rev 1 (Sep 2026); NERSA media statement 9 May 2025 and RfD 20 Jun 2025 (congestion curtailment as Constrained Generation ancillary, 29 Apr 2025 decision); Congestion Curtailment Practice Note Oct 2025; GCCA 31 Oct 2025 (4% / 1,580 MW); GCCA 2025 Addendum (10% / 3,470 MW, superseded for the pilot); SAPVIA industry note 5 Nov 2025; NTCSA media 18 Jun 2026 and 1 Sep 2026 (claims); Mining Weekly / Yelland Jun 2026 (R2bn, 117 PPAs, 10,083 MW, ~R45bn/year); Electricity+Control Sep 2026 (SAPVIA–NTCSA 22 Jul 2026, 100 → 1,000+ instructions, SCADA-first 100% pay); TechCentral 15 Oct 2026 (Hurford 3 GW, private-wheel compensation gap, Khuluse s.34 observation); Webber Wentzel 14 Oct 2026; SAWEM Market Code rev 2.3 Feb 2026 ss 2.1(38), (41), (96), (196), (198), (216), 9.5, 9.7, 9.8.1–9.8.2 (local PDF); NTCSA 30 Sep 2026 (SAWEM go-live April 2027); dashboard pages on SMP, market structure, vesting, wheeling, TDP and ITIPP.</p>
+    </section>
+
+    <hr>
+    <a href="transmission-system-basics.html" class="btn btn-outline-secondary">← Transmission basics</a>
+    <a href="wheeling.html" class="btn btn-outline-secondary ms-2">Wheeling</a>
+    <a href="sawem-smp.html" class="btn btn-outline-secondary ms-2">SMP</a>
+    <a href="ntcsa.html" class="btn btn-outline-secondary ms-2">NTCSA</a>
+    <a href="ntcsa-market-code.html" class="btn btn-outline-dark ms-2">Market Code</a>
+    <a href="TDP2025.html" class="btn btn-outline-dark ms-2">TDP 2025</a>
+    <a href="itipp.html" class="btn btn-outline-dark ms-2">ITIPP</a>
+  </div>
+</body>
+</html>

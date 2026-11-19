@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Beers Negotiations • Diamonds • Mining • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .content-card { border: 3px solid #ddd; border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,0.08); }
+    .content-card h5, .content-card h6 { font-weight: 800; }
+    .stat-box { background: #f8f9fa; border: 3px solid #000; padding: 1.25rem; text-align: center; box-shadow: 6px 6px 0 rgba(0,0,0,0.12); }
+    .stat-box h3 { font-weight: 800; margin: 0; color: #0d47a1; }
+    .stat-box small { font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .highlight-box { border: 3px solid #000; padding: 1.5rem; box-shadow: 6px 6px 0 rgba(0,0,0,0.1); }
+    .as-at { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+    .agent-name { font-weight: 800; margin-bottom: 0.25rem; }
+    .agent-role { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #0d47a1; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid flex-wrap">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex flex-wrap justify-content-end gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="diamonds.html" class="btn btn-light btn-sm">💎 Diamonds</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <p class="text-muted small mb-2">Economy · Mining · Diamonds</p>
+    <h1 class="display-4 fw-bold" style="color: #0d47a1;">🤝 De Beers Negotiations</h1>
+    <h5 class="text-muted mb-3">Who is at the table, what stake each agent is asking for, and what is still unsigned</h5>
+    <p class="as-at text-muted mb-4">As at 13 November 2026 · deal not yet signed</p>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="diamonds.html" class="btn btn-sm btn-outline-success">Overview</a>
+      <a href="kimberley-process.html" class="btn btn-sm btn-outline-primary">Kimberley Process</a>
+      <a href="synthetic-diamonds.html" class="btn btn-sm btn-outline-secondary" style="border-color:#6a1b9a;color:#6a1b9a;">Synthetic Market</a>
+      <a href="debeers-negotiations.html" class="btn btn-sm" style="background:#0d47a1;color:#fff;">De Beers Negotiations</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-8">
+        <p class="lead fw-bold">Anglo American has been trying to sell 85% of De Beers since May 2024. Botswana already owns the other 15% and a right of first refusal on Anglo’s block, so Gaborone can stop any buyer. On 9 November 2026 President Duma Boko told parliament that the Gareth Penny–led Global Diamond Consortium is the preferred bidder, and that Botswana’s own holding will double to 30% — making the producing state the largest single shareholder of the company that markets its stones. Namibia and Angola were named as participants. Penny thanked Oman. Richemont and Signet have been in talks to join the consortium. Al Cook, the sitting De Beers chief executive, was in the chamber. None of that is a signed cap table. This page is the long form of that table: the agents, the proposed stake, the money that has been reported, and the five-point gap that is still a negotiation.</p>
+      </div>
+      <div class="col-lg-4">
+        <div class="alert alert-light border border-dark p-3" style="border-width: 3px !important; border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,0.1);">
+          <strong>Live owners today:</strong> Anglo 85% / Botswana 15%<br>
+          <strong>On the block since:</strong> May 2024<br>
+          <strong>Preferred bidder:</strong> Global Diamond Consortium<br>
+          <strong>Botswana after close (SONA):</strong> 30%<br>
+          <strong>Named co-owners:</strong> Namibia, Angola<br>
+          <strong>Thanked by Penny:</strong> Oman<br>
+          <strong>Downstream talks:</strong> Richemont, Signet<br>
+          <strong>Reported cheque:</strong> ~US$750m + US$250m deferred<br>
+          <strong>Recap talked:</strong> ~US$500m into De Beers<br>
+          <strong>SPA:</strong> not signed
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <small class="text-muted">Anglo today</small>
+          <h3>85%</h3>
+          <small class="text-muted">the block for sale</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <small class="text-muted">Botswana today → SONA</small>
+          <h3>15% → 30%</h3>
+          <small class="text-muted">largest single shareholder</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <small class="text-muted">Reported to Anglo</small>
+          <h3>~$1bn</h3>
+          <small class="text-muted">$750m cash + $250m deferred</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <small class="text-muted">Carrying value Feb 2026</small>
+          <h3>$2.3bn</h3>
+          <small class="text-muted">vs ~$13bn in 2011</small>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #0d47a1; padding-left: 16px;">Part 1: The proposed stake</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Two registers have to be held apart. The live register is Anglo 85% / Botswana 15%. That is what Anglo consolidates, what Debswana’s 50/50 sits under, and what a court would recognise tomorrow morning. The proposed register is what President Boko described on 9 November 2026. It is a political fact and a negotiating position. It is not a filing.</p>
+      <div class="table-responsive mt-3">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Holder</th>
+              <th>Today (live)</th>
+              <th>Proposed after close</th>
+              <th>What that number is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold">Anglo American plc</td>
+              <td>85%</td>
+              <td>0%</td>
+              <td>Seller. Wanblad wants out of diamonds so the group is copper, iron and crop nutrients.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Republic of Botswana</td>
+              <td>15%</td>
+              <td>30%</td>
+              <td>SONA, 9 Nov 2026. Largest single shareholder. Extra 15 points come out of Anglo’s 85%.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Global Diamond Consortium</td>
+              <td>—</td>
+              <td>Remainder of Anglo’s 85%</td>
+              <td>Preferred bidder. After Botswana’s extra 15 points, about 70% of De Beers — minus Namibia, Angola, Oman and any jewellery house that actually subscribes. Those splits are not published.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Namibia</td>
+              <td>—</td>
+              <td>Would take part</td>
+              <td>Named by Boko. Already 50/50 in Namdeb. Parent-company percentage unsigned.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Angola</td>
+              <td>—</td>
+              <td>Would take part</td>
+              <td>Named by Boko. Not a current De Beers equity holder. Percentage unsigned.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Oman</td>
+              <td>—</td>
+              <td>Thanked by Penny</td>
+              <td>Not a producer. Read as possible Gulf capital in GDC. No published %.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Richemont / Signet</td>
+              <td>—</td>
+              <td>Talks to join GDC</td>
+              <td>October 2026 reporting. Not confirmed equity. They would want brands and sights, not Venetia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 p-3" style="background: #e3f2fd; border-left: 6px solid #0d47a1;">
+        <strong>The five-point gap.</strong> Rapaport’s source said GDC had been working to a <strong>25%</strong> Botswana number. Boko’s SONA said <strong>30%</strong>. That extra five points is still a negotiation: it is 5% of De Beers taken off the consortium’s residual, and it is the difference between Botswana as a large co-owner and Botswana as the single largest shareholder with a blocking-looking minority. Industry voices have already asked how a 30% state block sits with a consortium that may want control. Neither side has published a term sheet that settles it.
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #c62828; padding-left: 16px;">Part 2: The agents</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>The sale is a small room. Four people can stop or make it: Wanblad (seller), Boko (state with ROFR), Penny (preferred bidder), Cook (sitting CEO, present at SONA). Around them sit the producing states, a Gulf capital name, two jewellery houses, and the Debswana joint venture that is why Botswana has a veto in the first place.</p>
+      <div class="row g-3 mt-2">
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #e65100;">
+            <div class="agent-role">Seller</div>
+            <div class="agent-name">Duncan Wanblad · Anglo American</div>
+            <p class="small mb-0">Anglo CEO. Holds 85% of De Beers from the 2011 Oppenheimer buy-in. Put the stake on the block in May 2024 after the failed BHP bid, as part of shrinking the group to copper, premium iron ore and crop nutrients. Carrying value cut to US$2.3 billion in February 2026. Wants a close; is waiting on binding documents. Anglo still consolidates De Beers until then.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #007A4D;">
+            <div class="agent-role">State with a veto</div>
+            <div class="agent-name">President Duma Boko · Botswana</div>
+            <p class="small mb-0">SONA, 9 November 2026: named GDC, doubled Botswana’s stake to 30%, invited Namibia and Angola in. Botswana already owns 15% of De Beers, 50% of Debswana, and a right of first refusal on Anglo’s 85%. That ROFR is a virtual veto. Boko is buying in at the bottom of the cycle with public finances already strained by the same price crash. Al Cook was in the chamber to hear it.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #0d47a1;">
+            <div class="agent-role">Preferred bidder</div>
+            <div class="agent-name">Gareth Penny · Global Diamond Consortium</div>
+            <p class="small mb-0">De Beers chief executive 2006–2010, now the face of GDC. Named preferred bidder in July 2026, confirmed by Botswana in November. First statement thanked Botswana, Angola, Namibia and Oman and said agreements with Anglo would be finalised “as soon as possible.” GDC is bidding for the residual of Anglo’s 85% after Botswana’s extra 15 points. It does not yet own anything.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #1565c0;">
+            <div class="agent-role">GDC co-founders</div>
+            <div class="agent-name">Sonu Parikh · Moshe Klein</div>
+            <p class="small mb-0">Saurin “Sonu” Parikh of Diarough, the Indian manufacturing house — the cutter sitting inside the buyer. Moshe Klein of Grandview Klein. Together with Penny they are the named GDC founders. A manufacturer at the table is the tell that GDC wants the sight pipeline, not only the pits. Neither man has published a personal cheque size.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #002395;">
+            <div class="agent-role">Sitting chief executive</div>
+            <div class="agent-name">Al Cook · De Beers</div>
+            <p class="small mb-0">Runs the company being sold. Closed Lightbox on 8 May 2025. Paused Venetia on 13 July 2026. Reported Q3 2026 sales of 8.7 million consolidated carats at US$84/ct (−45%). Present in the Gaborone parliament on 9 November. He is the operating agent the new owners inherit — or replace — and the person who has already taken the two cost decisions (Lightbox, Venetia) the sale is priced off.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #6a1b9a;">
+            <div class="agent-role">The production veto</div>
+            <div class="agent-name">Debswana · Jwaneng and Orapa</div>
+            <p class="small mb-0">50/50 De Beers / Republic of Botswana. Jwaneng is the world’s richest diamond mine by value; Orapa is the volume pit. Most De Beers carats now come from this JV, not from Kimberley or Venetia. A buyer of Anglo’s 85% inherits a partner, not a 100% mine. That is why Gaborone’s 15% at the parent plus 50% at the mine was already a blocking combination before Boko asked for 30%.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #007A4D;">
+            <div class="agent-role">Named co-owner</div>
+            <div class="agent-name">Government of Namibia · Namdeb</div>
+            <p class="small mb-0">Boko said Namibia “would take part.” Namibia already sits 50/50 in Namdeb (Oranjemund, Orange River) and Debmarine Namibia on the Sperrgebiet coast. The political prize is a seat at the De Beers parent, so the country that mines the marine stones has equity in the company that sells them. No Namibian percentage is public. Windhoek’s agents are the government and Namdeb, not a named consortium vehicle.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #c62828;">
+            <div class="agent-role">Named co-owner</div>
+            <div class="agent-name">Government of Angola · Endiama</div>
+            <p class="small mb-0">Named alongside Namibia. Angola is Africa’s third diamond producer, through Endiama and Catoca, and is not currently a De Beers equity holder. A seat at De Beers would be a new relationship. Penny thanked Angola in his first statement. No percentage, no Endiama term sheet, no Angolan cash figure is public. Treat Angola as an agent in the conversation, not a holder.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #b8860b;">
+            <div class="agent-role">Thanked, role unsigned</div>
+            <div class="agent-name">Sultanate of Oman</div>
+            <p class="small mb-0">Penny’s statement thanked Botswana, Angola, Namibia and Oman. Oman is not a diamond producer. The press reading is Gulf capital in GDC’s funding, not a producing-state co-owner on the Botswana/Namibia/Angola pattern. No Omani percentage, no named sovereign-wealth vehicle, no confirmation from Muscat. Oman is on this page because Penny put it there.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #6a1b9a;">
+            <div class="agent-role">Downstream talks</div>
+            <div class="agent-name">Richemont (Cartier) · Signet Jewelers</div>
+            <p class="small mb-0">October 2026 reporting had Compagnie Financière Richemont and Signet weighing a join-up with GDC. A jewellery house at the table would be buying Forevermark, the brand, and the sight pipeline — the downstream half of De Beers — not Venetia’s paused shaft. Neither company has confirmed an equity cheque. They sit here as agents in the talks.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #e65100;">
+            <div class="agent-role">South African overlay</div>
+            <div class="agent-name">Gwede Mantashe · Venetia</div>
+            <p class="small mb-0">South Africa is not a named co-owner in the GDC sale. What it has is Venetia, paused 13 July 2026 for two years (last carats Q3 418k; 2025 realised ~US$66/ct against ~US$110/ct cost), and a departmental diamond task team Mantashe stood up with the Minerals Council after Petra’s Finsch went into business rescue. Pretoria’s claim on De Beers after this sale is historical and regulatory — Kimberley, SADPMR, the old KP chair — not equity.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="highlight-box h-100" style="border-color: #000;">
+            <div class="agent-role">The family that left</div>
+            <div class="agent-name">The Oppenheimers · 2011</div>
+            <p class="small mb-0">Nicky Oppenheimer sold the family’s remaining 40% of De Beers to Anglo for £3.2 billion in 2011. That cheque created the 85/15 register this sale is now unwinding. The Oppenheimers are not at this table. They are why Anglo had 85% to sell. The 2026 Board is completing an exit the family started fifteen years earlier.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #e65100; padding-left: 16px;">Part 3: The reported cheque</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Neither Boko nor GDC nor Anglo has published a price. The numbers in circulation come from Rapaport’s source on 10 November 2026. Treat them as reported, not closed.</p>
+      <div class="row g-3 mt-2">
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #e65100;">
+            <h6 class="fw-bold" style="color:#e65100;">To Anglo</h6>
+            <p class="small mb-0">About <strong>US$750 million up front</strong> and <strong>US$250 million deferred</strong> — roughly US$1 billion for 85% of De Beers. Deferred consideration is how a buyer prices a house whose rough average just halved; Anglo takes some of the recovery if there is one.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #0d47a1;">
+            <h6 class="fw-bold" style="color:#0d47a1;">Into De Beers</h6>
+            <p class="small mb-0">A further <strong>US$500 million recapitalisation</strong> of De Beers is still under discussion. That cheque would sit in the company, not in Anglo’s proceeds. It is the working-capital and restart money a new owner needs if Venetia is ever to come back and if sights are to be funded through a weak market.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #c62828;">
+            <h6 class="fw-bold text-danger;">Against what carrying value</h6>
+            <p class="small mb-0">Anglo carried the stake at <strong>US$2.3 billion in February 2026</strong>. The 2011 Oppenheimer sale implied something like <strong>US$13 billion</strong> for the house. A billion dollars for 85% is a distressed number. That is the valuation the synthetics, the Chinese luxury slump, and three years of writedowns produced.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 p-3" style="background: #fff8e1; border-left: 6px solid #e65100;">
+        <strong>Why the money is this small.</strong> Q3 2026 consolidated sales volume jumped 91% to 8.7 million carats after July price cuts; revenue rose only 4% to US$731 million because the average price fell 45% to US$84/ct. Lightbox had already closed. Venetia had already paused. Anglo is not exiting at a peak. It is exiting after the scarcity story broke. The producing states are stepping toward the equity at the same moment. That overlap is the subject of <a href="synthetic-diamonds.html">The Synthetic Market</a>.
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #007A4D; padding-left: 16px;">Part 4: How the table filled — a short history of this sale</h3>
+    <div class="content-card card p-4 mb-4">
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th style="width:18%">When</th>
+              <th>What the agents did</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold">2011</td>
+              <td>Nicky Oppenheimer sells the family’s remaining 40% of De Beers to Anglo for £3.2 billion. Register becomes Anglo 85% / Botswana 15%. The family leaves the chair; a later board can sell.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">May 2024</td>
+              <td>After BHP’s failed bid, Wanblad puts De Beers on the block. Botswana’s ROFR is already in the room. Rough prices and Chinese luxury demand are sliding. Lightbox is losing money.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">8 May 2025</td>
+              <td>Cook closes Lightbox. Lab-grown jewellery had reached supermarket prices around US$200. Portland CVD plant goes to Element Six. The jewellery synthetic De Beers launched in 2018 is wound up.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Jul 2026</td>
+              <td>GDC named preferred bidder. Venetia, South Africa’s largest diamond mine, paused for two years (13 July). Two clocks, same month: a buyer appears, the SA flagship stops.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Oct 2026</td>
+              <td>Press reports Richemont and Signet weighing a join-up with GDC. Mantashe stands up a diamond task team after Petra’s Finsch goes into business rescue. De Beers Q3: 8.7 million ct at US$84/ct.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">9 Nov 2026</td>
+              <td>Boko SONA: GDC preferred; Botswana 15% → 30%, largest single shareholder; Namibia and Angola “would take part.” Cook in the chamber. Penny thanks Oman and says agreements with Anglo will be finalised as soon as possible.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">10–13 Nov 2026</td>
+              <td>Rapaport: ~US$750m + US$250m deferred to Anglo; US$500m recap under discussion; GDC had been at 25% for Botswana, Boko’s 30% is a gap. No SPA is public. Anglo is waiting on binding documents. Q4 2026 close was the aim. As at 13 November that is still an aim.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #002395; padding-left: 16px;">Part 5: Why Botswana can stop this</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>Three instruments, one capital. Botswana does not need 30% to have a veto. It already has one.</p>
+      <ul>
+        <li><strong>15% of De Beers today</strong>, with board seats and information rights that come with a long-standing producing-state holding.</li>
+        <li><strong>A right of first refusal on Anglo’s 85%.</strong> Any buyer Anglo picks has to get past Gaborone, or Gaborone buys. That is why a “preferred bidder” named by Botswana is the only kind of preferred bidder this process can have.</li>
+        <li><strong>50% of Debswana.</strong> Jwaneng and Orapa are the production engine. A De Beers without Debswana is a brand, a Namibian coast, a paused Limpopo shaft and Element Six. No consortium is buying that. The 50/50 at the mine does not automatically change when Anglo sells the parent; the new owner inherits the partner.</li>
+      </ul>
+      <p class="mb-0">The 30% is therefore not the veto. The 30% is the political prize: the producing state as largest single shareholder of the company that markets its diamonds, sitting with Namibia and Angola at the same table. Boko’s line was that the producing nations of the region will own the house together. The five-point gap versus GDC’s 25% working number is the argument about how large that prize is allowed to be.</p>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #c62828; padding-left: 16px;">Part 6: What is not done</h3>
+    <div class="content-card card p-4 mb-4">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="highlight-box h-100" style="border-color: #c62828;">
+            <h6 class="fw-bold text-danger">No sale-and-purchase agreement</h6>
+            <p class="small mb-0">Anglo has said it is waiting on binding documents. Penny said they would come as soon as possible. A presidential statement is not a filing. Until an SPA is signed, the live register remains Anglo 85% / Botswana 15%, and De Beers remains an Anglo box in the simulation-dashboard companies tree.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="highlight-box h-100" style="border-color: #e65100;">
+            <h6 class="fw-bold" style="color:#e65100;">Percentages below 30% are unnamed</h6>
+            <p class="small mb-0">Namibia, Angola, Oman, Richemont, Signet — all named, none numbered. Inventing those splits would be making the deal up. The only proposed percentage with a named source is Botswana’s 30%, and even that sits five points above GDC’s reported working number.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="highlight-box h-100" style="border-color: #0d47a1;">
+            <h6 class="fw-bold" style="color:#0d47a1;">Control versus a state block</h6>
+            <p class="small mb-0">A consortium that recapitalises De Beers will want governance rights that match the cash. A 30% Botswana block plus unnamed African co-investors is a different De Beers from an Anglo subsidiary, and a different De Beers from a GDC-controlled one. That seating — board composition after close — is part of what is still being negotiated.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="highlight-box h-100" style="border-color: #007A4D;">
+            <h6 class="fw-bold text-success">Q4 2026 was the aim</h6>
+            <p class="small mb-0">Gaborone had talked of a fourth-quarter close. As at 13 November 2026 that window is still open and still an aim. A close that slips into 2027 does not change the agents. It does change the cash: every extra quarter at US$84/ct is another quarter of the recap argument.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #6a1b9a; padding-left: 16px;">Part 7: South Africa’s seat at this table</h3>
+    <div class="content-card card p-4 mb-4">
+      <p>South Africa invented the industrial diamond business at Kimberley and hosted the Kimberley Process. It is not in Boko’s list of co-owners. After this sale the largest single De Beers shareholder is Botswana, with Namibia and Angola invited in. South Africa’s remaining claim is operating and regulatory.</p>
+      <ul>
+        <li><strong>Venetia</strong> — Limpopo, more than 40% of national diamond output, about 2.23 million carats in 2025, underground from 2023 after a ~US$2.2–2.3 billion project. Two-year pause from 13 July 2026. Restart is a 2028 question for the new owners, and only pays if natural prices can carry a ~US$110/ct South African mine.</li>
+        <li><strong>Element Six in Springs</strong> — the industrial synthetic franchise De Beers kept when it shut Lightbox. A GDC that wants mines and sights still has to want this, or sell it.</li>
+        <li><strong>Mantashe’s task team</strong> — departmental, with the Minerals Council, stood up after Finsch went into business rescue and Stats SA showed diamonds as the weakest major mineral (about −19.5% year-to-date by August 2026). It is a domestic crisis committee, not a bid vehicle.</li>
+        <li><strong>Kimberley and the KP.</strong> The certification scheme South Africa founded does not cover lab-grown stones and does not give Pretoria equity in De Beers. See <a href="kimberley-process.html">The Kimberley Process</a>.</li>
+      </ul>
+      <div class="mt-3 p-3" style="background: #f0faf4; border-left: 6px solid #007A4D;">
+        <strong>Ownership geography is moving north.</strong> Anglo’s remaining South African weight after this sale is Kumba (and whatever is left of the Teck combination). De Beers, if it closes on Boko’s terms, becomes a producer-state house with a consortium buyer. The simulation-dashboard companies catalog now has a De Beers card with that proposed-sale column drawn as a tree. Anglo’s own tree still holds De Beers until close.
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3" style="border-left: 8px solid #0d47a1; padding-left: 16px;">Part 8: What to watch</h3>
+    <div class="content-card card p-4 mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #0d47a1;">
+            <h6 class="fw-bold" style="color:#0d47a1;">1. 25% or 30%</h6>
+            <p class="small mb-0">Does GDC accept Boko’s 30%, or does the term sheet land closer to the 25% working number. That five points is the control argument in disguise.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #007A4D;">
+            <h6 class="fw-bold text-success">2. Named percentages for Namibia and Angola</h6>
+            <p class="small mb-0">Until those numbers appear, “would take part” is politics. A published split is the moment this becomes a cap table.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #6a1b9a;">
+            <h6 class="fw-bold" style="color:#6a1b9a;">3. Richemont / Signet / Oman cash</h6>
+            <p class="small mb-0">A jewellery house or a Gulf cheque would change GDC from a mining-and-manufacturing bid into a funded vertical one. Silence is also information.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #e65100;">
+            <h6 class="fw-bold" style="color:#e65100;">4. The US$500 million recap</h6>
+            <p class="small mb-0">Does it land, who writes it, and is Venetia’s restart inside the use of proceeds. A recap that is only working capital is a different deal from one that reopens Limpopo.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #c62828;">
+            <h6 class="fw-bold text-danger">5. An actual SPA</h6>
+            <p class="small mb-0">The day binding documents are signed, Anglo’s De Beers box can move from the live tree to spin-offs, and this page’s “proposed” column becomes the register. That day has not come.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-box h-100" style="border-color: #002395;">
+            <h6 class="fw-bold" style="color:#002395;">6. Cook’s seat after close</h6>
+            <p class="small mb-0">Penny ran De Beers before. Cook runs it now. A GDC close is also a decision about who sits in the chair the Oppenheimers left in 2011.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <p class="text-muted"><strong>Key sources:</strong></p>
+    <ul>
+      <li>Reuters, 9 Nov 2026 — “Botswana to double De Beers holding under Anglo stake sale, president says”</li>
+      <li>Rapaport, 10 Nov 2026 — Botswana confirms GDC; reported US$750m + US$250m deferred; US$500m recap under discussion; GDC working number of 25% versus Boko’s 30%</li>
+      <li>JCK / Miningmx, 9 Nov 2026 — Boko SONA; Penny statement (Botswana, Angola, Namibia, Oman); Cook present</li>
+      <li>Anglo American / De Beers Q3 2026 production report, 20 Oct 2026 — volumes, ASP US$84/ct, lab-grown comment, Venetia ramp-down</li>
+      <li>De Beers, 13 Jul 2026 — two-year Venetia production pause</li>
+      <li>Reuters, 8 May 2025 — De Beers to shut Lightbox</li>
+      <li>Bizcommunity / SABC, 27 Oct 2026 — Mantashe diamond task team; Petra Finsch business rescue</li>
+    </ul>
+    <p class="text-muted"><strong>Related pages:</strong></p>
+    <ul>
+      <li><a href="diamonds.html">Diamonds — Overview</a></li>
+      <li><a href="synthetic-diamonds.html">Synthetic Market — lab-grown timeline and the De Beers exit</a></li>
+      <li><a href="kimberley-process.html">The Kimberley Process</a></li>
+      <li><a href="anglo.html">Anglo American / De Beers</a></li>
+      <li><a href="mining.html">Mining — Overview</a></li>
+      <li><a href="http://127.0.0.1:3100/pages/companies.html#debeers">Simulation dashboard — De Beers corporate structure</a></li>
+    </ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Model • SAWEM • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .formula-card {
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .formula-card .math-label {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      color: #007A4D;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .callout-box {
+      border-left: 5px solid #007A4D;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-warn {
+      border-left: 5px solid #e65100;
+      background: #fff8f0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-idea {
+      border-left: 5px solid #FFCD00;
+      background: #fffdf0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+      height: 100%;
+    }
+    .stat-card .num { font-size: 1.35rem; font-weight: 800; color: #007A4D; }
+    .stat-card .label { font-size: 0.78rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card .sub { font-size: 0.75rem; color: #999; }
+    .nm-section { scroll-margin-top: 1rem; }
+    .nm-section > h2 {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.4rem;
+      margin: 2rem 0 1rem;
+    }
+    .layer-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .layer-card h3 { font-size: 1rem; font-weight: 800; color: #002395; }
+    table.fact th { width: 32%; background: #f8f9fa; }
+    .source-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+    .source-code { background: #e3f2fd; color: #0d47a1; }
+    .source-spec { background: #e8f5e9; color: #1b5e20; }
+    .source-brp { background: #fff3e0; color: #e65100; }
+    .source-ntc { background: #f3e5f5; color: #6a1b9a; }
+    .source-ner { background: #e0f7fa; color: #006064; }
+    .badge-mid {
+      display: inline-block;
+      background: #e8f3ee;
+      border: 1px solid #b7d8c8;
+      color: #145c38;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 0.1rem 0.15rem;
+    }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="sawem-market-structure.html" class="btn btn-light btn-sm">Market Structure</a>
+        <a href="ntcsa-market-code.html" class="btn btn-light btn-sm">Market Code</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 mb-4">
+    <header class="mb-4">
+      <p class="small text-muted mb-1">Power · SAWEM · Network Model</p>
+      <h1 class="display-6 fw-bold text-sa-green mb-2">Network Model</h1>
+      <p class="lead mb-3">The System Operator’s constrained scheduling model for SAWEM. It carves the National Integrated Power System into <strong>Network Zones</strong>, tells the Market Operator which corridors and interconnectors can carry how much, and is the map every Trading Unit has to sit on. Draft 2.3 of the Market Code is the home of the rules. The SO publishes the model itself.</p>
+      <p class="mb-0">
+        <span class="badge-mid">Market Code s 2.1(149)</span>
+        <span class="badge-mid">SO publishes it</span>
+        <span class="badge-mid">BRPs register into a zone</span>
+        <span class="badge-mid">Not the map Network Model</span>
+      </p>
+    </header>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">Network Zones</div>
+          <div class="label">Defined term</div>
+          <div class="sub">Subset of NIPS for Trading Units</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">SO owns it</div>
+          <div class="label">Who defines it</div>
+          <div class="sub">MO runs the constrained schedule on it</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">3 months</div>
+          <div class="label">First publication</div>
+          <div class="sub">Before Commencement Date; 2 months to change</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">April 2027</div>
+          <div class="label">SAWEM go-live</div>
+          <div class="sub">NTCSA, 30 Sep 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>What it is</th><td>The SO’s constrained scheduling model: Network Zones, transfer capability between zones, and SAPP interconnector capacity. Used to produce the Constrained day-ahead and intra-day schedules. A separate real-time network model feeds real-time dispatch. <span class="source-tag source-code">s 3.3(4)–(6), s 11.2</span></td></tr>
+        <tr><th>Who defines it</th><td>The System Operator. The Market Operator runs the dispatch algorithm on it. NERSA inspects the Registry and receives SO dispatch reports. <span class="source-tag source-code">s 3.3, s 7.1</span></td></tr>
+        <tr><th>Who gets it</th><td>Published to the industry. BRPs and Market Participants need it to allocate Points of Delivery to a Network Zone and to register Trading Units. Interconnectors carry a Network Zone. Balancing Groups are clipped when a zone is flagged constrained.</td></tr>
+        <tr><th>Aggregation rule</th><td>A Trading Unit may not be aggregated across more than one Network Zone. Generator Trading Units also cap at 1 000 MW MCR unless the SO approves a larger unit. <span class="source-tag source-code">s 2.1(212)</span></td></tr>
+        <tr><th>Not in the Code</th><td>The phrase “Constraint Area” does not appear as a defined term in Draft 2.3. Public summaries sometimes use it as a paraphrase of the no-aggregation-across-zones rule. The defined objects are Network Zone, Constrained Schedule, and network constraints.</td></tr>
+        <tr><th>Primary documents</th><td>
+          <a href="../data/power/SAWEM%20Market%20Code.pdf" target="_blank" rel="noreferrer">SAWEM Market Code rev 2.3</a> (Feb 2026, 125 pages),
+          <a href="../data/power/SAWEM%20BRP.pdf" target="_blank" rel="noreferrer">SAWEM Rule 4 — BRP</a>,
+          <a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Specification</a>,
+          <a href="https://www.ntcsa.co.za/sawem-school/" target="_blank" rel="noreferrer">NTCSA SAWEM School</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <p class="small toc mb-4">
+      <a href="#what">What it is</a> ·
+      <a href="#where">Where it is mentioned</a> ·
+      <a href="#who">Who gets it</a> ·
+      <a href="#zones">Network Zones</a> ·
+      <a href="#aggregation">Aggregation</a> ·
+      <a href="#schedules">Two schedules</a> ·
+      <a href="#integration">Physical and financial</a> ·
+      <a href="#school">SAWEM School</a> ·
+      <a href="#cousins">Three network models</a> ·
+      <a href="#sources">Sources</a>
+    </p>
+
+    <section class="nm-section" id="what">
+      <h2>1) What it is</h2>
+      <p>SAWEM does not clear as if the country were a copper plate. After the Market Operator has produced an Unconstrained Schedule (economic merit, reserves, interconnectors, no network limits), it produces a Constrained Schedule that folds in the security constraints the System Operator has written into a model. That model is the SAWEM network model.</p>
+      <div class="formula-card mb-3">
+        <div class="math-label">Market Code s 2.1(149) — the defined term</div>
+        Network Zone means a zone established by the SO network model as a subset of the NIPS network structure within which Trading Units may be established.
+      </div>
+      <p>The Code then tells the SO what the model has to contain, when it has to be published, and what happens when a zone is constrained. <span class="source-tag source-code">s 3.3(4)–(6)</span></p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>The model must include</h3>
+            <ul class="small mb-0">
+              <li>The definition of Network Zones, including geographic and/or network delineation, to the detail BRPs need to allocate Points of Delivery to a zone.</li>
+              <li>The network load-carrying capability between Network Zones.</li>
+              <li>The Interconnectors to the SAPP and the capacity on each Interconnector.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>What NIPS is</h3>
+            <p class="small mb-0">National Integrated Power System: the electrical network whose components have a measurable influence on each other as they operate as one system. It includes the Transmission System, the Distribution System, assets and power stations connected to either, international Interconnectors, and the Control Area the SO is responsible for. <span class="source-tag source-code">s 2.1(146)</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="callout-box">
+        <p class="mb-0">The NBI / Climate Group SAWEM report (2026) paraphrases the same machinery: immediately after the unconstrained run, the Market Operator executes a security-constrained schedule that incorporates transmission limits, losses and reserve requirements “supplied by the System Operator through the definition of network zones.” Differences between the two schedules are published; affected participants get a lost-opportunity payment. Both schedules must be out by 14:00 the day before the Trading Day.</p>
+      </div>
+    </section>
+
+    <section class="nm-section" id="where">
+      <h2>2) Where it is mentioned</h2>
+      <p>The network model is not a stand-alone code. It is stitched through definitions, SO duties, registration, DAM, IDM, real-time dispatch, balancing and SAPP. Below is every place in the local document stack that actually uses it, plus the NTCSA training layer that sits outside the Code.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Document</th>
+              <th>Clause</th>
+              <th>What it says</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="8"><a href="../data/power/SAWEM%20Market%20Code.pdf" target="_blank" rel="noreferrer">Market Code rev 2.3</a><br><span class="small text-muted">Feb 2026, local PDF 125 pages. NERSA consultation 21 Apr 2026, comments 17 Jun, ELS hearing 1 Jul. Approval still pending. Go-live April 2027.</span></td>
+              <td>s 2.1(146)</td>
+              <td>Defines NIPS (TS, DS, connected assets and stations, interconnectors, SO Control Area).</td>
+            </tr>
+            <tr>
+              <td>s 2.1(149)</td>
+              <td>Defines Network Zone as a zone established by the <em>SO network model</em> as a subset of the NIPS within which Trading Units may be established.</td>
+            </tr>
+            <tr>
+              <td>s 2.1(38), (216)</td>
+              <td>Constrained Schedule vs Unconstrained Schedule. The extra constraints are network and other security-of-supply constraints imposed by the SO.</td>
+            </tr>
+            <tr>
+              <td>s 2.1(212)</td>
+              <td>Trading Unit: may not be aggregated across more than one Network Zone; generator MCR ≤ 1 000 MW unless SO-approved; metering must cover all energy of the unit.</td>
+            </tr>
+            <tr>
+              <td>s 3.3(4)–(6)</td>
+              <td>SO shall define the constrained scheduling model. Publish three months before Commencement Date. Revisions at least two months before implementation so BRPs can retune Trading Units. SO may flag a zone import/export constrained and clip Balancing Groups (s 13.10) for the duration.</td>
+            </tr>
+            <tr>
+              <td>s 3.5</td>
+              <td>Network Operator: metering to the MO; accountable for network losses and must buy them through SAWEM; bills use-of-system charges; tells the MO if a BRP breaches a UoS agreement.</td>
+            </tr>
+            <tr>
+              <td>s 7.2, 7.5</td>
+              <td>Standing data: every Trading Unit and every Interconnector carries a Network Zone in the Market Operator Registry (shared with the SO; inspectable by NERSA).</td>
+            </tr>
+            <tr>
+              <td>s 8.4, 9.5, 10, 11.2, 13.10</td>
+              <td>SAPP Net Export Curve must not violate internal network constraints. DAM Constrained Schedule. IDM constrained re-clear. Real-time dispatch uses a real-time network model. Balancing Groups limited when a zone is flagged.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20BRP.pdf" target="_blank" rel="noreferrer">SAWEM Rule 4 — BRP</a></td>
+              <td>(5)–(6)</td>
+              <td>A BRP may register Trading Units under the same s 7.1 rules as a Market Participant. Standing data includes the Network Zone and, if used, the Balancing Group.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Specification</a></td>
+              <td>pp. 12–14</td>
+              <td>Unconstrained then constrained result. Lost-opportunity payment on the volume difference. Co-optimisation of energy and reserves in one algorithm. Spec does not name Network Zones; the Code does.</td>
+            </tr>
+            <tr>
+              <td>NERSA consultation paper on the Market Code (Apr 2026)</td>
+              <td>§ on SO duties / Trading Units</td>
+              <td>Repeats the SO constrained-scheduling-model duty and the no-aggregation-across-Network-Zones rule. Attached as annexure to the Code application.</td>
+            </tr>
+            <tr>
+              <td>NERSA Wholesale Electricity Pricing Methodology (Gazette 54738, May 2026)</td>
+              <td>§4, §8</td>
+              <td>Use-of-System charges are the unbundled regulated tariffs for the Transmission Power System. Non-contestable: distribution and transmission network charges, system operation, ancillary services. Sits next to the market, not inside the SO model. Local PDF: <a href="../data/power/NERSA-Wholesale-Electricity-Pricing-Methodology-2026.pdf" target="_blank" rel="noreferrer">data/power</a>.</td>
+            </tr>
+            <tr>
+              <td>SA Grid Code — Transmission Tariff Code</td>
+              <td>network / connection / losses / reliability charges</td>
+              <td>TUoS building blocks the Network Operator bills. The Market Code only says the Network Operator bills UoS and must flag a UoS breach to the MO.</td>
+            </tr>
+            <tr>
+              <td>NBI / Climate Group SAWEM report (2026)</td>
+              <td>scheduling section</td>
+              <td>Independent write-up of unconstrained then security-constrained schedule “through the definition of network zones,” lost-opportunity payment, 14:00 publication.</td>
+            </tr>
+            <tr>
+              <td>NTCSA SAWEM School</td>
+              <td>ntcsa.co.za/sawem-school</td>
+              <td>Certification-gated training. Curriculum covers market structure, roles, registration, gate closure, balancing, settlement, platforms. Not a Code clause; NTCSA treats completion as a condition of participation.</td>
+            </tr>
+            <tr>
+              <td>Energy Council, <em>The Role of the Market Participant</em> (13 Jun 2025)</td>
+              <td>capacity building</td>
+              <td>“Participants will be required to attend the Market School courses.” Traders certified before they receive trading codes.</td>
+            </tr>
+            <tr>
+              <td>This dashboard — OPF / AC solving / pricing formulation</td>
+              <td><a href="opf.html">opf.html</a>, <a href="ac-solving-method.html">ac-solving-method.html</a>, <a href="pricing-formulation.html">pricing-formulation.html</a></td>
+              <td>A different object: the DC/AC power-flow formulation inside the constrained clearing engine. Related, not the same as the SO Network Zone model.</td>
+            </tr>
+            <tr>
+              <td>Simulation dashboard map</td>
+              <td>Network Model overlay (Africa.PWB)</td>
+              <td>A third object: PowerWorld-style geographic network for the simulation. Not the SAWEM Code model.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-box-warn">
+        <p class="mb-0">A public AI overview of Draft 2.3 summarised the model as Network Zones, Constraint Areas, physical/financial integration with DAM/intraday, TUoS/DUoS and system-service charges, and SAWEM School. The Code supports all of that except the label “Constraint Area,” which is not a defined term. The aggregation rule lives on Network Zone. TUoS/DUoS live with the Network Operator and the Grid Code / wholesale methodology, referenced from s 3.5, not drawn inside the SO model file.</p>
+      </div>
+    </section>
+
+    <section class="nm-section" id="who">
+      <h2>3) Who gets it</h2>
+      <p>The model is an SO product. Almost everyone else in SAWEM either runs on it, registers against it, or is trained on the rules that sit around it.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Who</th>
+              <th>What they do with it</th>
+              <th>Code hook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>System Operator</strong> (NTCSA SO)</td>
+              <td>Defines the constrained scheduling model, publishes it, revises it, flags a Network Zone as import- or export-constrained, and runs real-time dispatch against a real-time network model. Dispatches the system to the Constrained Schedule the MO has calculated. Reports to NERSA on scheduling and dispatch of the NIPS.</td>
+              <td>s 3.3, s 11</td>
+            </tr>
+            <tr>
+              <td><strong>Market Operator</strong> (NTCSA MO)</td>
+              <td>Receives the model. Runs Unconstrained then Constrained DAM. Re-clears IDM as a constrained schedule. Holds the Registry of Trading Units (including Network Zone) and shares it with the SO. Publishes the dispatch-algorithm formulation. Constructs the SAPP Net Export Curve without violating internal network constraints.</td>
+              <td>s 3.1, s 7.1, s 8.4, s 9.5, s 10</td>
+            </tr>
+            <tr>
+              <td><strong>NERSA</strong></td>
+              <td>Approves the Market Code. Inspects the Registry. Receives SO reports. Does not build the model.</td>
+              <td>s 3.2, s 7.1(3), s 14.3</td>
+            </tr>
+            <tr>
+              <td><strong>Market Participants</strong></td>
+              <td>Must register each Trading Unit into one Network Zone. Standing data includes the zone, MCR, mingen, Points of Delivery (location, metering). Cannot aggregate a Trading Unit across zones. Get two months’ notice of a zone-boundary change so they can retune Trading Unit definitions. Must consider prevailing constraints before submitting information.</td>
+              <td>s 3.4, s 7.2, s 2.1(212), s 3.3(5)</td>
+            </tr>
+            <tr>
+              <td><strong>Balance Responsible Parties</strong></td>
+              <td>Same registration rules as Market Participants. Standing data also carries the Balancing Group, if used. When the SO flags a zone constrained, Balancing Groups cannot net across the constrained direction for that period. Every Point of Delivery sits with exactly two BRPs.</td>
+              <td>Rule 4 (5)–(6); Code s 12.3, s 13.10</td>
+            </tr>
+            <tr>
+              <td><strong>Network Operators</strong> (TNSP / DNSP)</td>
+              <td>Metering services and metering data to the MO for all delivery points in their jurisdiction. Accountable for network losses; must buy those losses through SAWEM (as a Market Participant or via a designated MP). Bill use-of-system charges to generators and loads. Tell the MO if a BRP breaches a UoS agreement. Follow Suspension / Termination orders.</td>
+              <td>s 3.5</td>
+            </tr>
+            <tr>
+              <td><strong>Generators</strong></td>
+              <td>Trading Units live in one zone. MCR of a generator Trading Unit cannot exceed 1 000 MW unless the SO approves. Constrained-off volume is settled as Constrained Schedule Adjustments (lost opportunity), not as a change to SMP. Must declare a unit constraint to the SO in real time with reason and expected lift time.</td>
+              <td>s 2.1(212), s 9.8.2, s 11.1(4)</td>
+            </tr>
+            <tr>
+              <td><strong>Loads, traders, aggregators</strong></td>
+              <td>Same zone membership rule. A trader cannot build one Trading Unit that straddles two zones. Large users and municipalities that become MPs or BRPs inherit the same standing-data duties.</td>
+              <td>s 2.1(212), Annexure 1</td>
+            </tr>
+            <tr>
+              <td><strong>SAPP / interconnectors</strong></td>
+              <td>Each interconnector is registered by the SO with a Network Zone. The MO’s Net Export Curve into the SAPP DAM must not violate internal network constraints. Interconnector schedule revisions flow SO → MO during the Trading Day.</td>
+              <td>s 7.5, s 8.4, s 11.1(2)</td>
+            </tr>
+            <tr>
+              <td><strong>Default Retailer</strong></td>
+              <td>By default the Distribution System Operator in its area. Takes unsupplied consumers when a trader/retailer is suspended. Buys energy at the Wholesale Tariff with a vesting contract from the CPA. Becomes the BRP on a Point of Delivery if none is named.</td>
+              <td>s 3.5(5); Rule 4 (4)</td>
+            </tr>
+            <tr>
+              <td><strong>SAWEM School attendees</strong></td>
+              <td>NTCSA’s operational gate. Certification is required, in NTCSA’s words, before an individual can participate. The Code’s Annexure 1 qualifying criteria do not themselves name the School; NTCSA and the Energy Council treat it as a participation condition.</td>
+              <td>NTCSA School page; Energy Council 13 Jun 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-box-idea">
+        <p class="mb-0">Who “gets” the file: the SO publishes the constrained scheduling model to the market. BRPs are the named audience — they need enough geographic / network delineation to put every Point of Delivery in a zone. The MO gets the same model as an input to clearing. NERSA gets inspection rights, not a private copy as a market participant.</p>
+      </div>
+    </section>
+
+    <section class="nm-section" id="zones">
+      <h2>4) Network Zones</h2>
+      <p>A Network Zone is not a SAPP bidding area and it is not a municipal boundary. It is a subset of the NIPS the SO draws so that trading constructs (Trading Units, interconnectors, Balancing Groups) have a single network address.</p>
+      <ul>
+        <li>The SO decides the delineation — geographic and/or network. The Code’s test is operational: BRPs must be able to tell which zone a Point of Delivery sits in. <span class="source-tag source-code">s 3.3(4)(a)</span></li>
+        <li>The model also states transfer capability <em>between</em> zones and the capacity of each SAPP interconnector. That is the constraint set the Constrained Schedule has to honour. <span class="source-tag source-code">s 3.3(4)(b)</span></li>
+        <li>Draft 2.3 does not publish the zone map. The first public map is a Commencement-Date artefact: the SO must put the model out three months before go-live. Until then the zone list is not in the Code.</li>
+        <li>s 8.4 talks about constructing the Net Export Curve “per Bidding Zone.” That is SAPP-facing language sitting next to the Code’s own defined term, Network Zone. Treat Bidding Zone as the SAPP construct; treat Network Zone as the SAWEM construct.</li>
+      </ul>
+      <div class="formula-card mb-0">
+        <div class="math-label">Publication clock — s 3.3(5)</div>
+        First issue: three months before the Commencement Date.<br>
+        Any later revision: publish at least two months before implementation, so BRPs can adjust Trading Unit definitions to the new zones.<br>
+        The SO may review the model at any time; the two-month notice is the protection for participants.
+      </div>
+    </section>
+
+    <section class="nm-section" id="aggregation">
+      <h2>5) The aggregation rule (the “constraint area” point)</h2>
+      <p>Public summaries sometimes say trading facilities cannot be aggregated across more than one network constraint area. In Draft 2.3 the defined objects and the rule are:</p>
+      <div class="formula-card mb-3">
+        <div class="math-label">s 2.1(212) — Trading Unit</div>
+        An aggregated construct of production and/or consumption components established by a Market Participant, with three conditions:<br>
+        (a) A Trading Unit may not be aggregated across more than one Network Zone;<br>
+        (b) The Maximum Continuous Rating of a Trading Unit of a Generator cannot be greater than 1 000 MW unless approved by the SO;<br>
+        (c) The metering configuration of the Trading Unit must encompass all the Energy production and consumption of the Trading Unit.
+      </div>
+      <p>Earlier drafts (Market Code Draft 2.1) used “Trading Facilities” in the standing-data chapter heading. Draft 2.3 settled on Trading Unit. The aggregation limit travelled with the rename: it is a zone limit, not a free-form “constraint area” object.</p>
+      <p class="mb-0">When the SO flags imports to or exports from a Network Zone as constrained, Balancing Groups (s 13.10) are limited to Trading Units in that Network Zone for the duration of the constraint, and only in the constrained direction. That is the operational cousin of the aggregation rule: you cannot net your way around a congested corridor by putting both sides of it in one Balancing Group. <span class="source-tag source-code">s 3.3(6), s 13.10(2)</span></p>
+    </section>
+
+    <section class="nm-section" id="schedules">
+      <h2>6) How the model is used — DAM, IDM, real time</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-4">
+          <div class="layer-card">
+            <h3>Day-ahead</h3>
+            <p class="small">MO first solves an Unconstrained Schedule: merit order, reserve co-optimisation, interconnection schedules, no network constraints. Then a Constrained Schedule that adds the SO’s security constraints. SMP is set on the unconstrained run. Physical dispatch follows the constrained run. The difference is Constrained Schedule Adjustments (lost opportunity), recovered as an ancillary. Both unit prices and the constrained schedule are calculated by 14:00 for the next Trading Day. <span class="source-tag source-code">s 9.5, s 9.6, s 9.8.2</span></p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="layer-card">
+            <h3>Intra-day</h3>
+            <p class="small">Auctions every six hours (gate closure 18:00 the day before, then 00:00, 06:00, 12:00, 18:00 on the Trading Day). The intra-day schedule “reflects a constrained schedule without violating network constraints.” Unwilling participants are not re-scheduled unless the SO imposes additional network constraints. Revised schedule published within an hour of the auction. <span class="source-tag source-code">s 10</span></p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="layer-card">
+            <h3>Real time</h3>
+            <p class="small">The real-time dispatch algorithm adjusts the day-ahead (or a revised) Constrained Schedule using revised input data <em>and the real-time network model</em>. It takes transmission, distribution and generator constraints, including ramp and energy limits. The most recent intra-day schedule is the dispatch instruction unless the SO replaces it. Instructed Energy is the basis for balancing payments. <span class="source-tag source-code">s 11.2, s 11.4</span></p>
+          </div>
+        </div>
+      </div>
+      <p>The Specification’s worked example (p. 12) is the same idea in numbers: a unit offered at R500, unconstrained 50 MWh at SMP R700, constrained down to 45 MWh, paid (45 × 700) + ((50 − 45) × (700 − 500)) = R32 500. Dashboard write-up of the settlement algebra is on <a href="curtailment.html">Curtailment</a> and <a href="sawem-smp.html">SMP</a>.</p>
+      <p class="mb-0">The MO must keep a detailed formulation of the dispatch algorithm on its website. Amending it needs at least one full month of comment from Market Participants and BRPs. <span class="source-tag source-code">s 9.5(7)</span></p>
+    </section>
+
+    <section class="nm-section" id="integration">
+      <h2>7) Physical and financial integration</h2>
+      <p>The SO model is the physical half. Money that is not energy or balancing still has to clear. Draft 2.3 does not put TUoS, DUoS or system-service rates inside the network-model file. It assigns the duties and then leans on the Grid Code, the Distribution Code and NERSA’s wholesale methodology.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Use of system</h3>
+            <p class="small mb-0">The Network Operator bills use-of-system charges to generators and loads in its jurisdiction, and must tell the MO if a BRP breaches the associated UoS agreements. <span class="source-tag source-code">s 3.5(6)</span> NERSA’s wholesale methodology defines Use-of-System Charges as the unbundled regulated tariffs for using the Transmission Power System. Distribution UoS sits in the Distribution Tariff Code. The dashboard’s live wheeling write-up is on <a href="wheeling.html">Wheeling</a> — UoS is the “wheeling tariff” in the Specification.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Losses</h3>
+            <p class="small mb-0">The Network Operator is accountable for network losses on its network and must purchase those losses through SAWEM, either as a direct Market Participant or via another designated Market Participant. <span class="source-tag source-code">s 3.5(3)</span> That is how physical losses become a market position rather than a tariff residual.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>System / ancillary services</h3>
+            <p class="small mb-0">Reserves (instantaneous, regulating, ten-minute) are co-optimised with energy in the DAM. Constrained Schedule Adjustments are recovered as an ancillary. The CPA procures additional SO services (black start, islanding, reactive) under vesting. NERSA’s methodology lists system operation and ancillary services as non-contestable wholesale elements. See <a href="sawem-capacity-charge.html">Capacity Charge</a> and <a href="curtailment.html">Curtailment</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Metering and two-sided BRPs</h3>
+            <p class="small mb-0">Every Point of Delivery is covered by exactly two Balance Responsible Parties — one on each side of the meter. If a side is unnamed, the Default Retailer takes it. Network Operators submit the metering. Registry changes that add or remove a Point of Delivery have to keep that two-sided cover intact. <span class="source-tag source-code">s 7.1(6), s 12.3</span> <span class="source-tag source-brp">Rule 4 (4)</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-section" id="standing">
+      <h2>8) Standing data the zone rides on</h2>
+      <p>The Market Operator Registry is where the model becomes a row against a plant. Data in s 7.2–7.4 is provided at accession, maintained by the MO, shared with the SO, inspectable by NERSA. A Party can inspect and must update its own rows. Written modifications to the MO by 08:00 the day before they take effect, unless both sides agree otherwise.</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Every Trading Unit (s 7.2)</h3>
+            <ul class="small mb-0">
+              <li>Official name and MO identifier</li>
+              <li>Bank account</li>
+              <li><strong>Network Zone</strong></li>
+              <li>MCR and mingen</li>
+              <li>Energy-constrained / storage / pumped-storage flags</li>
+              <li>Each Point of Delivery: geographic location, metering (device ID, remote-interrogation access), embedded-network Distributor if not on the TS, BRP counter-party, technology and emissions, SAPP portfolio name if it is an interconnector</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Every Interconnector (s 7.5) — submitted by the SO</h3>
+            <ul class="small mb-0">
+              <li>Official name and MO identifier</li>
+              <li>Geographical location</li>
+              <li><strong>Network Zone of the Interconnector</strong></li>
+              <li>Neighbouring network authority and control-area authority</li>
+              <li>Metering arrangement</li>
+              <li>Embedded Distributor if not on the TS</li>
+              <li>BRP counter-party for energy flows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-section" id="school">
+      <h2>9) SAWEM School — who is trained on this</h2>
+      <p>NTCSA’s Market Operator unit runs a certification-gated course so that the people who will register Trading Units, sit in zones, and take dispatch instructions have seen the rules. The School is not a chapter of the Market Code. NTCSA states that it is “in line with the Market Code,” and the Energy Council told members that participants will be required to attend Market School before they get trading codes.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Format</h3>
+            <ul class="small mb-0">
+              <li>Launched July 2025. First official sitting at Wits Business School, late July 2025, more than 60 people, after a 40-person pilot.</li>
+              <li>Three days per month, rotating regions. Mantra: “Know the Rules. Enabling Participation.”</li>
+              <li>Keith Bowen (Senior Manager: Market Operations) is the public face. NTCSA also named Zwane in the Creamer write-up on oversubscription.</li>
+              <li>Fee: R 4 500 including VAT, non-refundable (NTCSA School page, 2026 schedule).</li>
+              <li>Webinars (from 22 Apr 2026) supplement the in-person course; they do not replace it for certification.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <h3>Who NTCSA says must come</h3>
+            <ul class="small mb-0">
+              <li>Prospective applicants to MO systems</li>
+              <li>IPPs, energy traders, aggregators, energy-service providers</li>
+              <li>Retailers, large industrial / commercial consumers, municipalities</li>
+              <li>Balance Responsible Parties</li>
+              <li>Regulators, market analysts, advisors, investors</li>
+            </ul>
+            <p class="small mb-0 mt-2">NTCSA: only individuals who have completed the School and received certification will be eligible to participate. Annexure 1 of the Code (qualifying criteria) lists generator ≥ 100 kW HV/MV licensed or registered, licensed traders, licensed distributors or transmission entities, import/export licensees, and HV/MV consumers. It does not name the School. Operational gate and Code accession are two different doors.</p>
+          </div>
+        </div>
+      </div>
+      <p class="small mb-2">Curriculum as published by NTCSA: market structure and governance; roles (BRP, scheduling agent); registration and credit; market timelines and gate closure; balancing and settlements; compliance and risk; trading platforms and market interface systems; participant onboarding. Dispatch, gate closure and balancing are the modules that sit on top of the network model.</p>
+      <div class="table-responsive mb-0">
+        <table class="table table-sm table-bordered">
+          <thead class="table-light">
+            <tr><th>Dates</th><th>Location</th><th>Status (NTCSA page)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>15–17 Sep 2026</td><td>Western Cape</td><td>Fully booked</td></tr>
+            <tr><td>27–29 Oct 2026</td><td>Gauteng</td><td>Fully booked</td></tr>
+            <tr><td>24–26 Nov 2026</td><td>Cape Town</td><td>Fully booked</td></tr>
+            <tr><td>8–10 Dec 2026</td><td>Johannesburg</td><td>Fully booked</td></tr>
+            <tr><td>19–21 Jan 2027</td><td>Cape Town</td><td>Open on the page</td></tr>
+            <tr><td>16–18 Feb 2027</td><td>Johannesburg</td><td>Open on the page</td></tr>
+            <tr><td>10–12 Mar 2027</td><td>Johannesburg</td><td>Open on the page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted mb-0">NTCSA reserves the right to change or cancel dates. Register via the Microsoft Form on <a href="https://www.ntcsa.co.za/sawem-school/" target="_blank" rel="noreferrer">ntcsa.co.za/sawem-school</a>. Go-live on that page still reads April 2026 in places; NTCSA’s 30 Sep 2026 statement moved market go-live to April 2027.</p>
+    </section>
+
+    <section class="nm-section" id="cousins">
+      <h2>10) Three things called “network model”</h2>
+      <p>This dashboard and the simulation app use the same English for three different objects. Keep them apart.</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Object</th>
+              <th>Where</th>
+              <th>What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SO constrained scheduling model</strong> (this page)</td>
+              <td>Power → SAWEM → Network Model</td>
+              <td>Market Code Network Zones, transfer limits, interconnectors. Input to Constrained DAM/IDM and to real-time dispatch. Owned by the SO, run by the MO.</td>
+            </tr>
+            <tr>
+              <td><strong>DC / AC power-flow formulation</strong></td>
+              <td><a href="opf.html">OPF</a>, <a href="ac-solving-method.html">AC Solving Method</a>, <a href="pricing-formulation.html">Pricing Formulation</a></td>
+              <td>The maths inside the constrained engine. Linearized DC is the usual clearing approximation; an AC check is what tells you the dispatch is implementable. The OPF page’s “network model is the weak link” is this object — ratings, contingencies, voltage bands — not the zone map.</td>
+            </tr>
+            <tr>
+              <td><strong>Africa.PWB map overlay</strong></td>
+              <td>Simulation dashboard → Transmission → Network Model</td>
+              <td>PowerWorld-style geographic network used in the simulation. Not a SAWEM Code artefact and not what NTCSA publishes three months before go-live.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="nm-section" id="qualify">
+      <h2>11) Who may even show up</h2>
+      <p>Annexure 1 of the Market Code — qualifying criteria for a Market Participant, independent of the School:</p>
+      <ol>
+        <li>A Generator with a capacity threshold of 100 kW and above, connected, or embedded in a customer network that is connected, at high-voltage or medium-voltage, licensed or registered by NERSA.</li>
+        <li>Any licensed Trader.</li>
+        <li>A licensed Distributor or Transmission entity.</li>
+        <li>An entity with an Import/Export licence.</li>
+        <li>A consumer connected at high-voltage or medium-voltage.</li>
+      </ol>
+      <p class="mb-0">Admission (s 6.2) is an application to the MO, 10 business days to completeness, Accession Fee, then a Market Participation Agreement and/or Balancing Agreement to sign within 10 business days. Accession is published on the MO website within seven business days. Testing and commissioning participation is allowed by agreement with the MO. Credit cover must be in place before the effective date.</p>
+    </section>
+
+    <section class="nm-section" id="sources">
+      <h2>12) Sources</h2>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Document</th><th></th><th>What it contributes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="../data/power/SAWEM%20Market%20Code.pdf" target="_blank" rel="noreferrer">SAWEM Market Code rev 2.3</a>, February 2026 (125 pages). Also at <a href="https://www.nersa.org.za/file/8936/MarketCode.pdf" target="_blank" rel="noreferrer">nersa.org.za</a>.</td>
+              <td><span class="source-tag source-code">Code</span></td>
+              <td>Definitions of NIPS, Network Zone, Trading Unit, Constrained / Unconstrained Schedule. SO model duties and publication clock. Registry standing data. DAM/IDM/real-time use. Balancing Groups. Network Operator UoS and losses. Annexure 1 qualifying criteria.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20BRP.pdf" target="_blank" rel="noreferrer">SAWEM Rule 4 — Balance Responsible Parties</a></td>
+              <td><span class="source-tag source-brp">BRP</span></td>
+              <td>BRP Trading Unit standing data, including Network Zone and Balancing Group. Two-BRP cover of every Point of Delivery.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Market Specification</a></td>
+              <td><span class="source-tag source-spec">Spec</span></td>
+              <td>Unconstrained then constrained result; lost-opportunity worked example; co-optimisation. UoS as the wheeling tariff (p. 8 of the Spec, treated on the wheeling page).</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/NERSA-Wholesale-Electricity-Pricing-Methodology-2026.pdf" target="_blank" rel="noreferrer">NERSA Wholesale Electricity Pricing Methodology</a>, May 2026, Gazette 54738</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Use-of-System Charges; non-contestable network, system-operation and ancillary elements sitting next to SAWEM energy.</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.ntcsa.co.za/sawem-school/" target="_blank" rel="noreferrer">NTCSA SAWEM School</a>; media 29 Jul 2025; Creamer 28 Jul and 6 Aug 2025; ESI Africa 29 Jul 2025</td>
+              <td><span class="source-tag source-ntc">NTCSA</span></td>
+              <td>Certification-gated training, audience, curriculum, 2026–27 dates, R 4 500 fee. Keith Bowen quotes.</td>
+            </tr>
+            <tr>
+              <td>Energy Council, <em>The Role of the Market Participant</em>, 13 Jun 2025</td>
+              <td><span class="source-tag source-ner">Industry</span></td>
+              <td>Market School attendance; trader certification before trading codes.</td>
+            </tr>
+            <tr>
+              <td>NBI / Climate Group SAWEM report, 2026</td>
+              <td><span class="source-tag source-ner">Industry</span></td>
+              <td>Independent paraphrase of network-zone constrained schedule and 14:00 publication.</td>
+            </tr>
+            <tr>
+              <td><a href="ntcsa-market-code.html">NTCSA Market Code application</a> on this dashboard</td>
+              <td><span class="source-tag source-ner">Dashboard</span></td>
+              <td>Consultation calendar: issued 21 Apr 2026, comments 17 Jun, ELS hearing 1 Jul, go-live April 2027 (NTCSA 30 Sep 2026).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted mb-0">As-at 9 November 2026. The zone map itself has not been published; the Code only obliges the SO to publish it three months before the Commencement Date. Draft 2.3 is still the NERSA-consulted text, not an approved Code.</p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-2">
+      <a href="sawem-market-structure.html" class="btn btn-outline-dark">← Market Structure</a>
+      <a href="ntcsa-market-code.html" class="btn btn-outline-dark">Market Code</a>
+      <a href="curtailment.html" class="btn btn-outline-dark">Curtailment</a>
+      <a href="wheeling.html" class="btn btn-outline-dark">Wheeling</a>
+      <a href="sawem-smp.html" class="btn btn-outline-dark">SMP</a>
+      <a href="opf.html" class="btn btn-outline-dark">OPF</a>
+      <a href="ntcsa.html" class="btn btn-outline-dark">NTCSA</a>
+      <a href="vesting-contracts.html" class="btn btn-outline-dark">Vesting Contracts</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legacy Charge • Pricing • SAWEM • South Africa Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .formula-card {
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .formula-card .math-label {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      color: #007A4D;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .callout-box {
+      border-left: 5px solid #007A4D;
+      background: #f8f9fa;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-warn {
+      border-left: 5px solid #e65100;
+      background: #fff8f0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout-box-idea {
+      border-left: 5px solid #FFCD00;
+      background: #fffdf0;
+      padding: 1.25rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+      height: 100%;
+    }
+    .stat-card .num { font-size: 1.35rem; font-weight: 800; color: #007A4D; }
+    .stat-card .label { font-size: 0.78rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card .sub { font-size: 0.75rem; color: #999; }
+    .lc-section { scroll-margin-top: 1rem; }
+    .lc-section > h2 {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.4rem;
+      margin: 2rem 0 1rem;
+    }
+    .layer-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .layer-card h3 { font-size: 1rem; font-weight: 800; color: #002395; }
+    table.fact th { width: 32%; background: #f8f9fa; }
+    .source-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+    .source-cpa { background: #e3f2fd; color: #0d47a1; }
+    .source-spec { background: #e8f5e9; color: #1b5e20; }
+    .source-ner { background: #fff3e0; color: #e65100; }
+    .source-tar { background: #f3e5f5; color: #6a1b9a; }
+    .badge-mid {
+      display: inline-block;
+      background: #e8f3ee;
+      border: 1px solid #b7d8c8;
+      color: #145c38;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 0.1rem 0.15rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="sawem-smp.html" class="btn btn-light btn-sm">💰 SMP</a>
+        <a href="sawem-smp-gbr-benchmark-strike-price.html" class="btn btn-light btn-sm">GBR Strike</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 mb-4">
+    <header class="mb-4">
+      <p class="small text-muted mb-1">Power · SAWEM · Pricing</p>
+      <h1 class="display-6 fw-bold text-sa-green mb-2">Legacy Charge</h1>
+      <p class="lead mb-3">The true-up that recovers the Central Purchasing Agency’s net position — contract prices versus SAWEM market prices, plus the cost of CPA services — from consumers. It is the bill line that makes vesting, section 34 PPAs and leftover international bilaterals add up after the <a href="sawem-smp.html">SMP</a> has done its job.</p>
+      <p class="mb-0">
+        <span class="badge-mid">CPA Rule 2 A</span>
+        <span class="badge-mid">NERSA-approved, annual</span>
+        <span class="badge-mid">Paid by consumers</span>
+        <span class="badge-mid">Not a market price</span>
+      </p>
+    </header>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">22.78 c</div>
+          <div class="label">Today’s Megaflex line</div>
+          <div class="sub">per kWh, 2025/26 tariff</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">Annual</div>
+          <div class="label">CPA calculation</div>
+          <div class="sub">NERSA must approve it</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">All consumers</div>
+          <div class="label">Who pays</div>
+          <div class="sub">Tx-connected, passed through Dx</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="num">April 2027</div>
+          <div class="label">SAWEM go-live</div>
+          <div class="sub">CPA mechanism starts with the market</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>What it recovers</th><td>Cost of all services under the CPA, plus the difference between contract prices and SAWEM market prices. <span class="source-tag source-cpa">CPA A(2)</span></td></tr>
+        <tr><th>Who sets it</th><td>CPA calculates; NERSA approves. Intra-year revision if the recalculation falls outside a monthly/quarterly band NERSA has set. <span class="source-tag source-cpa">CPA A(3)–(4)</span></td></tr>
+        <tr><th>Who pays</th><td>All consumers. Spec design: payable by customers on the Eskom Transmission network and passed on by Distribution. Form can be c/kWh or R/kVA. <span class="source-tag source-spec">Spec 5.1</span></td></tr>
+        <tr><th>Sign</th><td>Positive when the Legacy / CPA account is in deficit (consumers pay). Negative when it is in surplus (consumers get a credit). Higher SMP shrinks the shortfall; lower SMP widens it.</td></tr>
+        <tr><th>Today’s cousin</th><td>Megaflex 2025/26 Legacy Charge of <strong>22.78 c/kWh</strong> (R 0.2278/kWh) — stranded generation costs inside the bundled tariff. That number is not the SAWEM CPA charge.</td></tr>
+        <tr><th>Primary documents</th><td>
+          <a href="../data/power/SAWEM%20CPA.pdf" target="_blank" rel="noreferrer">SAWEM Rule 2 — CPA Conduct Rules</a>,
+          <a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Specification ch. 5</a>,
+          <a href="../data/power/NERSA-Transitional-Generation-Pricing-and-Vesting-Framework-2026.pdf" target="_blank" rel="noreferrer">NERSA vesting framework (May 2026) para 12.17</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <section class="lc-section" id="what">
+      <h2>1) What it is</h2>
+      <p>Once SAWEM is live, generators get paid the <a href="sawem-smp.html">system marginal price</a> and vesting counterparties get paid (or pay) against a <a href="sawem-smp-gbr-benchmark-strike-price.html">benchmark strike</a>. Those two prices will not match the contracted money on section 34 PPAs, Eskom vesting contracts, legacy international bilaterals, or CPA services. Someone has to hold the difference. That someone is the Central Purchasing Agency inside the NTCSA. The <strong>legacy charge</strong> is how the CPA’s net position is recovered from, or credited back to, consumers.</p>
+      <div class="formula-card mb-3">
+        <div class="math-label">CPA Rule 2 A — the operating rule</div>
+        Legacy charge covers: CPA service costs + (contract price − market price) × contracted volume<br>
+        Calculated annually by the CPA · approved by NERSA · paid by all consumers
+      </div>
+      <p class="mb-0">The CPA must keep a public list of every contract on the NTCSA website (programme, company, project, capacity, technology, term, province) and publish an annual report that includes the vesting agreements. <span class="source-tag source-cpa">CPA A(1), A(5)</span></p>
+    </section>
+
+    <section class="lc-section" id="cousins">
+      <h2>2) Three things that share the name</h2>
+      <p>The phrase “legacy charge” is used in three live documents. They are cousins, not the same line item.</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Where</th>
+              <th>What it is</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eskom Megaflex 2025/26</strong></td>
+              <td>A tariff line of 22.78 c/kWh recovering stranded costs of old power stations inside the bundled MYPD tariff. Dashboard copy on <a href="eskom-tariffs.html">Eskom Tariffs</a> called it the load-shedding tax. It is an energy charge, not a kVA charge.</td>
+              <td>Live today. NERSA-approved tariff schedule.</td>
+            </tr>
+            <tr>
+              <td><strong>NERSA wholesale pricing methodology</strong> (Gazette 54738, 18 May 2026)</td>
+              <td>One of three unbundled wholesale building blocks, next to time-of-use energy and a generation capacity charge. Meant to hold section 34 PPA costs, stranded-asset and subsidy amounts that should not sit in the competitive energy price. See <a href="wholesale-pricing-methodology.html">Wholesale Electricity Pricing Methodology</a>.</td>
+              <td>Consultation. Hearing ran 14 August 2026. No decision date published.</td>
+            </tr>
+            <tr>
+              <td><strong>SAWEM CPA legacy charge</strong> (this page)</td>
+              <td>The annual NERSA-approved true-up of the CPA’s ring-fenced account: vesting hedges, section 34 PPAs, international bilaterals, ancillary recovery and CPA services, versus SMP and reserve-market receipts.</td>
+              <td>Coded in CPA Conduct Rules. Starts with SAWEM (April 2027). The c/kWh versus R/kVA form is still a Spec proposal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-box-idea">
+        <p class="mb-0">The Megaflex 22.78 c/kWh is the best public number we have for “legacy” on a bill today. It is not a forecast of the SAWEM CPA charge. The CPA charge will move with the SMP, vesting volumes and the section 34 book. Quoting 22.78 c as the future market charge is wrong.</p>
+      </div>
+    </section>
+
+    <section class="lc-section" id="flows">
+      <h2>3) What flows through the account</h2>
+      <p>The Specification puts the CPA between the market and a stack of non-market contracts. The CPA Conduct Rules then make the CPA financially responsible for every price gap on those contracts. The legacy charge is the residual.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+          <div class="layer-card">
+            <h3>Credits (inflows)</h3>
+            <ul class="mb-0 small">
+              <li>SMP revenue from selling vested Eskom output and section 34 energy into the DAM. <span class="source-tag source-spec">Spec 5.1</span></li>
+              <li>Reserve-market receipts on vested reserve volume.</li>
+              <li>Hedge receipts when SMP is above the contracted energy rate (generator / IPP pays the CPA).</li>
+              <li>Ancillary-service recoveries the CPA claims back from the System Operator. <span class="source-tag source-cpa">CPA C(17)</span></li>
+              <li>Positive legacy charge collected from consumers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="layer-card">
+            <h3>Debits (outflows)</h3>
+            <ul class="mb-0 small">
+              <li>Availability / capacity payments on Eskom Generation vesting contracts. <span class="source-tag source-cpa">CPA C(15)</span></li>
+              <li>PPA payments at contracted strike on section 34, Standard Offer and Emergency Generation. <span class="source-tag source-cpa">CPA B</span></li>
+              <li>Hedge payments when SMP is below the contracted energy or reserve rate. <span class="source-tag source-cpa">CPA C(13)–(14)</span></li>
+              <li>Downstream vesting: difference between SMP and the Wholesale Price for Energy on distributor hedges. <span class="source-tag source-ner">NERSA 12.17</span></li>
+              <li>Legacy international bilateral positions. <span class="source-tag source-cpa">CPA D</span></li>
+              <li>CPA service / programme-management costs sitting in the wholesale tariff. <span class="source-tag source-cpa">CPA E</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="small text-muted mb-0">The vesting-contracts page on this dashboard still quotes a “Legacy Account within the NTCSA” from an earlier CPA briefing. The binding rule text is SAWEM Rule 2 A: the cost of CPA services and the market-versus-contract gap, recovered by a charge NERSA approves.</p>
+    </section>
+
+    <section class="lc-section" id="math">
+      <h2>4) How it is calculated</h2>
+      <div class="formula-card mb-3">
+        <div class="math-label">Identity — one year</div>
+<pre class="mb-0" style="white-space:pre-wrap;">CPA net  =  SMP revenue
+          + reserve-market receipts
+          + hedge receipts
+          − availability / capacity payments
+          − PPA / vesting energy payments
+          − hedge payments
+          − CPA services
+
+Legacy charge  =  − CPA net  /  billing base
+
+billing base   =  MWh on the network   (c/kWh form)
+               or NMD / actual MD kVA (R/kVA form)</pre>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Annual set</h3>
+            <p class="small mb-0">CPA estimates the market price up front, computes an expected charge, and NERSA approves it as part of the transmission / wholesale charges. Spec 5.1 is explicit that the expected SMP is an input, then the charge is adjusted in an annual process.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Intra-year reopen</h3>
+            <p class="small mb-0">If a recalculation falls outside the monthly or quarterly limit NERSA has approved, the CPA may apply for a revision. That is the safety valve when SMP prints far from the estimate. <span class="source-tag source-cpa">CPA A(4)</span></p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="layer-card">
+            <h3>Form of the charge</h3>
+            <p class="small mb-0">Spec 5.1 leaves the shape open: a variable energy charge (c/kWh) or a fixed demand charge (R/kVA on notified or actual maximum demand). Megaflex today uses the energy form. NERSA still has to pick the SAWEM form.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout-box">
+        <p class="mb-0">The CPA “shall act in a manner to minimise the imbalance.” It must be a Market Participant and Balance Responsible Party before commencement, and it is a price-taker on the DAM for section 34 energy — forecasts in, no active trading book. A CPA that speculated would be mixing the residual with a proprietary position. <span class="source-tag source-cpa">CPA A(6)</span> <span class="source-tag source-spec">Spec 5.3</span></p>
+      </div>
+    </section>
+
+    <section class="lc-section" id="sign">
+      <h2>5) Why the SMP moves the charge</h2>
+      <p>Specification 5.1: the shortfall the CPA takes is driven predominantly by the DAM energy price. A higher market price reduces the shortfall against the agreed contract price. A lower market price increases it.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="layer-card" style="border-left: 4px solid #2e7d32;">
+            <h3>High SMP</h3>
+            <p class="small mb-0">CPA sells vested and section 34 energy into the DAM at a high clear. Hedge receipts from generators rise (they owe the gap). CPA net improves. Legacy charge falls, or prints as a credit.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card" style="border-left: 4px solid #c62828;">
+            <h3>Low SMP</h3>
+            <p class="small mb-0">CPA still pays PPA strikes and availability. DAM receipts shrink. Hedge payments to generators rise. CPA net worsens. Legacy charge rises. Cheap midday solar is the textbook case.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout-box-warn">
+        <p class="mb-0"><strong>The all-in tension.</strong> Renewables bid near zero, displace coal, and pull the SMP down. That is good for the energy line and bad for the CPA book: the same megawatt-hours now recover a larger gap between contracted money and the market. Headline SMP can fall while SMP + legacy charge + network charges do not. That is why this page sits next to SMP and the GBR strike, not under Tariffs.</p>
+      </div>
+    </section>
+
+    <section class="lc-section" id="examples">
+      <h2>6) Two worked illustrations</h2>
+      <p class="small text-muted">Numbers below are labelled illustrations of the identity, not NERSA-approved rates.</p>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="layer-card">
+            <h3>Section 34 PPA versus SMP</h3>
+            <p class="small">CPA is the counterparty. IPP is paid the contracted strike regardless of the DAM. CPA sells the energy at SMP.</p>
+            <table class="table table-sm mb-2">
+              <tbody>
+                <tr><td>PPA strike</td><td class="text-end">R 700 / MWh</td></tr>
+                <tr><td>SMP in a high hour</td><td class="text-end">R 1 500 / MWh</td></tr>
+                <tr><td>CPA on that MWh</td><td class="text-end text-success">+ R 800 (surplus)</td></tr>
+                <tr><td>SMP in a low hour</td><td class="text-end">R 600 / MWh</td></tr>
+                <tr><td>CPA on that MWh</td><td class="text-end text-danger">− R 100 (deficit)</td></tr>
+              </tbody>
+            </table>
+            <p class="small mb-0">REIPPPP BW1–4 have no forecast-penalty. The CPA may use the System Operator forecast when bidding those plants. From BW5 the IPP forecast is used, unless it sits outside a NERSA-approved band, in which case the SO forecast can be substituted. Balancing cost of the variance is published in aggregate. <span class="source-tag source-cpa">CPA B(4)–(6)</span></p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="layer-card">
+            <h3>Vesting hedge versus SMP</h3>
+            <p class="small">Each Eskom station has its own vesting contract. CPA is the financial counterpart. The station sells through SAWEM as BRP. CPA settles the gap on the scheduled volume.</p>
+            <div class="formula-card mb-2" style="padding:0.8rem; font-size:0.82rem;">
+              CPA pays / recovers on energy:<br>
+              (contracted energy rate − SMP) × scheduled MWh<br><br>
+              plus the same identity on reserves,<br>
+              plus the availability payment from the cone.
+            </div>
+            <p class="small mb-0">The strike on that identity is the <a href="sawem-smp-gbr-benchmark-strike-price.html">GBR / GRR benchmark</a> under the May 2026 vesting framework. Downstream, any licensed distributor that enters the market must vest with the CPA first; the hedge is SMP versus the Wholesale Price for Energy, and the shortfall or over-recovery is included in the legacy charge. <span class="source-tag source-ner">para 12.17</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lc-section" id="who">
+      <h2>7) Who feels it</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Participant</th>
+              <th>Direct exposure to the charge?</th>
+              <th>How it reaches them</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Consumers on Eskom Tx, and Dx customers by pass-through</strong></td>
+              <td>Yes — they pay or receive it</td>
+              <td>The Spec’s unbundling proposal: a c/kWh or R/kVA charge on the transmission network, passed on by Distribution. CPA Rule A(2) says all consumers.</td>
+            </tr>
+            <tr>
+              <td><strong>Central Purchasing Agency (NTCSA)</strong></td>
+              <td>It is the residual holder</td>
+              <td>Runs the book, calculates the charge, applies to NERSA, publishes the contract list and the annual report.</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Generation stations</strong></td>
+              <td>No direct levy</td>
+              <td>Settle vesting with the CPA. Their availability, EAF and scheduled volume move the CPA net, which then moves the charge.</td>
+            </tr>
+            <tr>
+              <td><strong>Legacy REIPPPP / section 34 IPPs</strong></td>
+              <td>No</td>
+              <td>Keep the PPA strike. CPA is BRP and price-taker into the DAM. The gap is the charge.</td>
+            </tr>
+            <tr>
+              <td><strong>Merchant / new generators, self-generators, wheeled PPAs</strong></td>
+              <td>No vesting, but they still sit on the network</td>
+              <td>They do not create CPA hedge volume. They can shrink the MWh (or kVA) base that recovers the same fixed CPA costs — the behind-the-meter / wheeling leak. See <a href="corporate-renewable-energy.html">Corporate Renewable Energy</a> and <a href="wheeling.html">Wheeling</a>.</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Distribution and licensed distributors</strong></td>
+              <td>Pass-through, plus optional / mandatory vesting</td>
+              <td>Downstream vesting shortfall is explicitly included in the legacy charge (NERSA para 12.17).</td>
+            </tr>
+            <tr>
+              <td><strong>NERSA</strong></td>
+              <td>Approves it</td>
+              <td>Annual approval, monthly/quarterly band, wholesale-methodology decision still outstanding.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lc-section" id="not">
+      <h2>8) What it is not</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="layer-card">
+            <ul class="mb-0">
+              <li><strong>Not the SMP.</strong> SMP is the unconstrained DAM clear. The legacy charge is a regulated residual sitting outside the merit order.</li>
+              <li><strong>Not the GBR strike.</strong> The strike is the fixed leg of the vesting identity. The charge is where the net of many such identities is recovered.</li>
+              <li><strong>Not TUoS / DUoS / connection.</strong> Wheeling customers still pay use-of-system. Energy is the only line a private PPA replaces. Legacy stays on the bill. <a href="wheeling.html">Wheeling</a>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="layer-card">
+            <ul class="mb-0">
+              <li><strong>Not a carbon tax.</strong> The environmental levy is a separate 3.50 c/kWh line. The legacy charge can still behave like a transition recovery — coal availability that runs less, plus PPA premiums — without being named as carbon policy.</li>
+              <li><strong>Not a promise of a falling all-in price.</strong> Unbundling makes the SMP look cleaner. The residual has to go somewhere.</li>
+              <li><strong>Not optional for Tx-connected load.</strong> The Spec’s design is that everyone on the Eskom Transmission network pays, with Distribution passing it through.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lc-section" id="stack">
+      <h2>9) Where it sits in the pricing stack</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Layer</th>
+              <th>Page</th>
+              <th>Job</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Market price</td>
+              <td><a href="sawem-smp.html">System Marginal Price</a></td>
+              <td>Pay-as-clear on the unconstrained DAM. Sets CPA energy receipts.</td>
+            </tr>
+            <tr>
+              <td>Vesting strike</td>
+              <td><a href="sawem-smp-gbr-benchmark-strike-price.html">GBR Benchmark Strike Price</a></td>
+              <td>Cost-reflective hedge on vested Eskom volumes. Difference versus SMP is a CPA flow.</td>
+            </tr>
+            <tr>
+              <td>Residual recovery</td>
+              <td>This page</td>
+              <td>Turns the CPA net into a consumer charge or credit.</td>
+            </tr>
+            <tr>
+              <td>Regulated capacity</td>
+              <td><a href="sawem-capacity-charge.html">Capacity Charge</a></td>
+              <td>Demand charge for availability. Comes off allowed generation cost before the TOU energy residual.</td>
+            </tr>
+            <tr>
+              <td>New-build cost</td>
+              <td><a href="lcoe.html">LCOE</a></td>
+              <td>What plant costs to build and run. Not a tariff line.</td>
+            </tr>
+            <tr>
+              <td>Wholesale recipe</td>
+              <td><a href="wholesale-pricing-methodology.html">Wholesale pricing methodology</a></td>
+              <td>NERSA’s unbundling of energy, capacity and legacy. Still in consolidation.</td>
+            </tr>
+            <tr>
+              <td>Hedge legal form</td>
+              <td><a href="vesting-contracts.html">Vesting contracts</a> · <a href="transitional-generation-pricing.html">Transitional framework</a></td>
+              <td>Who signs what, for how long, at which volumes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lc-section" id="sources">
+      <h2>10) Sources</h2>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Document</th><th></th><th>What it contributes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="../data/power/SAWEM%20CPA.pdf" target="_blank" rel="noreferrer">SAWEM Rule 2 — Central Purchasing Agency Conduct Rules</a></td>
+              <td><span class="source-tag source-cpa">CPA</span></td>
+              <td>Section A is the legacy-charge rule: public contract list, consumer recovery, annual NERSA approval, intra-year revision band, annual report, CPA as price-taking BRP. B–E are the books the charge has to clear (section 34, vesting, international bilaterals, programme management).</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/SAWEM%20Specification.pdf" target="_blank" rel="noreferrer">SAWEM Market Specification</a>, April 2024, chapter 5</td>
+              <td><span class="source-tag source-spec">Spec</span></td>
+              <td>CPA functions; DAM price as the driver of the shortfall; tariff-unbundling proposal for a Tx-connected charge in c/kWh or R/kVA, estimated up front and trued up annually; IPP legacy contracts as price-taking DAM bids.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/NERSA-Transitional-Generation-Pricing-and-Vesting-Framework-2026.pdf" target="_blank" rel="noreferrer">NERSA Transitional Generation Pricing and Vesting Contract Framework</a>, May 2026</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Para 12.17: licensed-distributor vesting shortfall or over-recovery is included in the legacy charge. Hearing 19 August 2026; no decision date published.</td>
+            </tr>
+            <tr>
+              <td><a href="wholesale-pricing-methodology.html">NERSA Wholesale Electricity Pricing Methodology</a> (Gazette 54738, 18 May 2026)</td>
+              <td><span class="source-tag source-ner">NERSA</span></td>
+              <td>Unbundles wholesale into energy, generation capacity and a legacy charge for section 34 / stranded / subsidy amounts. Hearing 14 August 2026.</td>
+            </tr>
+            <tr>
+              <td><a href="../data/power/eskom_megaflex_rates_2025_26.csv">Eskom Megaflex 2025/26 schedule</a></td>
+              <td><span class="source-tag source-tar">Tariff</span></td>
+              <td>Live Legacy Charge 22.78 c/kWh. The current bundled analogue, not the SAWEM CPA number.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-2">
+      <a href="sawem-smp.html" class="btn btn-outline-dark">← System Marginal Price (SMP)</a>
+      <a href="sawem-smp-gbr-benchmark-strike-price.html" class="btn btn-outline-dark">GBR Benchmark Strike Price</a>
+      <a href="sawem-capacity-charge.html" class="btn btn-outline-dark">Capacity Charge</a>
+      <a href="lcoe.html" class="btn btn-outline-dark">LCOE</a>
+      <a href="vesting-contracts.html" class="btn btn-outline-dark">Vesting Contracts</a>
+      <a href="wholesale-pricing-methodology.html" class="btn btn-outline-dark">Wholesale Pricing Methodology</a>
+      <a href="transitional-generation-pricing.html" class="btn btn-outline-dark">Transitional Framework</a>
+      <a href="sawem-market-structure.html" class="btn btn-outline-dark">Market Structure</a>
+      <a href="eskom-tariffs.html" class="btn btn-outline-dark">Eskom Tariffs</a>
+    </div>
+  </main>
+</body>
+</html>

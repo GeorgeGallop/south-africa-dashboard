@@ -29,6 +29,34 @@ window.SA_SIDEBAR_LAYOUT = {
           "style": ""
         },
         {
+          "type": "section",
+          "label": "OPF",
+          "target": "opfSub",
+          "arrow": true,
+          "badge": true,
+          "image": null,
+          "extraClass": "",
+          "style": "",
+          "children": [
+            {
+              "type": "link",
+              "label": "Optimal Power Flow",
+              "href": "pages/opf.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": ""
+            },
+            {
+              "type": "link",
+              "label": "AC Solving Method",
+              "href": "pages/ac-solving-method.html",
+              "arrow": true,
+              "extraClass": "",
+              "style": ""
+            }
+          ]
+        },
+        {
           "type": "link",
           "label": "Pricing Formulation",
           "href": "pages/pricing-formulation.html",
@@ -55,9 +83,45 @@ window.SA_SIDEBAR_LAYOUT = {
               "style": ""
             },
             {
-              "type": "link",
+              "type": "section",
               "label": "NTCSA",
-              "href": "pages/ntcsa.html",
+              "target": "ntcsaSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/ntcsa.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "Contractors",
+                  "href": "pages/ntcsa-contractors.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#00b3b8;"
+                },
+                {
+                  "type": "link",
+                  "label": "📄 TDP 2025–2034",
+                  "href": "pages/TDP2025.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#002395;"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "label": "Curtailment",
+              "href": "pages/curtailment.html",
               "arrow": true,
               "extraClass": "",
               "style": ""
@@ -72,11 +136,71 @@ window.SA_SIDEBAR_LAYOUT = {
             },
             {
               "type": "link",
+              "label": "Take or Pay vs As Produced",
+              "href": "pages/take-or-pay.html",
+              "arrow": true,
+              "extraClass": "",
+              "style": ""
+            },
+            {
+              "type": "link",
+              "label": "Transmission Development Finance",
+              "href": "pages/transmission-development-finance.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            },
+            {
+              "type": "link",
+              "label": "Dynamic Line Rating",
+              "href": "pages/dynamic-line-rating.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#00b3b8;"
+            },
+            {
+              "type": "link",
               "label": "Wheeling",
               "href": "pages/wheeling.html",
               "arrow": true,
               "extraClass": "",
               "style": ""
+            },
+            {
+              "type": "link",
+              "label": "LCOT (World Bank)",
+              "href": "pages/lcot.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#00b3b8;"
+            },
+            {
+              "type": "section",
+              "label": "🔌 Lines",
+              "target": "linesSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Aluminium Composite Core Rod Pultrusion",
+                  "href": "pages/composite-core-rod-pultrusion.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#007A4D;"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "label": "💡 Weza Power (Burundi)",
+              "href": "pages/weza-power.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#007A4D;"
             }
           ]
         },
@@ -160,14 +284,6 @@ window.SA_SIDEBAR_LAYOUT = {
             },
             {
               "type": "link",
-              "label": "TDP2025",
-              "href": "pages/TDP2025.html",
-              "arrow": true,
-              "extraClass": "",
-              "style": ""
-            },
-            {
-              "type": "link",
               "label": "IPP Programmes",
               "href": "pages/sawem-ipp-programmes.html",
               "arrow": true,
@@ -237,14 +353,6 @@ window.SA_SIDEBAR_LAYOUT = {
               "arrow": true,
               "extraClass": "fw-bold",
               "style": ""
-            },
-            {
-              "type": "link",
-              "label": "Corporate Renewable Energy",
-              "href": "pages/corporate-renewable-energy.html",
-              "arrow": true,
-              "extraClass": "",
-              "style": ""
             }
           ]
         },
@@ -286,8 +394,44 @@ window.SA_SIDEBAR_LAYOUT = {
                 },
                 {
                   "type": "link",
+                  "label": "Legacy Charge",
+                  "href": "pages/sawem-legacy-charge.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "Capacity Charge",
+                  "href": "pages/sawem-capacity-charge.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": ""
+                },
+                {
+                  "type": "link",
                   "label": "💵 Levelised Cost of Energy (LCOE)",
                   "href": "pages/lcoe.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": ""
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "label": "Network Model",
+              "target": "sawemNetworkModelSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/sawem-network-model.html",
                   "arrow": true,
                   "extraClass": "fw-bold",
                   "style": ""
@@ -555,12 +699,32 @@ window.SA_SIDEBAR_LAYOUT = {
               "style": ""
             },
             {
-              "type": "link",
+              "type": "section",
               "label": "🟠 Orange Basin",
-              "href": "pages/orange-basin.html",
+              "target": "orangeBasinSub",
               "arrow": true,
+              "badge": true,
+              "image": null,
               "extraClass": "fw-bold",
-              "style": "color:#e65100;"
+              "style": "color:#e65100;",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/orange-basin.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#e65100;"
+                },
+                {
+                  "type": "link",
+                  "label": "⚖️ Petroleum Amendment Bill (Namibia)",
+                  "href": "pages/petroleum-amendment-bill.html",
+                  "arrow": true,
+                  "extraClass": "",
+                  "style": ""
+                }
+              ]
             }
           ]
         },
@@ -1067,6 +1231,22 @@ window.SA_SIDEBAR_LAYOUT = {
                   "arrow": true,
                   "extraClass": "fw-bold",
                   "style": "color:#1565c0;"
+                },
+                {
+                  "type": "link",
+                  "label": "💎 Synthetic Market",
+                  "href": "pages/synthetic-diamonds.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#6a1b9a;"
+                },
+                {
+                  "type": "link",
+                  "label": "🤝 De Beers Negotiations",
+                  "href": "pages/debeers-negotiations.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#0d47a1;"
                 }
               ]
             },
@@ -1166,6 +1346,14 @@ window.SA_SIDEBAR_LAYOUT = {
               "type": "link",
               "label": "Overview",
               "href": "pages/chemicals.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": ""
+            },
+            {
+              "type": "link",
+              "label": "🧪 Haber–Bosch Process",
+              "href": "pages/haber-bosch.html",
               "arrow": true,
               "extraClass": "fw-bold",
               "style": ""
@@ -1307,6 +1495,14 @@ window.SA_SIDEBAR_LAYOUT = {
                   "arrow": true,
                   "extraClass": "fw-bold",
                   "style": "color:#00B4D8; border-left: 4px solid #00B4D8;"
+                },
+                {
+                  "type": "link",
+                  "label": "🚂 Wabtec R6.6bn Locomotive Deal",
+                  "href": "pages/transnet-wabtec-locomotive-deal.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#007A4D;"
                 },
                 {
                   "type": "link",
@@ -1543,6 +1739,70 @@ window.SA_SIDEBAR_LAYOUT = {
                   "arrow": true,
                   "extraClass": "fw-bold",
                   "style": "color:#b8860b;"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "label": "⛽ TotalEnergies",
+              "target": "sidebarTotalEnergiesSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/totalenergies.html",
+                  "arrow": true,
+                  "extraClass": "",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "🌊 Brulpadda & Luiperd exit",
+                  "href": "pages/brulpadda-luiperd.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#e65100;"
+                },
+                {
+                  "type": "link",
+                  "label": "🟠 Orange Basin pivot",
+                  "href": "pages/orange-basin.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#e65100;"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "label": "🛢️ ExxonMobil",
+              "target": "sidebarExxonMobilSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/exxonmobil.html",
+                  "arrow": true,
+                  "extraClass": "",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "🇲🇿 Rovuma LNG (Mozambique)",
+                  "href": "pages/gas_lng.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#007A4D;"
                 }
               ]
             },
@@ -2010,7 +2270,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "💹 Equities",
       "href": "pages/equities.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },
@@ -2033,12 +2293,40 @@ window.SA_SIDEBAR_LAYOUT = {
           "style": ""
         },
         {
-          "type": "link",
-          "label": "🌍 AU Agenda 2063",
-          "href": "pages/au-agenda-2063.html",
+          "type": "section",
+          "label": "🌍 African Union",
+          "target": "africanUnionSub",
           "arrow": true,
-          "extraClass": "fw-bold",
-          "style": "color:#002395;"
+          "badge": true,
+          "image": null,
+          "extraClass": "",
+          "style": "",
+          "children": [
+            {
+              "type": "link",
+              "label": "Overview",
+              "href": "pages/african-union.html",
+              "arrow": true,
+              "extraClass": "",
+              "style": ""
+            },
+            {
+              "type": "link",
+              "label": "🌍 AU Agenda 2063",
+              "href": "pages/au-agenda-2063.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            },
+            {
+              "type": "link",
+              "label": "Africa Credit Rating Agency",
+              "href": "pages/africa-credit-rating-agency.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            }
+          ]
         },
         {
           "type": "section",
@@ -2231,6 +2519,42 @@ window.SA_SIDEBAR_LAYOUT = {
                   "arrow": true,
                   "extraClass": "",
                   "style": ""
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "label": "Action SA (ASA)",
+              "target": "actionSaSub",
+              "arrow": true,
+              "badge": true,
+              "image": null,
+              "extraClass": "",
+              "style": "",
+              "children": [
+                {
+                  "type": "link",
+                  "label": "Overview",
+                  "href": "pages/action-sa.html",
+                  "arrow": true,
+                  "extraClass": "",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "Herman Mashaba",
+                  "href": "pages/action-sa-mashaba.html",
+                  "arrow": true,
+                  "extraClass": "",
+                  "style": ""
+                },
+                {
+                  "type": "link",
+                  "label": "2026 Local Elections",
+                  "href": "pages/action-sa-2026.html",
+                  "arrow": true,
+                  "extraClass": "fw-bold",
+                  "style": "color:#007A4D;"
                 }
               ]
             }
@@ -3070,7 +3394,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "📰 News",
       "href": "pages/news.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },
@@ -3078,7 +3402,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "🌤️ Weather",
       "href": "pages/weather.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },
@@ -3086,7 +3410,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "✅ To-Do",
       "href": "pages/todo.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },
@@ -3094,7 +3418,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "🗺️ Map",
       "href": "pages/map.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },
@@ -3102,7 +3426,7 @@ window.SA_SIDEBAR_LAYOUT = {
       "type": "link",
       "label": "📅 Calendar",
       "href": "pages/calendar.html",
-      "arrow": true,
+      "arrow": false,
       "extraClass": "",
       "style": ""
     },

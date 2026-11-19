@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AC Solving Method • Power · OPF</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 24%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800; font-size: 1.25rem; color: #007A4D;
+      border-bottom: 3px solid #FFCD00; padding-bottom: 0.35rem; margin: 1.75rem 0 1rem;
+    }
+    .w-card { background: #fff; border: 1px solid #dcece4; border-radius: 12px; padding: 1rem 1.1rem; height: 100%; }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .formula {
+      background: #f4f7f5; border: 1px solid #dcece4; border-radius: 8px; padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre-wrap;
+    }
+    .algo-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 6px;
+      background: #002395; color: #fff; font-weight: 800; font-size: 0.8rem; margin-right: 0.45rem;
+    }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.2rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-nr { border-left: 8px solid #002395; }
+    .res-gs { border-left: 8px solid #00b3b8; }
+    .res-v { border-left: 8px solid #43a047; }
+    .iter-table { font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+    .iter-table th { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6c757d; }
+    .iter-table td { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .badge-ok { background: #e8f5e9; color: #1b5e20; font-weight: 800; }
+    .badge-fail { background: #fdecea; color: #b71c1c; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="opf.html" class="btn btn-light btn-sm">OPF</a>
+        <a href="pricing-formulation.html" class="btn btn-light btn-sm">Pricing</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="opf.html">OPF</a> · AC solving method</p>
+    <h1 class="display-6 fw-bold text-sa-green">AC Solving Method</h1>
+    <p class="lead">Before a network can be optimised it has to be solved: given the injections, find the voltages. That is the AC power-flow problem, and the method chosen to solve it determines whether an OPF converges in three iterations or fails at the worst possible moment.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">Newton–Raphson is standard</span>
+      <span class="status-badge status-consolidation ms-1">Convergence not guaranteed</span>
+      <span class="status-badge status-approved ms-1">Foundation of every OPF</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>23 October 2026</td></tr>
+        <tr><th>The problem</th><td>A network of <em>n</em> buses has four quantities at each bus — voltage magnitude |V|, angle θ, active power P and reactive power Q. Two are specified and two are unknown at every bus, which gives 2n nonlinear algebraic equations in 2n unknowns. Solve them and you have the operating state: every voltage, every angle, every flow, every loss.</td></tr>
+        <tr><th>The standard method</th><td><strong>Newton–Raphson</strong>: linearise the mismatch equations around the current guess, solve a sparse linear system for the correction, repeat. Quadratic convergence — the error squares at every step — takes a realistic network from a flat start to 10<sup>−8</sup> per unit in four to six iterations.</td></tr>
+        <tr><th>The other methods</th><td>Gauss–Seidel (simple, linearly convergent, still used as a smoother), fast-decoupled (exploits the weak P–V coupling to solve two smaller systems), DC approximation (linear, angle-only), backward–forward sweep (radial distribution), and continuation or homotopy methods for the stressed cases where Newton fails.</td></tr>
+        <tr><th>Why it matters for OPF</th><td>An interior-point OPF solves a KKT system at every iteration, and that system contains the power-flow Jacobian as a block. A power flow that is hard to solve is an OPF that is hard to solve — and a network near voltage collapse will break both.</td></tr>
+        <tr><th>Where it sits in South Africa</th><td>Every dispatch decision taken by the system operator, every market schedule validated by the market operator, and every connection study for a new IPP rests on a converged AC power flow. When a study says "the network cannot absorb this", the first question is whether the case actually converged or simply ran out of iterations.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="opf.html">OPF and its solution algorithms</a> ·
+          <a href="pricing-formulation.html">Pricing formulation</a> ·
+          <a href="transmission-system-basics.html">Transmission basics</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a> ·
+          <a href="curtailment.html">Curtailment</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#problem">The problem: 2n equations</a> ·
+        <a href="#methods">The five methods</a> ·
+        <a href="#newton">Inside Newton–Raphson</a> ·
+        <a href="#demo">Newton vs Gauss–Seidel, worked</a> ·
+        <a href="#opt">From power flow to optimisation</a> ·
+        <a href="#failure">How it fails</a> ·
+        <a href="#tools">What the software actually runs</a> ·
+        <a href="#sa">In South African practice</a>
+      </div>
+    </div>
+
+    <section id="problem" class="w-section">
+      <h2>The problem: 2n equations</h2>
+      <p>At every bus there are four quantities and only two are known. Which two are known defines the bus type, and the mix of bus types defines how many equations you have to solve.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 18%;">Bus type</th><th style="width: 8%;">Known</th><th style="width: 8%;">Unknown</th><th style="width: 34%;">What it represents</th><th style="width: 32%;">Count in a typical model</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Slack / reference</strong></td>
+              <td>|V|, θ</td>
+              <td>P, Q</td>
+              <td>The bus that absorbs the mismatch. Every network needs exactly one, and its P and Q are an <em>output</em>, not an input — which is why losses appear as slack generation.</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td><strong>PV / generator</strong></td>
+              <td>P, |V|</td>
+              <td>Q, θ</td>
+              <td>A generator holding a voltage setpoint. Reactive power is whatever it takes to hold |V|, within the capability curve — and if it hits a limit, the bus silently becomes a PQ bus.</td>
+              <td>Tens to hundreds</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>PQ / load</strong></td>
+              <td>P, Q</td>
+              <td>|V|, θ</td>
+              <td>Everything else: loads, substations, and any generator that has exhausted its reactive range.</td>
+              <td>Thousands</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The equations themselves are the power-balance expressions at each bus, written with the admittance matrix <em>Y = G + jB</em>:</p>
+      <div class="formula mb-3">P_i  =  |V_i| Σ_k |V_k| ( G_ik cos θ_ik  +  B_ik sin θ_ik )
+Q_i  =  |V_i| Σ_k |V_k| ( G_ik sin θ_ik  −  B_ik cos θ_ik )        θ_ik = θ_i − θ_k
+
+Unknowns:  θ at every PV and PQ bus,  |V| at every PQ bus.
+Equations: P mismatch at every PV and PQ bus,  Q mismatch at every PQ bus.
+Both counts equal 2n − (number of PV buses) − 2.  Square system. Solve it.</div>
+      <p>Three structural facts drive every method that follows. The equations are <strong>nonlinear</strong> (products of voltage magnitudes, sines and cosines of angle differences). They are <strong>sparse</strong> (bus <em>i</em> appears only in equations involving its neighbours). And they are <strong>not guaranteed to have a solution</strong> — if demand exceeds what the network can transfer, there is no operating point at all, and a solver asked to find one will either diverge or converge to a mathematically valid but physically meaningless answer.</p>
+    </section>
+
+    <section id="methods" class="w-section">
+      <h2>The five methods</h2>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">1</span>Newton–Raphson <span class="badge badge-ok ms-2">industry standard</span></h3>
+        <p class="small mb-2">Write the mismatch <em>f(x) = specified − calculated</em>, linearise with the Jacobian, solve <em>J Δx = f</em>, update, repeat. Converges quadratically: the number of correct digits roughly doubles each iteration, so a case that needs six iterations to reach 10<sup>−6</sup> needs seven to reach 10<sup>−12</sup>.</p>
+        <p class="small mb-0"><strong>Why it dominates:</strong> robust from a flat start on a healthy network, quadratically fast, and the Jacobian factorisation can be reused (or partially reused) across iterations and contingencies. <strong>Where it fails:</strong> it is a local method with no global convergence proof, and it diverges — often spectacularly — when the case is heavily loaded, badly initialised, or close to the nose point of the P–V curve.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">2</span>Fast-decoupled (XB and BX variants) <span class="badge badge-ok ms-2">the workhorse</span></h3>
+        <p class="small mb-2">In a normal transmission network, P is mostly sensitive to angle and Q mostly to voltage magnitude; the cross-terms are small. Exploit that and the Jacobian splits into two half-size, constant, real symmetric matrices that can be factorised once and reused for the whole solution. Each iteration becomes two sparse triangular solves — much cheaper than a full Newton step.</p>
+        <p class="small mb-0"><strong>Where it wins:</strong> the sheer volume of cases — contingency analysis, SCOPF, planning studies with tens of thousands of solves. <strong>Where it fails:</strong> networks with a low X/R ratio (distribution, or heavily resistive cables), where the decoupling assumption collapses. It also converges linearly, not quadratically, and needs a polar-Newton start for the hardest cases.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">3</span>Gauss–Seidel <span class="badge badge-ok ms-2">legacy / smoothing</span></h3>
+        <p class="small mb-2">Rearrange the bus equation for the voltage at bus <em>i</em> in terms of its neighbours' voltages, then sweep through the buses updating each in turn using the latest values. Each sweep is one pass; convergence is linear, so the number of iterations scales with the network size and can be hundreds or thousands for a large system.</p>
+        <p class="small mb-0"><strong>Where it survives:</strong> as a robust smoother in a multigrid or as a guaranteed-stable first step when Newton diverges. <strong>Where it dies:</strong> it is far too slow for production AC power flow, and it can converge to a low-voltage solution if started badly.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">4</span>DC approximation <span class="badge badge-ok ms-2">linear, one solve</span></h3>
+        <p class="small mb-2">Assume |V| = 1 per unit, angle differences small so sin θ ≈ θ, and resistance negligible. The equations collapse to <em>P = B' θ</em> — one linear system, no iteration, an exact solution in a single sparse solve. Losses and reactive power vanish by construction.</p>
+        <p class="small mb-0"><strong>Where it wins:</strong> market clearing, where speed and a global optimum matter more than accuracy. <strong>Where it is wrong:</strong> anything involving voltage, reactive power, losses or stressed conditions. A DC answer on a network near its voltage limit is not approximately right; it is qualitatively wrong.</p>
+      </div>
+
+      <div class="w-card mb-3">
+        <h3><span class="algo-n">5</span>Backward–forward sweep, continuation and homotopy <span class="badge badge-ok ms-2">special cases</span></h3>
+        <p class="small mb-2"><strong>Backward–forward sweep</strong> exploits radial topology: push currents back to the source, propagate voltages forward, repeat. It is exact for distribution networks, needs no Jacobian, and is the standard for LV and MV feeders where Newton struggles with the high R/X ratio.</p>
+        <p class="small mb-0"><strong>Continuation (homotopy)</strong> solves the power flow with a load-scaling factor λ that starts at zero and increases in steps, tracking the solution along the P–V curve. It finds the maximum loadability point, identifies the nose, and can pass bends that Newton cannot — at the cost of many more solves. <strong>It also shows the truth that a single Newton solve hides: past the nose there is no solution, and the network cannot serve the load.</strong></p>
+      </div>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Method</th><th style="width: 14%;">Convergence</th><th style="width: 14%;">Cost per iteration</th><th style="width: 16%;">Typical iterations</th><th style="width: 34%;">Use it when</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success"><td><strong>Newton–Raphson</strong></td><td>Quadratic</td><td>High (full Jacobian)</td><td>3–6</td><td>You need the answer, and the network is healthy or the case is warm-started.</td></tr>
+            <tr class="table-success"><td><strong>Fast-decoupled</strong></td><td>Linear</td><td>Low (two triangular solves)</td><td>10–30</td><td>You need millions of answers — contingency analysis, SCOPF, planning.</td></tr>
+            <tr><td><strong>Gauss–Seidel</strong></td><td>Linear, slow</td><td>Very low</td><td>100s–1000s</td><td>As a smoother, or a safe opening move before Newton.</td></tr>
+            <tr><td><strong>DC</strong></td><td>Exact in one solve</td><td>One sparse LU</td><td>1</td><td>Angles and active-power flows are all you need.</td></tr>
+            <tr><td><strong>Backward–forward</strong></td><td>Linear</td><td>Very low</td><td>10–50</td><td>The network is radial and the R/X ratio is high.</td></tr>
+            <tr><td><strong>Continuation</strong></td><td>Robust to the nose</td><td>High (many solves)</td><td>50–500 steps</td><td>You are mapping loadability or voltage collapse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+<section id="newton" class="w-section">
+      <h2>Inside Newton–Raphson</h2>
+      <p>The method is a Taylor expansion used as a map. Take the mismatch equations and expand them around the current guess <em>x</em>:</p>
+      <div class="formula mb-3">f(x + Δx)  ≈  f(x) + J(x) Δx   =  0        →        J(x) Δx  =  −f(x)
+
+J  =  ∂f/∂x  =  [ ∂P/∂θ   ∂P/∂|V| ]      ← the power-flow Jacobian
+                [ ∂Q/∂θ   ∂Q/∂|V| ]
+
+Solve for Δx, update x ← x + Δx, recompute f, repeat until ‖f‖∞ < ε  (typically 10⁻⁸ pu).</div>
+      <p>Four things about that Jacobian are worth understanding, because they explain why power-flow software looks the way it does.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It is block-structured</h3>
+            <p class="small mb-0">Four sub-matrices: <strong>H = ∂P/∂θ</strong> and <strong>N = ∂P/∂|V|</strong> on the top, <strong>M = ∂Q/∂θ</strong> and <strong>L = ∂Q/∂|V|</strong> on the bottom. In a normal transmission network H and L dominate and N and M are small — the observation the fast-decoupled method exploits by simply setting N and M to zero.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It is very sparse</h3>
+            <p class="small mb-0">A bus's equations touch only that bus and its immediate neighbours, so the Jacobian has roughly 4–10 non-zeros per row regardless of network size. A 10,000-bus case produces a 20,000 × 20,000 matrix with perhaps 100,000 non-zeros — 0.025% dense. Everything about performance comes from handling it sparsely.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It is factorised, not inverted</h3>
+            <p class="small mb-0">Nobody inverts a Jacobian. Each iteration does a sparse LU (or LDLᵀ) factorisation and two triangular solves. The fill-in created by the factorisation depends entirely on the <strong>ordering</strong> chosen — approximate minimum degree, nested dissection, or a graph-partitioning order. A good ordering can be the difference between 40 MB and 4 GB of memory on the same case.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It converges quadratically — locally</h3>
+            <p class="small mb-0">Near the solution the error squares: 10⁻¹ → 10⁻² → 10⁻⁴ → 10⁻⁸. Far from it, there is no guarantee at all. Practical implementations add step limiting (damping) to stop a wild first step, and switch to a cheaper method for the first few iterations if the flat start is poor.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The reason Newton is the standard is not that it always works — it is that when it works, it works <em>decisively</em>. Four iterations to 10⁻¹⁰ on a 5,000-bus network is the difference between a study that runs overnight and a study that runs while you wait. The reason it fails is equally decisive: it is a local method on a problem that can have no solution, and when there is no solution it does not return "infeasible", it returns garbage or nothing.
+      </div>
+    </section>
+
+    <section id="demo" class="w-section">
+      <h2>Newton vs Gauss–Seidel, worked</h2>
+      <p>One line, one load, two methods. The slack bus is held at 1.0 pu; the receiving end has a constant-power load. Both methods solve exactly the same equations — the only difference is how fast they get there, and how gracefully they give up.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="calc-label">Line R <span class="calc-unit">Ω</span></div>
+                <input type="number" class="form-control form-control-sm" id="aR" min="0.1" max="200" step="0.5" value="2">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Line X <span class="calc-unit">Ω</span></div>
+                <input type="number" class="form-control form-control-sm" id="aX" min="0.1" max="500" step="1" value="20">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Base voltage <span class="calc-unit">kV</span></div>
+                <input type="number" class="form-control form-control-sm" id="aKv" min="11" max="765" step="1" value="132">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Load P <span class="calc-unit">MW</span></div>
+                <input type="number" class="form-control form-control-sm" id="aP" min="0" max="2000" step="5" value="80">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Load Q <span class="calc-unit">MVAr</span></div>
+                <input type="number" class="form-control form-control-sm" id="aQ" min="-500" max="500" step="5" value="30">
+              </div>
+              <div class="col-6 d-flex align-items-end">
+                <button type="button" class="btn btn-sm btn-outline-dark w-100" id="aReset">Reset</button>
+              </div>
+            </div>
+            <p class="small text-muted mb-0 mt-2">Base 100 MVA. Push P upward and watch which method breaks first.</p>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <div class="res-box res-v">
+                  <div class="rl">Receiving-end voltage</div>
+                  <div class="rv" id="aV">—</div>
+                  <div class="rn" id="aVkv">—</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-nr">
+                  <div class="rl">Newton–Raphson</div>
+                  <div class="rv" id="aNr">—</div>
+                  <div class="rn" id="aNrNote">—</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-gs">
+                  <div class="rl">Gauss–Seidel</div>
+                  <div class="rv" id="aGs">—</div>
+                  <div class="rn" id="aGsNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered iter-table mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 10%;">Iter</th>
+                    <th style="width: 22%;">Newton |V₂|</th>
+                    <th style="width: 22%;">Newton mismatch</th>
+                    <th style="width: 22%;">GS |V₂|</th>
+                    <th style="width: 24%;">GS step change</th>
+                  </tr>
+                </thead>
+                <tbody id="aIter"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small text-muted mb-3" id="aFoot">—</p>
+      <p>What you are watching is the defining difference between the two methods. Newton takes the <em>derivative</em> of the mismatch and jumps to where the linearised system says the answer is — so its error falls by an order of magnitude per iteration. Gauss–Seidel takes a fixed-point step: it substitutes the current voltage into the load equation and rectifies, so its error falls by a roughly constant <em>factor</em> per sweep. On a two-bus network the difference is a handful of iterations; on a 3,000-bus one it is the difference between six iterations and four hundred.</p>
+      <p class="mb-0">And then push the load up. Past the maximum transferable power there is no solution at all — the P–V nose. Both methods fail, but they fail differently: Newton oscillates and then blows up, while Gauss–Seidel simply stops making progress. Neither reports "infeasible", which is why a converged/diverged flag in a study report deserves to be read, not skimmed.</p>
+    </section>
+
+    <section id="opt" class="w-section">
+      <h2>From power flow to optimisation</h2>
+      <p>The step from solving a network to optimising it is smaller than it looks, and it explains why the same machinery keeps appearing.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Power flow is a KKT block</h3>
+            <p class="small mb-0">An interior-point OPF does not solve a power flow inside a loop. It builds one large system of optimality conditions in which the power-balance equations are equality constraints, and the Jacobian you met above sits in it as a block. That is why a case that is hard to solve as a power flow is hard to solve as an OPF: you are factorising a matrix that contains the same near-singularity.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Branch-flow variables make it convex</h3>
+            <p class="small mb-0">Rewrite the equations in terms of squared voltage magnitude and squared current magnitude — <em>v</em> and <em>ℓ</em> — and the messy nonlinearity becomes a single quadratic equality: ℓ ≥ (P² + Q²)/v. Relax that to an inequality and it becomes a second-order cone. Every remaining constraint is linear, so the whole problem becomes an SOCP: solvable globally, fast, with a certificate.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Why exactness depends on topology</h3>
+            <p class="small mb-0">On a radial feeder the relaxation is exact under mild conditions — the cone constraint binds, the solution is physical, and you have the true global optimum. On a meshed transmission network there are loops, the relaxation is generally <em>not</em> exact, and the answer is a lower bound. This is the single most important practical fact about convex OPF.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>The SDP route and its cost</h3>
+            <p class="small mb-0">The alternative relaxation lifts the problem into a matrix <em>W = VVᴴ</em>, which is positive semidefinite — turning the problem into an SDP. It gives the tightest known bound, but the matrix grows as the square of the bus count, so it is confined to small and medium systems. Useful as a benchmark to say how far a Newton solution is from optimal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fix-box mb-0">
+        A practical consequence: if a network is radial, you can optimise it globally, quickly and with a guarantee — which is why distributed-energy-resource optimisation on distribution feeders has advanced so much faster than transmission OPF. Transmission remains a local-optimum problem, and no amount of solver engineering changes that.
+      </div>
+    </section>
+
+    <section id="failure" class="w-section">
+      <h2>How it fails</h2>
+      <p>Six failure modes you will meet in practice, and what each one actually means.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 24%;">Symptom</th><th style="width: 38%;">What is really happening</th><th style="width: 38%;">What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Divergence from a flat start</strong></td>
+              <td>The case is too stressed for Newton's basin of attraction, or there is a data error — a missing generation, an isolated island, a zero impedance branch.</td>
+              <td>Try fast-decoupled or a few Gauss–Seidel sweeps first, or start from a nearby solved case. If it still diverges, check the topology before touching the algorithm.</td>
+            </tr>
+            <tr>
+              <td><strong>Converges to a low-voltage solution</strong></td>
+              <td>The equations have more than one solution, and the iteration found the wrong one — typically 0.6–0.7 pu at the load buses with huge reactive flows.</td>
+              <td>Restart from a flat or a high-voltage start, or use continuation to track the true branch. Never accept a solution without checking that voltages are physically plausible.</td>
+            </tr>
+            <tr>
+              <td><strong>Oscillation between two states</strong></td>
+              <td>A generator is hitting its reactive limit, being converted to a PQ bus, then recovering — the PV/PQ switching is chattering at the boundary.</td>
+              <td>Fix the limit, solve without switching during the outer loop, and apply the limit only after convergence. Standard practice, frequently missed in home-made code.</td>
+            </tr>
+            <tr>
+              <td><strong>Slow, creeping convergence</strong></td>
+              <td>Ill-conditioning: a very high R/X branch, a near-zero impedance, or a badly scaled per-unit system.</td>
+              <td>Re-scale, remove the zero-impedance branch by merging the buses, and use a solver with scaling and equilibration.</td>
+            </tr>
+            <tr>
+              <td><strong>Converges, but flows violate limits</strong></td>
+              <td>Nothing is wrong with the solver — a power flow has no limit enforcement. It solves the equations you gave it.</td>
+              <td>That is an OPF or a dispatch problem, not a power-flow problem. Do not expect a power flow to tell you a network is overloaded by failing to converge.</td>
+            </tr>
+            <tr>
+              <td><strong>No solution exists</strong></td>
+              <td>The load exceeds the maximum transferable power. The P–V nose has been passed.</td>
+              <td>That is a real answer, not a numerical failure. Continuation will show you where the nose is; the fix is reactive support, voltage control or less load on that path.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box mb-0">
+        A habit worth forming: when a study says a connection cannot be accommodated, check the convergence report before accepting the conclusion. A case that ran out of iterations at 0.4 pu is not evidence that the network cannot take the generation — it is evidence that the case was ill-posed. The two get confused constantly, and the confusion is expensive in both directions.
+      </div>
+    </section>
+
+    <section id="tools" class="w-section">
+      <h2>What the software actually runs</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Tool</th><th style="width: 26%;">Methods</th><th style="width: 52%;">Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MATPOWER / PYPOWER</strong></td>
+              <td>Newton, fast-decoupled XB/BX, Gauss–Seidel, DC; OPF via MIPS or IPOPT</td>
+              <td>The reference open-source implementation and the standard teaching tool. Clear, readable, and a good way to see exactly what the Jacobian looks like.</td>
+            </tr>
+            <tr>
+              <td><strong>PowerModels.jl</strong></td>
+              <td>AC and DC OPF, SOCP and SDP relaxations, via JuMP and IPOPT/Mosek</td>
+              <td>The research standard for OPF formulations. If you want to compare a relaxation against a local solution on the same case, this is the tool.</td>
+            </tr>
+            <tr>
+              <td><strong>pandapower</strong></td>
+              <td>Newton–Raphson, backward–forward sweep, and OPF</td>
+              <td>Distribution-oriented, handles unbalanced and three-phase cases, and reads common network formats.</td>
+            </tr>
+            <tr>
+              <td><strong>PSS®E, PowerFactory, ETAP, IPSA</strong></td>
+              <td>Full Newton, decoupled, continuation, plus proprietary solvers</td>
+              <td>What utilities and consultants actually use for studies and for operational planning. Their convergence reports and their handling of limit switching are where the engineering lives.</td>
+            </tr>
+            <tr>
+              <td><strong>Sparse linear algebra</strong></td>
+              <td>KLU, UMFPACK, MUMPS, SuperLU, CHOLMOD</td>
+              <td>The hidden 80% of performance. The ordering (AMD, COLAMD, nested dissection) and the pivot strategy matter more than the outer algorithm on large cases.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        If you are learning this, the fastest route is MATPOWER: run <code>rundcpf</code>, <code>runpf</code> with 'NR' and with 'GS', and print the iteration counts on the same case. The difference between four iterations and a hundred is more convincing than any description.
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>In South African practice</h2>
+      <p>The method matters here for a specific reason: the country is being asked to absorb a very large amount of inverter-based generation into a network whose voltage and reactive-power behaviour was never designed for it, and every one of those decisions passes through a converged AC case.</p>
+      <ul>
+        <li><strong>Connection studies.</strong> Whether a new wind or solar farm can connect at a given point is answered by an AC power flow with the plant at full output and the network at minimum demand — precisely the stressed, high-voltage case where Newton is least comfortable and where reactive limits bind hardest. A study that reports "cannot accommodate" is only meaningful if the case converged and the reactive limits were correctly represented.</li>
+        <li><strong>Curtailment and constraint analysis.</strong> The Cape constraint is a transfer limit, and transfer limits are voltage and thermal limits in an AC model. A DC study will happily show the line is not overloaded while the AC case shows voltages collapsing — the difference between the two is the whole argument.</li>
+        <li><strong>Series and shunt compensation decisions.</strong> Where to put a capacitor or a reactor, and how much, is a question about the shape of the P–V curve. Continuation methods answer it directly; a single power flow at one operating point does not.</li>
+        <li><strong>Inverter-based resource behaviour.</strong> Grid-following inverters control current, not voltage, and their fault-current contribution is limited. Modelling that properly changes the reactive behaviour of the whole network near the plant, which changes whether the case converges at all.</li>
+        <li><strong>The market's network model.</strong> SAWEM's constrained schedule needs a network model that is validated against a converged AC case. If the model used for clearing is the DC one and nobody runs the AC check, the market can produce a dispatch that the system operator cannot implement.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        The one-line summary for a South African reader: the AC solving method is where a connection study stops being a spreadsheet and becomes a physical statement. The voltage answer, the reactive margin and the convergence flag are the three things to look at — in that order — before believing any conclusion about what the grid can absorb.
+      </div>
+    </section>
+
+    <p class="src-note mb-0">Technical basis: the standard power-flow literature (Tinney & Hart 1967; Stott & Alsac 1974 on fast decoupled; Dommel & Tinney 1968 on OPF), Newton-method convergence theory (Nocedal & Wright), the branch-flow convex relaxation (Farivar & Low 2013) and the SDP relaxation (Bai et al. 2008; Lavaei & Low 2012), and the continuation literature (Seydel; Ajjarapu & Christy). The worked example on this page is a two-bus constant-power load solved by Newton–Raphson (numerical Jacobian) and Gauss–Seidel in the browser; it is deliberately simple and is not a substitute for a full AC solver. Tool references are descriptive, not recommendations.</p>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="opf.html" class="btn btn-outline-success btn-sm">OPF and solution algorithms</a>
+      <a href="pricing-formulation.html" class="btn btn-outline-success btn-sm">Pricing formulation</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var SBASE = 100;   // MVA
+      var TOL_NR = 1e-10;
+      var TOL_GS = 1e-8;
+      var MAX_NR = 40;
+      var MAX_GS = 400;
+
+      // complex helpers on {re, im}
+      function add(a, b) { return { re: a.re + b.re, im: a.im + b.im }; }
+      function sub(a, b) { return { re: a.re - b.re, im: a.im - b.im }; }
+      function mul(a, b) { return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }; }
+      function div(a, b) {
+        var d = b.re * b.re + b.im * b.im;
+        if (d === 0) return { re: 0, im: 0 };
+        return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d };
+      }
+      function conj(a) { return { re: a.re, im: -a.im }; }
+      function abs(a) { return Math.sqrt(a.re * a.re + a.im * a.im); }
+
+      // power injected into bus 2 through the line, given V2 and V1 = 1∠0
+      function sInj(v2, z) {
+        var i12 = div(sub({ re: 1, im: 0 }, v2), z);
+        return mul(v2, conj(i12));
+      }
+
+      function mismatch(v2, z, spec) {
+        var s = sInj(v2, z);
+        return { re: spec.re - s.re, im: spec.im - s.im };
+      }
+
+      function newton(z, spec) {
+        var v = { re: 1, im: 0 };
+        var steps = [];
+        for (var k = 0; k < MAX_NR; k++) {
+          var f = mismatch(v, z, spec);
+          var err = Math.max(Math.abs(f.re), Math.abs(f.im));
+          steps.push({ vabs: abs(v), err: err });
+          if (err < TOL_NR) return { converged: true, v: v, steps: steps };
+
+          // numerical 2x2 Jacobian of f w.r.t. (re, im)
+          var h = 1e-7;
+          var fRe = mismatch({ re: v.re + h, im: v.im }, z, spec);
+          var fIm = mismatch({ re: v.re, im: v.im + h }, z, spec);
+          var j11 = (fRe.re - f.re) / h, j21 = (fRe.im - f.im) / h;
+          var j12 = (fIm.re - f.re) / h, j22 = (fIm.im - f.im) / h;
+
+          var det = j11 * j22 - j12 * j21;
+          if (!isFinite(det) || Math.abs(det) < 1e-14) return { converged: false, v: v, steps: steps };
+
+          // solve J dx = -f
+          var dxRe = (-f.re * j22 + f.im * j12) / det;
+          var dxIm = (-f.im * j11 + f.re * j21) / det;
+
+          // step limiting keeps the demo stable when it is being pushed too far
+          var mag = Math.sqrt(dxRe * dxRe + dxIm * dxIm);
+          var cap = 0.5;
+          if (mag > cap) { dxRe *= cap / mag; dxIm *= cap / mag; }
+
+          v = { re: v.re + dxRe, im: v.im + dxIm };
+          if (!isFinite(v.re) || !isFinite(v.im) || abs(v) > 50) {
+            return { converged: false, v: v, steps: steps };
+          }
+        }
+        return { converged: false, v: v, steps: steps };
+      }
+
+      function gaussSeidel(z, spec) {
+        var v = { re: 1, im: 0 };
+        var steps = [];
+        for (var k = 0; k < MAX_GS; k++) {
+          var i2 = conj(div(spec, v));      // current drawn by the load
+          var vNew = sub({ re: 1, im: 0 }, mul(z, i2));
+          var change = abs(sub(vNew, v));
+          steps.push({ vabs: abs(vNew), err: change });
+          if (!isFinite(vNew.re) || !isFinite(vNew.im) || abs(vNew) > 50) {
+            return { converged: false, v: vNew, steps: steps };
+          }
+          v = vNew;
+          if (change < TOL_GS) return { converged: true, v: v, steps: steps };
+        }
+        return { converged: false, v: v, steps: steps };
+      }
+
+      function num(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var x = parseFloat(el.value);
+        return isFinite(x) ? x : fallback;
+      }
+
+      function fmt(x, dp) { return x.toFixed(dp); }
+
+      function update() {
+        var R = num('aR', 2);
+        var X = num('aX', 20);
+        var kV = num('aKv', 132);
+        var P = num('aP', 80);
+        var Q = num('aQ', 30);
+
+        var zbase = (kV * kV) / SBASE;
+        var z = { re: R / zbase, im: X / zbase };
+        var spec = { re: -P / SBASE, im: -Q / SBASE };   // injection = negative of load
+
+        var nr = newton(z, spec);
+        var gs = gaussSeidel(z, spec);
+
+        var vAbs = nr.converged ? abs(nr.v) : (gs.converged ? abs(gs.v) : abs(nr.v));
+        var vKv = vAbs * kV;
+        var angleDeg = (Math.atan2((nr.converged ? nr.v : gs.v).im, (nr.converged ? nr.v : gs.v).re) * 180 / Math.PI);
+
+        document.getElementById('aV').textContent = fmt(vAbs, 4) + ' pu';
+        document.getElementById('aVkv').textContent = fmt(vKv, 1) + ' kV · ' + fmt(angleDeg, 2) + '°';
+
+        var nrBox = document.getElementById('aNr');
+        var nrNote = document.getElementById('aNrNote');
+        nrBox.textContent = nr.converged ? String(nr.steps.length) + ' iters' : 'diverged';
+        nrBox.style.color = nr.converged ? '#002395' : '#b71c1c';
+        nrNote.textContent = nr.converged
+          ? 'to ' + nr.steps[nr.steps.length - 1].err.toExponential(1) + ' pu mismatch'
+          : 'no solution found from a flat start';
+
+        var gsBox = document.getElementById('aGs');
+        var gsNote = document.getElementById('aGsNote');
+        gsBox.textContent = gs.converged ? String(gs.steps.length) + ' iters' : 'did not converge';
+        gsBox.style.color = gs.converged ? '#00838f' : '#b71c1c';
+        if (gs.converged) {
+          var ratio = nr.converged && nr.steps.length > 0
+            ? (gs.steps.length / nr.steps.length)
+            : null;
+          gsNote.textContent = 'to ' + gs.steps[gs.steps.length - 1].err.toExponential(1) + ' pu step'
+            + (ratio ? ' — ' + fmt(ratio, 0) + '× Newton' : '');
+        } else {
+          gsNote.textContent = 'stalled or oscillating before tolerance';
+        }
+
+        // iteration table, first 12 rows
+        var rows = '';
+        var n = Math.min(12, Math.max(nr.steps.length, gs.steps.length));
+        for (var i = 0; i < n; i++) {
+          var nrS = nr.steps[i];
+          var gsS = gs.steps[i];
+          var nrErr = '—';
+          if (nrS) {
+            nrErr = i === 0 ? 'start' : nrS.err.toExponential(1);
+          }
+          rows += '<tr>'
+            + '<td>' + (i + 1) + '</td>'
+            + '<td>' + (nrS ? fmt(nrS.vabs, 5) : '—') + '</td>'
+            + '<td>' + nrErr + '</td>'
+            + '<td>' + (gsS ? fmt(gsS.vabs, 5) : '—') + '</td>'
+            + '<td>' + (gsS ? (i === 0 ? 'start' : gsS.err.toExponential(1)) : '—') + '</td>'
+            + '</tr>';
+        }
+        document.getElementById('aIter').innerHTML = rows;
+
+        var foot = document.getElementById('aFoot');
+        if (!nr.converged && !gs.converged) {
+          foot.textContent = 'Neither method found a solution. The load (' + P + ' MW) is beyond the maximum this line can transfer at ' + kV + ' kV — the P–V nose has been passed, and no operating point exists. That is a physical result, not a numerical one.';
+        } else if (nr.converged && !gs.converged) {
+          foot.textContent = 'Newton converged in ' + nr.steps.length + ' iterations; Gauss–Seidel failed within ' + MAX_GS + ' sweeps. At this loading the fixed-point iteration no longer contracts even though a solution exists — the classic reason production tools use Newton.';
+        } else if (nr.converged) {
+          foot.textContent = 'Both methods found the same voltage — ' + fmt(vAbs, 4) + ' pu — but Newton needed ' + nr.steps.length + ' iterations to Gauss–Seidel\u2019s ' + gs.steps.length + '. Same equations, same answer, very different cost.';
+        } else {
+          foot.textContent = 'Gauss–Seidel converged but Newton did not from a flat start — unusual, and a sign the case is near the edge of the solvable region.';
+        }
+      }
+
+      ['aR', 'aX', 'aKv', 'aP', 'aQ'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', update);
+      });
+
+      var reset = document.getElementById('aReset');
+      if (reset) {
+        reset.addEventListener('click', function () {
+          var d = { aR: 2, aX: 20, aKv: 132, aP: 80, aQ: 30 };
+          Object.keys(d).forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.value = d[k];
+          });
+          update();
+        });
+      }
+
+      update();
+    })();
+  </script>
+</body>
+</html>

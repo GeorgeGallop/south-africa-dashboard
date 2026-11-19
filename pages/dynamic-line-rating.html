@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Line Rating • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 24%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .fix-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .warn-box {
+      background: #fdecea;
+      border-left: 4px solid #c62828;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.22rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-static { border-left: 8px solid #9aa5b1; }
+    .res-dynamic { border-left: 8px solid #00b3b8; }
+    .res-uplift { border-left: 8px solid #43a047; }
+    .chart-wrap { border: 2px solid #212529; border-radius: 10px; background: #fff; padding: 0.5rem; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .legend { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #495057; }
+    .legend i { display: inline-block; width: 14px; height: 9px; border: 2px solid #212529; margin-right: 4px; vertical-align: middle; }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="curtailment.html" class="btn btn-light btn-sm">Curtailment</a>
+        <a href="wheeling.html" class="btn btn-light btn-sm">Wheeling</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Dynamic Line Rating</p>
+    <h1 class="display-6 fw-bold text-sa-green">Dynamic Line Rating</h1>
+    <p class="lead">Every overhead line has a rating — the current it can carry before the conductor gets too hot and sags into a tree, a roof or a truck. That number is usually fixed years in advance at a pessimistic weather assumption. Dynamic line rating replaces the assumption with measurement: what the conductor can carry <em>right now</em>, span by span, hour by hour.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">Proven technology</span>
+      <span class="status-badge status-consolidation ms-1">Grid-enhancing technology</span>
+      <span class="status-badge status-watch ms-1">Not in SA planning assumptions</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>22 October 2026</td></tr>
+        <tr><th>What it is</th><td>A system that measures the conditions around a conductor — wind speed and direction, ambient temperature, solar radiation, conductor temperature or sag or tension — and computes the maximum current the line can carry without breaching its thermal or clearance limit in the next dispatch interval and for the day ahead. It is a rating method, not a new wire: the copper is unchanged, but its usable capacity is derived from physics rather than a conservative fixed assumption.</td></tr>
+        <tr><th>One per line?</th><td>No. A <strong>rating</strong> is produced per circuit (and technically per span, with the circuit rating being the lowest span). A <strong>measurement</strong> is made at a small number of instrumented "critical spans" — typically 3–10 per 100 km, chosen for the lowest clearance or worst exposure — and the rest of the line is computed from the same weather with a thermal model. A separate, cheaper tier uses no line sensors at all: weather stations or forecasts plus the line model rate the whole corridor.</td></tr>
+        <tr><th>What it gives you</th><td>A live ampacity (A or MVA) per circuit, the governing span and its limiting element (conductor temperature, sag clearance or termination), conductor temperature, sag, wind and ambient conditions, a utilisation figure, the headroom against the static rating, and — the part operators actually use — a forecast rating for the next 1–48 hours.</td></tr>
+        <tr><th>Typical benefit</th><td>Published deployments report 10–30% average capacity uplift over the static rating, and 40–60% in windy conditions. The uplift is not constant: a hot, still, cloudless afternoon can rate <em>below</em> the static number, which is why a DLR system must be operated on a forecast and a minimum, not on the instantaneous best case.</td></tr>
+        <tr><th>Cost</th><td>Hardware, installation, communications and software for a corridor, plus the integration work in the control room. Industry case studies typically put the cost in the low single-digit percentage of reconductoring or rebuilding the same corridor, with payback measured in months to a few years where the constraint genuinely binds — but the economics collapse if the line is not the binding element, because a substation, transformer or short-circuit level will set the limit instead.</td></tr>
+        <tr><th>Where it fits in South Africa</th><td>The Cape corridors where wind and solar sit behind a 4% congestion-curtailment cap, and the Northern Cape solar belt feeding north. DLR is not currently part of NERSA-approved connection-capacity assumptions or the TDP planning cases, so any benefit today is operational — relieving congestion and reducing constrained-off payments — rather than an increase in contracted connection capacity.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="transmission-system-basics.html">Transmission system basics</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="ntcsa.html">NTCSA</a> ·
+          <a href="TDP2025.html">TDP 2025</a> ·
+          <a href="itipp.html">ITIPP</a> ·
+          <a href="sawem-smp.html">SMP</a> ·
+          <a href="take-or-pay.html">Take or Pay vs As Produced</a> ·
+          <a href="lcot.html">LCOT (World Bank)</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#what">What a line rating actually is</a> ·
+        <a href="#static">Why the static number is so conservative</a> ·
+        <a href="#physics">The physics in one equation</a> ·
+        <a href="#oneperline">One per line? Spans, circuits and tiers</a> ·
+        <a href="#hardware">How it goes onto a line</a> ·
+        <a href="#info">What information it produces</a> ·
+        <a href="#calc">What it is worth — a worked model</a> ·
+        <a href="#economics">Cost, benefit and when it pays</a> ·
+        <a href="#limits">What it cannot do</a> ·
+        <a href="#sa">What it would mean for South Africa</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="what" class="w-section">
+      <h2>What a line rating actually is</h2>
+      <p>A bare overhead conductor has no insulation. Its capacity is set by heat: current through the aluminium and steel generates heat, the sun adds more, and wind and radiation take it away. If the conductor gets too hot, three things happen in order — the aluminium anneals and loses tensile strength permanently, the conductor elongates and sags, and the sag eats the statutory clearance to whatever is underneath.</p>
+      <p>So a "rating" is really a chain of limits, and the lowest one governs:</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Limit 1</div>
+            <div class="lv">Conductor temperature</div>
+            <p>Typically 80 °C continuous for standard ACSR, higher for annealed or gap-type conductors. Above the design temperature the aluminium starts to lose strength irreversibly, so this is a lifetime limit, not a today limit.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Limit 2</div>
+            <div class="lv">Sag and clearance</div>
+            <p>Usually the binding limit in practice. A span that sags an extra metre at 80 °C may already be inside its statutory clearance at 60 °C, and the rating is set by that one span, not by the average of the line.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">Limit 3</div>
+            <div class="lv">Equipment and stability</div>
+            <p>Terminations, jumpers, current transformers, switches and series equipment have their own ratings, and voltage or transient-stability limits can bite before thermal ones on long lines. DLR fixes none of these.</p>
+          </div>
+        </div>
+      </div>
+      <p>There are four kinds of rating in use, and it is worth keeping them apart because the words get used loosely:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Rating type</th><th style="width: 46%;">How the number is produced</th><th style="width: 34%;">What you get</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Static</strong></td>
+              <td>One calculation per season or per year against a pessimistic weather case: high ambient, low wind, full sun.</td>
+              <td>A conservative constant. Safe, simple, and wrong most of the time in the operator's favour.</td>
+            </tr>
+            <tr>
+              <td><strong>Seasonal / cyclic</strong></td>
+              <td>Different constants for summer and winter, or a rating that allows a short overload after a period at lower load (cyclic rating).</td>
+              <td>A better fit to the weather, still not a measurement.</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Dynamic (DLR)</strong></td>
+              <td>Measured or modelled weather, conductor temperature, sag or tension, evaluated every few minutes.</td>
+              <td>A live rating, plus a forecast rating used for day-ahead scheduling.</td>
+            </tr>
+            <tr>
+              <td><strong>Probabilistic</strong></td>
+              <td>The same data, but expressed as a distribution — a rating that is exceeded 99% or 95% of the time.</td>
+              <td>The form in which DLR is actually usable for firm capacity and for a market schedule.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        The single most important idea on this page: a static rating is not "the capacity of the line". It is a promise that the line can carry that much in weather that almost never happens. Everything DLR does is recover the difference between that promise and the physics.
+      </div>
+    </section>
+
+    <section id="static" class="w-section">
+      <h2>Why the static number is so conservative</h2>
+      <p>A typical static rating assumes an ambient temperature around 35–40 °C, a wind speed of 0.6–1.0 m/s blowing perpendicular to the conductor, full solar radiation of about 1,000 W/m², and a maximum conductor temperature of 75–80 °C. Take those together and a 400 kV line built with twin "Drake" ACSR might be rated around 1,000 A per conductor per circuit — a number printed on a drawing that nobody has revisited since commissioning.</p>
+      <p>Now compare that with what the line actually experiences. Wind along a corridor is often 3–6 m/s, not 0.6. The wind is rarely perpendicular, which costs some of the benefit but rarely all of it. Ambient temperature in the Highveld is 20 °C for most of the year and the Cape coast is cooler still. And solar radiation only reaches 1,000 W/m² on a clear midday — the rest of the day it is a fraction of that. Even at night the conductor is being cooled by radiation to a cold sky, which the static calculation ignores entirely.</p>
+      <p>The result is a rating that is usually comfortable, occasionally generous and very occasionally optimistic — and, crucially, a rating that was set for a span in a sheltered valley with a farmhouse underneath, applied to a whole circuit through open veld and up a ridge.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Why nobody just relaxes it</h3>
+            <p class="small mb-0">Because the limit is a clearance to something physical — a road, a roof, a treeline, a pipeline — and because the consequences of a flashover or a conductor touching ground are not recoverable by an apology. A static rating is a blunt instrument that is defensible in a hearing. A dynamic rating is only defensible if the measurement, the model and the forecast are all documented, validated against the sag survey, and audited.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Where the slack actually sits</h3>
+            <p class="small mb-0">Most of it is in wind. Convective cooling scales roughly with the square root of wind speed in the low-wind regime, so moving from 0.6 m/s to 4 m/s adds several times more cooling. The second largest chunk is ambient temperature. Solar gain matters, but it is a smaller term than most people assume. That ordering is why DLR delivers most of its value on windy corridors — and why it can deliver nothing at all on a still, hot, inland afternoon.</p>
+          </div>
+        </div>
+      </div>
+      <div class="warn-box mb-0">
+        A trap worth naming: on a hot, still day the true rating can be <em>lower</em> than the static number, because the static number assumed 0.6 m/s of perpendicular wind that is not there. A DLR system operated as "always take the maximum" would therefore be less safe than the static rating it replaced. Operationally you run on a minimum over a window, a forecast with a confidence level, and a fallback to static when the data is stale.
+      </div>
+    </section>
+
+    <section id="physics" class="w-section">
+      <h2>The physics in one equation</h2>
+      <p>Everything in DLR is a heat balance on a cylinder in the wind. In steady state, the heat going in equals the heat going out:</p>
+      <div class="formula mb-3">Heat in          =  Heat out
+I² · R(Tc)  +  q_s   =   q_c  +  q_r  +  (heat stored, if the conductor is heating or cooling)
+
+I        current through the conductor
+R(Tc)    AC resistance at conductor temperature  (rises with temperature)
+q_s      solar heat gain per metre              (absorptivity × diameter × irradiance)
+q_c      convective cooling per metre           (wind speed and angle, air properties, diameter)
+q_r      radiative cooling per metre            (emissivity × Stefan-Boltzmann, Tc vs ambient)
+
+Solve for I at the limiting Tc  →  the rating.</div>
+      <p>There is nothing exotic in the equation. What makes it difficult is that three of its four inputs are weather, and weather at a specific span is not known — it is estimated, measured, or forecast. The standards exist to pin down the correlations and the assumptions, so that two engineers calculating the same line get the same numbers.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Input</th><th style="width: 20%;">Static rating</th><th style="width: 26%;">DLR</th><th style="width: 28%;">Sensitivity of the rating</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wind speed</strong></td>
+              <td>0.6–1.0 m/s assumed</td>
+              <td>Measured at critical spans, or modelled from a nearby weather station or forecast</td>
+              <td>Dominant term. The single largest source of headroom, and the single largest source of error if the measurement is unrepresentative of the span.</td>
+            </tr>
+            <tr>
+              <td><strong>Wind angle</strong></td>
+              <td>Usually assumed perpendicular</td>
+              <td>Measured, or modelled with a corridor wind direction</td>
+              <td>Meaningful. Wind along the conductor cools less than wind across it, so assuming perpendicular wind is optimistic — one of the few places where the static assumption is not conservative.</td>
+            </tr>
+            <tr>
+              <td><strong>Ambient temperature</strong></td>
+              <td>35–40 °C assumed</td>
+              <td>Measured</td>
+              <td>Strong. A 10 °C reduction in ambient is worth roughly 5–8% of rating, because it both lowers the conductor temperature rise needed and increases radiative cooling.</td>
+            </tr>
+            <tr>
+              <td><strong>Solar irradiance</strong></td>
+              <td>~1,000 W/m² assumed</td>
+              <td>Measured, or modelled from clear-sky geometry and cloud cover</td>
+              <td>Moderate. A realistic midday value is 800–1,000 W/m² in the Northern Cape, near zero at night — which is where the free headroom sits.</td>
+            </tr>
+            <tr>
+              <td><strong>Conductor temperature</strong></td>
+              <td>Fixed limit (75–80 °C)</td>
+              <td>Measured directly, or calculated from load</td>
+              <td>Not a sensitivity but a constraint: the limit is set by annealing and by sag, and a DLR system that only computes temperature without a sag check has not proved clearance.</td>
+            </tr>
+            <tr>
+              <td><strong>Resistance and diameter</strong></td>
+              <td>From the conductor specification</td>
+              <td>Same — this is not a weather variable</td>
+              <td>Small, but a wrong conductor assumed at commissioning quietly biases every rating afterwards.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The standards that matter, and which a DLR vendor's software has to be implementing in some form:</p>
+      <ul>
+        <li><strong>IEEE 738</strong> — the standard for calculating the thermal rating of bare stranded conductors. The reference most English-speaking utilities test against.</li>
+        <li><strong>CIGRE TB 601</strong> — guide for thermal rating calculations of overhead lines, and the companion <strong>TB 299</strong> on selecting the weather parameters for those calculations.</li>
+        <li><strong>CIGRE TB 498</strong> — guide for application of dynamic line rating, which is the one to read for the operational, assurance and integration questions rather than the physics.</li>
+        <li><strong>IEC 61597</strong> — calculation of the thermal and mechanical behaviour of bare conductors.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        A useful way to hold the whole subject: the <em>model</em> is settled and standardised; the <em>weather</em> is the uncertainty; and the <em>clearance</em> is the liability. A DLR programme is really a programme for managing uncertainty about weather and liability about clearance — the arithmetic is the easy part.
+      </div>
+    </section>
+
+    <section id="oneperline" class="w-section">
+      <h2>One per line? Spans, circuits and tiers</h2>
+      <p>This is the question that decides the cost, so it is worth answering precisely.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The line</h3>
+            <p class="small mb-0">A line or circuit is the thing that gets a rating — the number an operator or a market schedule actually uses. One rating per circuit, per direction of flow if the circuit is operated asymmetrically, and one set of ratings for each rating horizon: real time, 1–4 hours ahead, day ahead.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The span</h3>
+            <p class="small mb-0">A 100 km line has 250–350 spans. The circuit rating is the <em>minimum</em> of the span ratings, so a single bad span — a sheltered dip, a low-clearance crossing, a ridge with different wind — can cap the whole circuit. Finding those spans is the first engineering task, and it is done from the sag survey and the terrain, not by buying sensors.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The sensor</h3>
+            <p class="small mb-0">You instrument a handful of spans, not all of them. Typical practice is 3–10 monitored spans per 100 km, clustered on the critical spans, with the rest of the line computed from the same weather and the same thermal model. More sensors buy confidence and redundancy, not proportionally more capacity.</p>
+          </div>
+        </div>
+      </div>
+      <p>That gives four deployment tiers, and most utilities start at the top and only descend when the corridor is genuinely binding:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 6%;">Tier</th><th style="width: 24%;">What you install</th><th style="width: 30%;">What the rating is based on</th><th style="width: 20%;">Accuracy</th><th style="width: 20%;">Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0</strong></td>
+              <td>Nothing on the line. Weather stations, numerical weather prediction, or existing met stations nearby.</td>
+              <td>A thermal model of the whole corridor driven by modelled weather.</td>
+              <td>Moderate. Good on average, weakest on the extreme day that actually matters.</td>
+              <td>Screening a network to find where real DLR would pay. Cheap, fast, and the right first step.</td>
+            </tr>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>One or two weather stations on towers along the corridor — anemometer, wind vane, thermometer, pyranometer.</td>
+              <td>Measured weather at representative points, model in between.</td>
+              <td>Good for the corridor, blind to span-level variation.</td>
+              <td>Long lines with homogeneous terrain; a low-cost step up from tier 0.</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>2</strong></td>
+              <td>Direct conductor monitoring on critical spans: clamp-on temperature or tension sensors, sag monitors, or a combination with a local weather station.</td>
+              <td>The conductor itself is telling you its temperature, tension or height.</td>
+              <td>High, and — importantly — auditable, because it measures the quantity the clearance limit depends on.</td>
+              <td>The standard commercial DLR product, and what most published deployments use.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Distributed sensing along the earth wire or an OPGW fibre: distributed temperature and strain sensing (DTS/DAS), or video/LiDAR monitoring on key towers.</td>
+              <td>Temperature or sag along the whole line, not just at instrumented points.</td>
+              <td>High and continuous along the route, where the fibre exists and is healthy.</td>
+              <td>New or refibred lines; corridors where span-by-span visibility justifies the cost.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix-box mb-0">
+        The practical answer to "is it one per line": the <strong>rating</strong> is one per circuit, the <strong>measurement</strong> is a handful per line, and the <strong>cost</strong> scales with the number of instrumented spans plus the software and integration — not with the length of the line in any simple way. A 30 km line with three critical spans and a 300 km line with eight do not differ in hardware cost by a factor of ten.
+      </div>
+    </section>
+
+    <section id="hardware" class="w-section">
+      <h2>How it goes onto a line</h2>
+      <p>Physically, a DLR deployment is a small number of devices on steel, one or two boxes in a substation, and a software layer in the control room. The devices fall into a few families.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Conductor-mounted monitors</h3>
+            <p class="small mb-0">A clamp that fits around the conductor with a helical or spiral fitting, carrying a temperature sensor, sometimes a current transformer to harvest power from the line itself, and a radio or cellular modem. It measures conductor temperature — or the tension in the span, or its inclination — and reports every few minutes. Installed live-line or during a planned outage; the fitting has to survive aeolian vibration and the same mechanical duty as a spacer.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Tension and sag monitors</h3>
+            <p class="small mb-0">Load cells at dead-end or suspension insulators measure the mechanical tension in a span, from which the sag and hence the clearance can be inferred — including the effect of ice, wind loading and creep. This is the most direct route to the quantity that actually limits the line, because it measures the consequence rather than the cause. Sag can also be watched optically: inclinometers on the conductor, cameras on towers with image processing, or ground LiDAR.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Weather stations on towers</h3>
+            <p class="small mb-0">A small mast on one or two towers with an anemometer, wind vane, screened thermometer and a pyranometer. Cheaper per point than conductor monitoring and useful for the model, but it measures the weather ten metres up a tower rather than the microclimate of the span that is actually limiting. Best used together with tier 2 rather than instead of it.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Distributed fibre sensing</h3>
+            <p class="small mb-0">Where an OPGW or earth wire with fibre exists, a distributed temperature and strain sensing interrogator at one end can read temperature or strain at metre intervals along tens of kilometres. No devices on the conductors at all, and continuous coverage — but it needs healthy fibre, spare strands and a route to the interrogator, and it measures the earth wire or the fibre's environment rather than the phase conductor directly.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="h5 fw-bold">The unglamorous parts that decide whether it works</h3>
+      <ul>
+        <li><strong>Power.</strong> Current-transformer harvesting works only when the line is loaded; solar plus battery works only if the panel is not shadowed and the battery survives the Cape winter. A sensor that dies silently is worse than no sensor.</li>
+        <li><strong>Communications.</strong> LTE coverage in the Karoo is patchy; satellite works but costs per device per month. The control-room system must know when a span has gone quiet and fall back to a safe rating rather than freezing the last value.</li>
+        <li><strong>Cyber and assurance.</strong> A rating now comes from an internet-connected device. It needs authentication, an audit trail, a validation against the sag survey, and a written operating procedure that NERSA and the insurer can accept.</li>
+        <li><strong>Integration.</strong> The rating has to reach the energy management system and the market model — not a dashboard nobody schedules from. That integration is usually a larger line item than the hardware.</li>
+        <li><strong>Vendors.</strong> The category is commercially mature: Ampacimon, LineVision, Lindsey and the larger OEMs all sell products in this space, alongside distributed-sensing specialists and utility-developed systems. The names matter less than the assurance package and the reference deployments on comparable terrain.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        The device on the conductor is the visible part and the smallest part of the programme. The work is the sag study that tells you which spans matter, the model validation that lets you defend a number, and the control-room integration that turns a measurement into a dispatch decision.
+      </div>
+    </section>
+<section id="info" class="w-section">
+      <h2>What information it produces</h2>
+      <p>A DLR system is not one number on a screen. It is a stream of measurements, a model, and a set of derived values at different time horizons. The table below is the practical content of a commercial deployment.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 24%;">Data</th><th style="width: 16%;">Resolution</th><th style="width: 34%;">What it tells you</th><th style="width: 26%;">Who uses it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Live ampacity</strong></td>
+              <td>1–5 minutes</td>
+              <td>The current the circuit can carry now, to the governing span and limiting element.</td>
+              <td>Control room; real-time dispatch and constraint management.</td>
+            </tr>
+            <tr>
+              <td><strong>Forecast rating</strong></td>
+              <td>Hourly, 1–48 h ahead</td>
+              <td>The rating expected in each future trading period, with a confidence band.</td>
+              <td>Day-ahead scheduling, unit commitment, market offers.</td>
+            </tr>
+            <tr>
+              <td><strong>Governing span</strong></td>
+              <td>Each calculation</td>
+              <td>Which span is setting the rating, and why — temperature, sag or a termination.</td>
+              <td>Engineering; where to survey, re-tension or raise a tower.</td>
+            </tr>
+            <tr>
+              <td><strong>Conductor temperature</strong></td>
+              <td>1–5 minutes, per instrumented span</td>
+              <td>Measured or calculated temperature against the anneal and sag limits.</td>
+              <td>Operations; condition and lifetime management.</td>
+            </tr>
+            <tr>
+              <td><strong>Sag / clearance</strong></td>
+              <td>Minutes, where measured</td>
+              <td>Height above ground at the monitored spans, and the margin to the statutory clearance.</td>
+              <td>Safety case, assurance, outage planning.</td>
+            </tr>
+            <tr>
+              <td><strong>Weather at the line</strong></td>
+              <td>1–10 minutes</td>
+              <td>Wind speed and direction, ambient temperature, solar irradiance, sometimes rain and humidity.</td>
+              <td>Model inputs, but also a useful microclimate record in its own right.</td>
+            </tr>
+            <tr>
+              <td><strong>Utilisation and headroom</strong></td>
+              <td>Minutes and aggregated</td>
+              <td>Loading as a percentage of the dynamic rating, and the spare capacity in MW and MVA.</td>
+              <td>Planning, congestion analysis, connection studies.</td>
+            </tr>
+            <tr>
+              <td><strong>Alarms and health</strong></td>
+              <td>Event-driven</td>
+              <td>Sensor offline, data stale, rating below static, clearance margin low, ice or vibration flags.</td>
+              <td>Asset management and the control room.</td>
+            </tr>
+            <tr>
+              <td><strong>Rating history</strong></td>
+              <td>Archived, years</td>
+              <td>What the corridor could actually have carried, hour by hour, for as long as the system has run.</td>
+              <td>The business case for the next line — the evidence that the constraint was real.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="h5 fw-bold">The analytics that make it worth more than the rating</h3>
+      <p>Once the data exists, the interesting questions become answerable — and they are the ones a planner or a regulator actually asks.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>How often was the constraint real?</h3>
+            <p class="small mb-0">Join the rating history to the dispatch history and you get the number of hours a corridor was loaded above its static rating, the MWh that had to be moved elsewhere or spilled, and the cost of that congestion. That converts a planning argument into an accounting entry, and it is the same evidence base that a curtailment claim needs.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Where is the real bottleneck?</h3>
+            <p class="small mb-0">Run DLR as a screening layer across a network and the answer is often not the line everyone assumed. A corridor with 40% headroom next to a substation at 99% tells you to spend money on the transformer, not the conductor. Cheap tier-0 modelling across many lines is worth more than a gold-plated deployment on one that was never the constraint.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Can the connection capacity be conditional?</h3>
+            <p class="small mb-0">This is the regulatory prize. If a corridor has a measured, forecastable rating, a new generator can be connected on a <em>conditional</em> or non-firm basis — allowed to generate up to the dynamic rating, curtailed only when the rating falls. That is how DLR converts an operational tool into extra contracted capacity without a new line, and it is exactly the logic behind the Cape congestion-curtailment framework, applied with better data.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>What is the asset actually doing?</h3>
+            <p class="small mb-0">Temperature, tension and sag history also feed condition monitoring: aeolian vibration exposure, ice loading, creep, the effect of a re-tensioning job, and whether a span has been quietly degrading since commissioning. That is a separate return on the same sensors, and it is often the argument that gets the capex approved.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The rating itself is a control-room number. The value is in the archive: an hour-by-hour record of how much capacity a corridor really had, which is the difference between saying "we think the Cape is constrained" and showing the Regulator a chart.
+      </div>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>What it is worth — a worked model</h2>
+      <p>A simplified steady-state heat balance on one conductor, calibrated so that the default inputs reproduce a realistic static rating. It is a teaching model, not IEEE 738: it uses a single convective coefficient correlation and ignores wind angle, but it gets the shape of the trade-off right — the sharp sensitivity to wind, the modest gain from ambient temperature, and the fact that a still, hot day can rate <em>below</em> the static number.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <div class="calc-label">Wind speed at the conductor <span class="calc-unit">m/s</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="dWind" min="0" max="10" step="0.1" value="4">
+                <input type="number" class="form-control form-control-sm" id="dWindNum" min="0" max="20" step="0.1" value="4" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Ambient temperature <span class="calc-unit">°C</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="dAmb" min="0" max="45" step="1" value="25">
+                <input type="number" class="form-control form-control-sm" id="dAmbNum" min="-5" max="50" step="1" value="25" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Solar irradiance <span class="calc-unit">W/m²</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="dSolar" min="0" max="1100" step="25" value="900">
+                <input type="number" class="form-control form-control-sm" id="dSolarNum" min="0" max="1200" step="25" value="900" style="width: 88px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Conductor limit <span class="calc-unit">°C</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="dTmax" min="50" max="120" step="5" value="80">
+                <input type="number" class="form-control form-control-sm" id="dTmaxNum" min="40" max="150" step="5" value="80" style="width: 88px;">
+              </div>
+            </div>
+            <hr>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="calc-label">Circuit voltage <span class="calc-unit">kV</span></div>
+                <input type="number" class="form-control form-control-sm" id="dKv" min="11" max="765" step="1" value="400">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Conductors / phase <span class="calc-unit">count</span></div>
+                <input type="number" class="form-control form-control-sm" id="dBundle" min="1" max="6" step="1" value="2">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Constrained hours <span class="calc-unit">h/yr</span></div>
+                <input type="number" class="form-control form-control-sm" id="dHours" min="0" max="8760" step="10" value="400">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Value of energy <span class="calc-unit">R/MWh</span></div>
+                <input type="number" class="form-control form-control-sm" id="dValue" min="0" max="20000" step="10" value="1150">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">Headroom actually used <span class="calc-unit">% of spare</span></div>
+                <input type="number" class="form-control form-control-sm" id="dShare" min="1" max="100" step="5" value="25">
+              </div>
+              <div class="col-6">
+                <div class="calc-label">DLR capex, whole corridor <span class="calc-unit">R million</span></div>
+                <input type="number" class="form-control form-control-sm" id="dCapex" min="0" max="500" step="0.5" value="12">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-3" id="dReset">Reset to a windy Cape afternoon</button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <div class="res-box res-static">
+                  <div class="rl">Static rating</div>
+                  <div class="rv" id="resStatic">—</div>
+                  <div class="rn" id="resStaticNote">40 °C, 0.6 m/s, 1,000 W/m²</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-dynamic">
+                  <div class="rl">Dynamic rating</div>
+                  <div class="rv" id="resDynamic">—</div>
+                  <div class="rn" id="resDynamicNote">your conditions</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-uplift">
+                  <div class="rl">Uplift</div>
+                  <div class="rv" id="resUplift">—</div>
+                  <div class="rn" id="resUpliftNote">vs static</div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box">
+                  <div class="rl">Annual value of the headroom</div>
+                  <div class="rv" id="resAnnual">—</div>
+                  <div class="rn" id="resAnnualNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box">
+                  <div class="rl">Simple payback</div>
+                  <div class="rv" id="resPayback">—</div>
+                  <div class="rn" id="resPaybackNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="ratingChart" aria-label="Rating against wind speed, static versus dynamic"></div>
+              <div class="legend mt-1">
+                <span class="me-3"><i style="background:#9aa5b1;"></i>Static rating</span>
+                <span class="me-3"><i style="background:#00b3b8;"></i>Dynamic rating</span>
+                <span><i style="background:#212529;"></i>Your wind speed</span>
+              </div>
+              <p class="small text-muted mb-1 mt-2" id="calcFoot">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-0">Two things to notice as you move the sliders. The dynamic rating is not "always more" — pull the wind to zero and the curve dives below the static line, which is the safety point made earlier. And the uplift curve flattens: going from 1 m/s to 2 m/s is worth far more than going from 8 m/s to 9 m/s, because convective cooling is roughly a square-root function of wind speed. That is why DLR is a mid-range technology: it pays off handsomely in moderate wind and adds little in a gale you will never operate at.</p>
+    </section>
+<section id="economics" class="w-section">
+      <h2>Cost, benefit and when it pays</h2>
+      <p>DLR is usually discussed as a cheap alternative to a new line, and that framing is right — but it is only fair if you compare like with like. A DLR system does not add a conductor; it recovers capacity the existing conductor already has on most days. So the comparison is not "DLR versus a line" in the abstract, it is "DLR now versus enough new wire to cover the peak hour, whenever that peak hour happens".</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Option</th><th style="width: 20%;">Indicative cost</th><th style="width: 20%;">Lead time</th><th style="width: 38%;">What you actually get</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>DLR on the existing line</strong></td>
+              <td>Low — a corridor system is typically a small fraction of the cost of reconductoring the same route</td>
+              <td>Months, including assurance</td>
+              <td>10–30% average headroom, more when it is windy, on the days the constraint binds. No new servitude, no environmental authorisation, no new towers.</td>
+            </tr>
+            <tr>
+              <td><strong>Reconductoring</strong></td>
+              <td>Medium to high per km, plus outage time</td>
+              <td>1–3 years</td>
+              <td>A step change in capacity — 50–100% with high-temperature low-sag conductor — and lower losses. Permanent, but you have to string it.</td>
+            </tr>
+            <tr>
+              <td><strong>New line or voltage upgrade</strong></td>
+              <td>Highest</td>
+              <td>5–10+ years in South Africa</td>
+              <td>The only real answer to a corridor that is structurally short. Servitudes, environmental authorisation, land, towers, the lot.</td>
+            </tr>
+            <tr>
+              <td><strong>Flexibility instead (storage, demand response, curtailment)</strong></td>
+              <td>Varies; storage is expensive per MWh but fast to deploy</td>
+              <td>Months to years</td>
+              <td>Moves the problem in time rather than creating capacity. Complements DLR; does not replace it on a line that is genuinely short at peak.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The cost side breaks down into five lines, and the first is usually the smallest:</p>
+      <ul>
+        <li><strong>Hardware</strong> — the monitors, weather stations or interrogator, per instrumented span. Prices differ by an order of magnitude between a simple weather station and a conductor-mounted tension monitor.</li>
+        <li><strong>Installation</strong> — live-line work or a planned outage, rigging, and the design of a fitting that will survive thirty years of vibration.</li>
+        <li><strong>Communications and power</strong> — a monthly cost per device, forever, plus the battery replacement cycle nobody puts in the original business case.</li>
+        <li><strong>Software and integration</strong> — the rating engine, the forecast, the interface to the energy management system, and the historian. Frequently the largest single item.</li>
+        <li><strong>Assurance</strong> — the sag survey, the validation report, the operating procedure and the review that lets a regulator, an insurer and an operator all accept a number that changes every five minutes.</li>
+      </ul>
+      <h3 class="h5 fw-bold">The four conditions for a good business case</h3>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>1. The line, not the substation, is the limit</h3>
+            <p class="small mb-0">If the transformer at the end of the corridor is at 99% when the line is at 70%, DLR buys nothing. The first study is always "what actually binds, and when" — and it is cheaper than the hardware.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>2. The constraint binds often enough</h3>
+            <p class="small mb-0">A corridor constrained for 50 hours a year cannot justify much, even at a high value of lost energy. A corridor constrained for 800 hours a year pays back quickly. The number you need is the constrained-hour count and the cost per constrained hour, both of which are measurable before spending anything.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>3. There is wind, or a cool night</h3>
+            <p class="small mb-0">A still, hot, inland corridor with no night-time load gets less. A coastal or escarpment corridor with afternoon wind gets a lot. This is geography, and it can be screened from weather data before a single sensor is bought.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>4. Somebody is allowed to use the number</h3>
+            <p class="small mb-0">If the rating cannot be used to dispatch, to connect a generator on a conditional basis, or to reduce a curtailment instruction, then it is a data project, not a capacity project. The commercial and regulatory permission matters as much as the measurement.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fix-box mb-0">
+        The honest summary: DLR is cheap per MW of <em>recovered</em> capacity and expensive per MW of <em>firm</em> capacity, because the recovery is probabilistic. That is why it belongs in a portfolio with wires and flexibility, and why the strongest early use is operational — relieving the afternoon constraint and cutting constrained-off payments — not as a substitute for the TDP.
+      </div>
+    </section>
+
+    <section id="limits" class="w-section">
+      <h2>What it cannot do</h2>
+      <p>The technology is mature. The constraints on it are mostly physical, procedural and commercial, and they are worth stating bluntly because they are what kills projects.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It only fixes thermal limits</h3>
+            <p class="small mb-0">Voltage, transient stability, oscillatory stability, short-circuit level and protection settings are untouched. On a long, lightly loaded 400 kV line the binding constraint is usually voltage, not heat — and DLR on that line is decoration.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It does not survive N−1 on its own</h3>
+            <p class="small mb-0">Security standards are written around the loss of a circuit, and a dynamic rating on the remaining circuit still has to cover the post-contingency flow. Some of the headroom is consumed by that requirement before any of it reaches the market.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Forecast error is the real product risk</h3>
+            <p class="small mb-0">An instantaneous rating is easy; a rating you will still be happy with in four hours is hard. Operators handle this by using a percentile rather than the mean, which gives away much of the headline uplift — and is the right thing to do.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>One unrepresentative sensor is worse than none</h3>
+            <p class="small mb-0">A weather station in a sheltered spot, or a conductor monitor on the windy side of a ridge, produces a confident number that is wrong for the governing span. The validation against the sag survey is what protects against this, and it is not optional.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It needs a commercial treatment</h3>
+            <p class="small mb-0">If a plant is curtailed because the dynamic rating fell, who pays? Under a PPA with deemed energy, the buyer does. Under a private wheel, the contract does. A DLR-based limit with no commercial rule attached creates a dispute rather than a benefit.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>It is a system, not a sensor</h3>
+            <p class="small mb-0">Sensors fail, comms drop, software ages and batteries die. A DLR programme is an asset with a maintenance budget, a spares holding, a calibration cycle and an owner in the control room. Projects that treat it as a one-off installation quietly stop using it within a few years.</p>
+          </div>
+        </div>
+      </div>
+      <div class="warn-box mb-0">
+        The failure mode to design out from day one: the rating silently reverting to a frozen value when data stops arriving, and nobody noticing. Every commercial system needs a heartbeat, a staleness flag, a defined fallback (usually static) and an alarm that the shift supervisor actually sees. A stale rating is more dangerous than a conservative one.
+      </div>
+    </section>
+<section id="sa" class="w-section">
+      <h2>What it would mean for South Africa</h2>
+      <p>The South African case for DLR is unusually clean, because the country's current congestion problem is concentrated in a handful of corridors where the wind blows hardest — and wind is precisely the variable that sets the rating.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>The correlation that makes it work</h3>
+            <p class="small mb-0">A wind farm produces when the wind blows. A conductor rates higher when the wind blows. Those are the same wind. On a Cape corridor, the hours when the constraint actually binds — a windy afternoon with every turbine at full output — are also the hours when a dynamic rating gives the largest uplift. DLR on those lines is not chasing a statistical average; it is adding capacity exactly when the system needs it.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Where the solar case is weaker</h3>
+            <p class="small mb-0">Solar is the mirror image. Peak PV output coincides with peak irradiance and peak ambient temperature — the two inputs that <em>lower</em> a rating. On a Northern Cape solar corridor a dynamic rating is often close to, or slightly below, the static assumption at noon. The gain there sits at night and in the shoulder hours, which is not when the constraint binds. DLR is a wind-corridor technology in this grid, not a universal one.</p>
+          </div>
+        </div>
+      </div>
+      <p>Three places it touches the dashboard's existing material:</p>
+      <ul>
+        <li><strong>The 4% congestion cap.</strong> The congestion-curtailment framework limits curtailment of wind in the Western and Eastern Cape to 4% of annual available energy. Every hour that a dynamic rating lifts a corridor above its static limit is an hour of curtailment avoided — and a direct reduction in the constrained-off payments Eskom makes under the congestion ancillary service running from April 2025 to March 2028.</li>
+        <li><strong>The curtailment claims file.</strong> With REIPPPP contracts carrying deemed-energy and curtailment clauses, the compensation bill has already been measured in billions of rand. A rating that demonstrably reduces constrained-off volume is one of the few interventions that cuts the claims without renegotiating a single PPA.</li>
+        <li><strong>The market design.</strong> SAWEM's Unconstrained and Constrained Schedules use network limits as an input. A dynamic limit changes the dispatch, but with no LMP in phase one the congestion cost is still socialised as uplift rather than priced. So DLR reduces the physical constraint without, on its own, creating the price signal that would allocate it.</li>
+      </ul>
+      <h3 class="h5 fw-bold">What would have to happen before it counted</h3>
+      <ol class="mb-3">
+        <li><strong>An operational pilot on a binding corridor</strong> — monitored spans, a validated model, and a twelve-month record of rating versus dispatch. Without that archive there is no case for anything else.</li>
+        <li><strong>Acceptance by NERSA</strong> that a dynamic rating may be used as a network limit in connection studies and in the congestion framework, with a defined percentile and an audit trail.</li>
+        <li><strong>A commercial rule</strong> for what happens when a plant is curtailed because the dynamic rating fell — who carries that volume under a PPA, a vesting contract or a private wheel.</li>
+        <li><strong>Integration into the system operator's tools</strong> — energy management system, the market model and the constrained-schedule calculation — so that the rating is used rather than published.</li>
+      </ol>
+      <div class="key-fact mb-0">
+        As at October 2026 the dashboard has found no published NTCSA or Eskom deployment of dynamic line rating, and no NERSA-approved use of dynamic ratings in connection-capacity assumptions. Everything above is therefore an assessment of potential rather than a description of practice — and the first honest step is a screening study, not a purchase order.
+      </div>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Signal</th><th style="width: 34%;">Why it matters</th><th style="width: 40%;">What to look for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>An NTCSA pilot on a Cape corridor</strong></td>
+              <td>Turns the concept into evidence, and the first published rating archive would settle most of the argument either way.</td>
+              <td>A tender or pilot announcement naming specific lines, spans and a vendor; a subsequent annual congestion report quoting dynamic ratings.</td>
+            </tr>
+            <tr>
+              <td><strong>NERSA's treatment of dynamic limits</strong></td>
+              <td>The difference between a data project and a capacity project.</td>
+              <td>Any consultation or decision that allows a measured rating to be used in connection studies, in the congestion framework, or in a conditional connection agreement.</td>
+            </tr>
+            <tr>
+              <td><strong>Market Code treatment of network limits</strong></td>
+              <td>Whether the rating can flow into the constrained schedule at all.</td>
+              <td>Language in the Market Code or the system operator's procedures on how dynamic limits are submitted, with what confidence level and at what time horizon.</td>
+            </tr>
+            <tr>
+              <td><strong>The congestion-curtailment review</strong></td>
+              <td>The 4% cap and the ancillary service are both time-bound; a review is the natural moment to add a rating-based tool.</td>
+              <td>Consultation papers on the 2028 end date, on extending the cap, or on alternatives for relieving the Cape constraint.</td>
+            </tr>
+            <tr>
+              <td><strong>TDP and ITIPP delivery dates</strong></td>
+              <td>If the reinforcing lines arrive, the operational case shrinks — though the planning case may remain.</td>
+              <td>Commissioning milestones for the Cape corridor reinforcements; slippage makes DLR more attractive, not less.</td>
+            </tr>
+            <tr>
+              <td><strong>Vendor prices and reference deployments</strong></td>
+              <td>A cheap, well-referenced corridor system is easier to justify than a bespoke integration.</td>
+              <td>Published case studies on terrain comparable to the Cape and Karoo; software-as-a-service pricing rather than bespoke builds.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Technical basis: IEEE 738 (conductor thermal rating), CIGRE TB 299, TB 498 and TB 601 (weather parameters, DLR application, thermal rating), IEC 61597 (thermal and mechanical behaviour of bare conductors). The calculator on this page is a simplified single-conductor heat balance, calibrated to reproduce a realistic static rating; it is not an IEEE 738 implementation and should not be used to produce an actual operating rating. Capacity and cost figures are industry ranges from published deployments, quoted as orders of magnitude, and are not South African contract prices. South African context is drawn from the dashboard's curtailment, wheeling, NTCSA, TDP and market-design briefings as at October 2026.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="curtailment.html" class="btn btn-outline-success btn-sm">Curtailment</a>
+      <a href="wheeling.html" class="btn btn-outline-success btn-sm">Wheeling</a>
+      <a href="take-or-pay.html" class="btn btn-outline-success btn-sm">Take or Pay vs As Produced</a>
+      <a href="lcot.html" class="btn btn-outline-success btn-sm">LCOT (World Bank)</a>
+      <a href="sawem-smp.html" class="btn btn-outline-success btn-sm">System Marginal Price</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CONDUCTOR = {
+        diameter: 0.02814,        // m, Drake ACSR
+        r20: 7.3e-5,              // ohm/m at 20 C
+        tempCoeff: 0.00403,       // per C, aluminium
+        emissivity: 0.8,
+        absorptivity: 0.5,
+        stefanBoltzmann: 5.670374e-8
+      };
+
+      var STATIC_CASE = { wind: 0.6, ambient: 40, solar: 1000 };
+      var WIND_MIN = 0, WIND_MAX = 10;
+
+      function ampacity(wind, ambient, solar, limitTemp) {
+        var rise = limitTemp - ambient;
+        if (rise <= 0) return 0;
+        var surfaceArea = Math.PI * CONDUCTOR.diameter;
+        var convectiveCoeff = 5.2 + 17.8 * Math.sqrt(Math.max(0, wind));
+        var convective = convectiveCoeff * surfaceArea * rise;
+        var radiative = surfaceArea * CONDUCTOR.emissivity * CONDUCTOR.stefanBoltzmann *
+          (Math.pow(limitTemp + 273.15, 4) - Math.pow(ambient + 273.15, 4));
+        var solarGain = CONDUCTOR.absorptivity * CONDUCTOR.diameter * solar;
+        var netCooling = convective + radiative - solarGain;
+        if (netCooling <= 0) return 0;
+        var resistance = CONDUCTOR.r20 * (1 + CONDUCTOR.tempCoeff * (limitTemp - 20));
+        return Math.sqrt(netCooling / resistance);
+      }
+
+      function number(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+      function group(n) { return Math.round(n).toLocaleString('en-US'); }
+
+      var pairs = [
+        ['dWind', 'dWindNum', 0, 20, 4],
+        ['dAmb', 'dAmbNum', -5, 50, 25],
+        ['dSolar', 'dSolarNum', 0, 1200, 900],
+        ['dTmax', 'dTmaxNum', 40, 150, 80]
+      ];
+
+      function syncPair(sliderId, numberId, lo, hi, fallback) {
+        var slider = document.getElementById(sliderId);
+        var box = document.getElementById(numberId);
+        if (!slider || !box) return;
+        slider.addEventListener('input', function () {
+          box.value = slider.value;
+          update();
+        });
+        box.addEventListener('input', function () {
+          var v = parseFloat(box.value);
+          if (isFinite(v)) slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+        box.addEventListener('blur', function () {
+          var v = parseFloat(box.value);
+          box.value = isFinite(v) ? clamp(v, lo, hi) : fallback;
+          slider.value = clamp(parseFloat(box.value), parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+      }
+
+      ['dKv', 'dBundle', 'dHours', 'dValue', 'dCapex'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', update);
+      });
+
+      var resetBtn = document.getElementById('dReset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          var defaults = { dWind: 6.5, dWindNum: 6.5, dAmb: 22, dAmbNum: 22, dSolar: 950, dSolarNum: 950, dTmax: 80, dTmaxNum: 80, dShare: 30 };
+          Object.keys(defaults).forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.value = defaults[k];
+          });
+          var kv = document.getElementById('dKv');
+          var bundle = document.getElementById('dBundle');
+          var hours = document.getElementById('dHours');
+          var value = document.getElementById('dValue');
+          var capex = document.getElementById('dCapex');
+          if (kv) kv.value = 400;
+          if (bundle) bundle.value = 2;
+          if (hours) hours.value = 600;
+          if (value) value.value = 1150;
+          if (capex) capex.value = 12;
+          update();
+        });
+      }
+
+      function drawChart(wind, dynamic, staticRating, limitTemp, ambient, solar) {
+        var host = document.getElementById('ratingChart');
+        if (!host) return;
+
+        var width = 640, height = 280;
+        var padL = 54, padR = 14, padT = 14, padB = 34;
+        var plotW = width - padL - padR;
+        var plotH = height - padT - padB;
+
+        var curve = [];
+        var peak = staticRating;
+        for (var w = WIND_MIN; w <= WIND_MAX + 0.001; w += 0.1) {
+          var a = ampacity(w, ambient, solar, limitTemp);
+          curve.push({ w: w, a: a });
+          if (a > peak) peak = a;
+        }
+        var yMax = Math.max(peak * 1.08, staticRating * 1.3, 100);
+        var yStep = yMax > 2000 ? 500 : 250;
+        yMax = Math.ceil(yMax / yStep) * yStep;
+
+        function x(v) { return padL + (v - WIND_MIN) / (WIND_MAX - WIND_MIN) * plotW; }
+        function y(v) { return padT + plotH - (v / yMax) * plotH; }
+
+        var parts = [];
+        parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" role="img">');
+        parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#fbfdfc" stroke="#212529" stroke-width="1.5"/>');
+
+        for (var g = 0; g <= yMax; g += yStep) {
+          var gy = y(g);
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plotW) + '" y2="' + gy + '" stroke="#dfe7e3" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" font-size="11" fill="#6c757d" text-anchor="end">' + group(g) + '</text>');
+        }
+        for (var t = 0; t <= WIND_MAX; t += 2) {
+          var tx = x(t);
+          parts.push('<line x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + (padT + plotH) + '" stroke="#eef3f0" stroke-width="1"/>');
+          parts.push('<text x="' + tx + '" y="' + (padT + plotH + 16) + '" font-size="11" fill="#6c757d" text-anchor="middle">' + t + '</text>');
+        }
+        parts.push('<text x="' + (padL + plotW / 2) + '" y="' + (height - 4) + '" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">WIND SPEED AT THE CONDUCTOR (m/s)</text>');
+        parts.push('<text transform="translate(14,' + (padT + plotH / 2) + ') rotate(-90)" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">RATING (A)</text>');
+
+        var staticY = y(staticRating);
+        parts.push('<line x1="' + padL + '" y1="' + staticY + '" x2="' + (padL + plotW) + '" y2="' + staticY + '" stroke="#9aa5b1" stroke-width="6"/>');
+
+        var d = '';
+        curve.forEach(function (p, i) {
+          d += (i === 0 ? 'M' : 'L') + x(p.w).toFixed(1) + ' ' + y(p.a).toFixed(1) + ' ';
+        });
+        parts.push('<path d="' + d + '" fill="none" stroke="#00b3b8" stroke-width="3"/>');
+
+        var markerX = x(clamp(wind, WIND_MIN, WIND_MAX));
+        parts.push('<line x1="' + markerX + '" y1="' + padT + '" x2="' + markerX + '" y2="' + (padT + plotH) + '" stroke="#212529" stroke-width="2" stroke-dasharray="5 4"/>');
+        parts.push('<circle cx="' + markerX + '" cy="' + y(dynamic) + '" r="5" fill="#212529"/>');
+
+        parts.push('</svg>');
+        host.innerHTML = parts.join('');
+      }
+
+      function update() {
+        var wind = clamp(number('dWindNum', 4), 0, 20);
+        var ambient = number('dAmbNum', 25);
+        var solar = number('dSolarNum', 900);
+        var limitTemp = number('dTmaxNum', 80);
+        var kv = number('dKv', 400);
+        var bundle = clamp(number('dBundle', 2), 1, 6);
+        var hours = number('dHours', 400);
+        var value = number('dValue', 1150);
+        var share = clamp(number('dShare', 25), 1, 100);
+        var capex = number('dCapex', 12);
+
+        var staticRating = ampacity(STATIC_CASE.wind, STATIC_CASE.ambient, STATIC_CASE.solar, limitTemp);
+        var dynamicRating = ampacity(wind, ambient, solar, limitTemp);
+        var uplift = staticRating > 0 ? (dynamicRating / staticRating - 1) * 100 : 0;
+
+        var staticMva = Math.sqrt(3) * kv * staticRating * bundle / 1000;
+        var dynamicMva = Math.sqrt(3) * kv * dynamicRating * bundle / 1000;
+        var extraMva = Math.max(0, dynamicMva - staticMva);
+        var usableMva = extraMva * share / 100;
+        var annual = usableMva * hours * value;
+        var payback = annual > 0 ? (capex * 1e6) / annual : Infinity;
+
+        document.getElementById('resStatic').textContent = group(staticRating) + ' A';
+        document.getElementById('resStaticNote').textContent =
+          group(staticMva) + ' MVA per circuit at ' + group(kv) + ' kV';
+        document.getElementById('resDynamic').textContent = group(dynamicRating) + ' A';
+        document.getElementById('resDynamicNote').textContent =
+          group(dynamicMva) + ' MVA per circuit at ' + group(kv) + ' kV';
+
+        var upliftEl = document.getElementById('resUplift');
+        upliftEl.textContent = (uplift >= 0 ? '+' : '') + uplift.toFixed(0) + '%';
+        upliftEl.style.color = uplift >= 0 ? '#1b5e20' : '#b71c1c';
+        document.getElementById('resUpliftNote').textContent = extraMva > 0
+          ? '+' + group(extraMva) + ' MVA of headroom'
+          : 'no headroom — rating is below static';
+
+        var annualBox = document.getElementById('resAnnual');
+        var annualNote = document.getElementById('resAnnualNote');
+        if (annual > 0) {
+          annualBox.textContent = 'R ' + (annual / 1e6).toFixed(1) + 'm';
+          annualBox.style.color = '#1b5e20';
+          annualNote.textContent = group(usableMva) + ' MVA (' + group(share) + '% of ' + group(extraMva) +
+            ') × ' + group(hours) + ' h × R' + group(value) + '/MWh';
+        } else {
+          annualBox.textContent = 'R 0';
+          annualBox.style.color = '#b71c1c';
+          annualNote.textContent = 'no headroom to sell at these inputs';
+        }
+
+        var paybackBox = document.getElementById('resPayback');
+        var paybackNote = document.getElementById('resPaybackNote');
+        if (isFinite(payback)) {
+          paybackBox.textContent = payback < 1 ? (payback * 12).toFixed(1) + ' mo' : payback.toFixed(1) + ' yr';
+          paybackBox.style.color = payback <= 3 ? '#1b5e20' : (payback <= 8 ? '#8d6e00' : '#b71c1c');
+          paybackNote.textContent = 'R ' + group(capex) + 'm capex ÷ annual value — short because the capex is small, not because the headroom is certain';
+        } else {
+          paybackBox.textContent = '—';
+          paybackBox.style.color = '#6c757d';
+          paybackNote.textContent = 'no revenue to pay it back';
+        }
+
+        var foot = document.getElementById('calcFoot');
+        if (dynamicRating >= staticRating) {
+          foot.textContent = 'At ' + wind.toFixed(1) + ' m/s and ' + ambient + ' °C the conductor rates ' +
+            group(dynamicRating) + ' A against a static ' + group(staticRating) + ' A — ' +
+            group(dynamicRating - staticRating) + ' A more, because the wind the static case only assumed is actually there.';
+        } else {
+          foot.textContent = 'At ' + wind.toFixed(1) + ' m/s and ' + ambient + ' °C the conductor rates ' +
+            group(dynamicRating) + ' A, which is ' + group(staticRating - dynamicRating) +
+            ' A BELOW the static rating. This is the case that makes an unconstrained "always take the maximum" policy unsafe.';
+        }
+
+        drawChart(wind, dynamicRating, staticRating, limitTemp, ambient, solar);
+      }
+
+      pairs.forEach(function (p) { syncPair(p[0], p[1], p[2], p[3], p[4]); });
+      update();
+    })();
+  </script>
+</body>
+</html>

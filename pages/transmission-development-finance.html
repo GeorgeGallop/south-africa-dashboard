@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmission Development Finance • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 27%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .fix-box {
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .warn-box {
+      background: #fdecea;
+      border-left: 4px solid #c62828;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.18rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-capex { border-left: 8px solid #9aa5b1; }
+    .res-annuity { border-left: 8px solid #002395; }
+    .res-tariff { border-left: 8px solid #00b3b8; }
+    .res-compare { border-left: 8px solid #43a047; }
+    .chart-wrap { border: 2px solid #212529; border-radius: 10px; background: #fff; padding: 0.5rem; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .legend { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #495057; }
+    .legend i { display: inline-block; width: 14px; height: 9px; border: 2px solid #212529; margin-right: 4px; vertical-align: middle; }
+    .era { border-left: 6px solid #007A4D; padding-left: 0.9rem; margin-bottom: 1.1rem; }
+    .era .ey { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #007A4D; }
+    .era h3 { font-size: 1.02rem; font-weight: 800; color: #002395; margin-bottom: 0.25rem; }
+    .era p { font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .regime-tag {
+      display: inline-block; font-size: 0.63rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 0.4rem;
+    }
+    .tag-vert { background: #e3f2fd; color: #0d47a1; }
+    .tag-lmp { background: #e8f5e9; color: #1b5e20; }
+    .tag-sb { background: #fff3e0; color: #e65100; }
+    .tag-conc { background: #f3e5f5; color: #6a1b9a; }
+    .tag-state { background: #eceff1; color: #37474f; }
+    .tl { border-left: 3px solid #FFCD00; padding-left: 1rem; }
+    .tl-item { position: relative; margin-bottom: 0.9rem; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -1.42rem; top: 0.35rem;
+      width: 11px; height: 11px; border-radius: 50%; background: #007A4D; border: 2px solid #fff;
+    }
+    .tl-item .ty { font-size: 0.7rem; font-weight: 800; color: #007A4D; letter-spacing: 0.04em; }
+    .tl-item p { font-size: 0.88rem; margin-bottom: 0.1rem; }
+    table.cmp td, table.cmp th { font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex flex-wrap gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="TDP2025.html" class="btn btn-light btn-sm">TDP 2025</a>
+        <a href="itipp.html" class="btn btn-light btn-sm">ITIPP</a>
+        <a href="ntcsa.html" class="btn btn-light btn-sm">NTCSA</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Transmission Development Finance</p>
+    <h1 class="display-6 fw-bold text-sa-green">Transmission Development Finance</h1>
+    <p class="lead">A transmission line is a fifty-year promise to move power that has not been generated yet, over land that has not been bought yet, paid for by customers who have not been connected yet. Everything difficult about transmission development finance lives in that sentence: who signs for the promise, who carries the risk if the power never comes, and what the customer pays in the years before the line is used at all.</p>
+    <p class="mb-4">
+      <span class="status-badge status-consolidation">Model in transition</span>
+      <span class="status-badge status-approved ms-1">ITIPP Stage 1 live</span>
+      <span class="status-badge status-watch ms-1">Delivery pace is the binding constraint</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>18 November 2026</td></tr>
+        <tr><th>What this page covers</th><td>The money and the institutions behind new high-voltage lines: how a corridor gets from "the plan says we need it" to energised steel, who pays for it, who carries which risk, and how that differs between a state-owned vertically integrated utility, a liberalised market with locational prices, a single-buyer system, and a state-directed grid.</td></tr>
+        <tr><th>Why it is its own subject</th><td>Because generation finance and transmission finance fail for opposite reasons. A power station earns money the day it runs and can be switched off if it does not. A line earns almost nothing for the first decade, cannot be moved, cannot be repurposed, and is paid for out of a regulated tariff that a regulator sets years in advance. The asset is long-lived, illiquid, non-substitutable and politically visible — which is a combination almost no private balance sheet wants unlevered.</td></tr>
+        <tr><th>The three questions that decide everything</th><td>(1) <strong>Who bears utilisation risk</strong> — the risk that the line is underused because the generation behind it did not get built, or ran less than forecast. (2) <strong>What the allowed return is, and on what base</strong> — a regulated asset base, an availability payment, a congestion rent, or a sovereign guarantee. (3) <strong>Who can commit for 20–35 years</strong> — a state utility, a sovereign, a DFI, or a private sponsor backed by one of the first three.</td></tr>
+        <tr><th>Typical build time</th><td>4–8 years for a 400 kV corridor in a country with an established permitting system; 8–15 years where servitude acquisition, environmental appeals or litigation intervene. Construction itself is the fast part: 18–36 months for 200–400 km. The line is usually the last thing to happen, not the first.</td></tr>
+        <tr><th>South African state of play</th><td>TDP 2025–2034 requires roughly 14,000 km of new high-voltage line — a ~40% expansion of a ~33,000 km network — at an estimated R200–210 billion plus, against an NTCSA capital programme historically running at R10–12 billion a year from tariff revenue. The gap is being closed with three instruments at once: a larger regulated asset base through MYPD6 tariffs, sovereign support, and ITIPP, which brings private capital and private delivery capacity into ring-fenced corridors.</td></tr>
+        <tr><th>The honest one-liner</th><td>South Africa does not mainly have a transmission <em>financing</em> problem any more — it has a transmission <em>delivery</em> problem. Money at a workable cost is available; 1,400 km a year of commissioned line, against a demonstrated capability nearer 400–600 km, is not.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="transmission-system-basics.html">Transmission system basics</a> ·
+          <a href="TDP2025.html">TDP 2025–2034</a> ·
+          <a href="itipp.html">ITIPP</a> ·
+          <a href="ntcsa.html">NTCSA</a> ·
+          <a href="ntcsa-contractors.html">NTCSA contractors</a> ·
+          <a href="lcot.html">LCOT (World Bank)</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="take-or-pay.html">Take or Pay vs As Produced</a> ·
+          <a href="eskom-tariffs.html">Eskom tariffs</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#lens">The five things every model has to answer</a> ·
+        <a href="#history">A hundred years in six eras</a> ·
+        <a href="#cycle">How a line actually gets built</a> ·
+        <a href="#cost">What it costs and why</a> ·
+        <a href="#models">The six financing models</a> ·
+        <a href="#risk">Risk allocation, line by line</a> ·
+        <a href="#regimes">Why price regimes change the answer</a> ·
+        <a href="#sa">South Africa: the 2026 position</a> ·
+        <a href="#fail">What goes wrong, and the graveyard</a> ·
+        <a href="#calc">Worked model: what a corridor must earn</a> ·
+        <a href="#future">Where this is heading</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="lens" class="w-section">
+      <h2>The five things every model has to answer</h2>
+      <p>Strip away the labels — regulated asset base, availability PPP, merchant line, concession — and every transmission financing model is a specific set of answers to five questions. Once you know a country's five answers you can predict its grid delivery rate better than from any policy document.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Who decides the line is needed</h3>
+            <p class="small mb-0">A central planner with a legal duty (the classic utility, ENTSO-E's ten-year network development plan, China's NDRC), or a market signal (congestion rents, nodal price spreads). Planner-led builds lines that society needs but the market would not pay for — including the low-utilisation line to a poor region. Market-led builds only what pays, and generally builds it late.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Who puts up the capital</h3>
+            <p class="small mb-0">Taxpayers via the sovereign or the utility's own balance sheet; customers via a regulated asset base; lenders via project finance against the corridor's own cash flow; or some blend. This determines the cost of capital, which for a 30-year asset is most of the tariff.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Who carries utilisation risk</h3>
+            <p class="small mb-0">The single most consequential answer. If the payer is a regulated asset base or an availability payment, the customer carries it. If it is a merchant line earning congestion rent, the sponsor carries it. If it is a sovereign guarantee, the taxpayer does. Nobody builds a speculative line into empty veld without one of the three.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Who operates it</h3>
+            <p class="small mb-0">The system operator, a separate transmission company, or a contracted O&M provider. Splitting ownership from operation is legally tidy and commercially messy: the operator controls dispatch, which controls the owner's revenue, unless the contract decouples them.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card">
+            <h3><span class="step-n">5</span>How the cost reaches a customer</h3>
+            <p class="small mb-0">A volumetric kWh charge, a capacity or R/kVA charge, a locational network charge, a socialised uplift on all trades, or a line item on the national budget. This is where the politics lives: a line whose cost lands on next year's tariff is a different proposition from one paid out of a sovereign guarantee over thirty years.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="w-card" style="background:#fff8e1;">
+            <h3>The consequence</h3>
+            <p class="small mb-0">A country that answers (2) "the utility's balance sheet" and (3) "the customer, via a tariff the regulator has kept below cost" has, in practice, answered (2) "nobody". That is the single most common transmission financing failure in the world, and it is what South Africa spent the 2010s inside.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        Worth holding onto: transmission is a <strong>natural monopoly with an obligation to serve</strong>. That combination has never been financed well by markets alone. Every workable model in the world is some arrangement for socialising a cost that no individual customer would choose to pay but every customer needs someone to have paid.
+      </div>
+    </section>
+<section id="history" class="w-section">
+      <h2>A hundred years in six eras</h2>
+      <p>The way grids are financed has changed six times in a century, and each change was a response to the failure of the previous one. Nothing here is a straight line of progress — the 1990s and the 2020s are in some ways reactions against the same thing.</p>
+
+      <div class="era">
+        <div class="ey">Era 1 · c.1900–1945</div>
+        <h3>Municipal and private, built against the load</h3>
+        <p>The first grids were municipal undertakings and private tramway-and-lighting companies. Lines followed load because they were built to serve customers who had already signed up. The financing was a municipal bond or a private share issue and the technical scope was small: 11 kV, 33 kV, a few tens of kilometres.</p>
+        <p>Two things changed the logic permanently. First, the discovery that a large coalfield mine-mouth station plus long high-voltage lines was cheaper than many small stations — economies of scale in generation, and the line was the enabling technology. Second, war. Both world wars pushed interconnection for security of supply, and governments discovered they were prepared to pay for a line that no single municipal undertaking would have financed alone.</p>
+        <p class="mb-0">The institutional form that comes out of this period is the <strong>statutory public utility with a monopoly franchise and an obligation to supply at cost</strong>: the Central Electricity Board in Britain (1926) and, in South Africa, Escom's conversion from a private company to a statutory public utility in 1923 under the Electricity Act. Its financing model was the template for the next sixty years: borrow against the sovereign, recover through a tariff set at cost.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">Era 2 · 1945–1975</div>
+        <h3>The vertically integrated build-out — the golden age, and why it worked</h3>
+        <p>This is where most of the world's transmission network was actually built, and it is worth understanding why it worked rather than treating it as nostalgia. Demand grew at 7–10% a year, predictably. Forecasting was easy because industry was the load and industrial growth was policy. Costs fell in real terms because unit sizes grew. And crucially, the <strong>cost of capital was low and the sovereign stood behind it</strong>: a state utility could borrow at near-government rates, for thirty years, in its own currency.</p>
+        <p>In South Africa the era produced the spine of the system the country still runs: the Highveld coalfield stations, the 275 kV network, then 400 kV, then an ambitious 765 kV programme designed in the 1970s and 1980s to move power from the far north-east coalfields and from Cahora Bassa, with capacity chosen for a demand trajectory that never arrived. That is the first recorded South African transmission financing lesson: <strong>the asset is designed for a forecast, and the forecast is not a contract.</strong></p>
+        <p class="mb-0">Financing mechanics: government-guaranteed debt, self-financing from tariffs, no regulator setting a return — the utility proposed and the minister approved. It worked because growth paid for itself. When growth stopped, the model broke, and everything since has been an attempt to run a slow-growth grid on institutions designed for a fast-growth one.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">Era 3 · 1975–1990</div>
+        <h3>The debt shock</h3>
+        <p>Oil shocks, inflation and the 1980s rise in real interest rates destroyed the arithmetic. Utilities caught mid-construction on a 765 kV or a nuclear programme found themselves paying 12–18% nominal on debt raised against 5% assumptions, while demand growth collapsed. The result was a wave of cancelled projects, stranded assets, and a lasting suspicion of large transmission capex that persists in utility boardrooms today.</p>
+        <p class="mb-0">In developing countries the same shock arrived through the debt crisis of 1982 and structural adjustment, and it arrived as a condition: the World Bank and IMF began requiring unbundling, cost-reflective tariffs and private participation before lending. The financial model of the golden age was now, officially, the problem.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">Era 4 · 1990–2002</div>
+        <h3>Unbundling, the IPP, and the merchant-transmission experiment</h3>
+        <p>The 1990s consensus had a specific view of transmission: it is the one part of the value chain that really is a natural monopoly, so <strong>unbundle it, regulate it, and let it earn a return on a regulated asset base</strong> — while generation and retail are opened to competition. Chile did it first (1982), the UK privatised the National Grid (1990), Argentina, Australia, the Nordics and the US RTOs followed. The regulatory invention that made it financeable was the RAB: an asset base on which the regulator allows a return plus depreciation, so that the utility's incentive is to invest and the customer's protection is the regulator.</p>
+        <p>Alongside it came a genuine experiment in not needing the RAB at all: <strong>merchant transmission</strong>. If wholesale prices are locational, a line between two price zones earns the difference. Private money builds the line, is paid by congestion rent, and the customer pays nothing if the line was a bad idea. A dozen projects were attempted in the US, Argentina, Australia and Brazil — and notably, in the developing world, the "IPPs for transmission" idea was pushed by the same institutions pushing the IPP model for generation.</p>
+        <p class="mb-0">The merchant model failed commercially almost everywhere, for a reason that is structural rather than accidental: a line that relieves congestion <strong>destroys the price difference that pays for it</strong>. Its own success removes its revenue. The second reason is that a merchant line built to skim a spread is a terrible way to plan a network — it will not build the line a poor province needs, and it will over-build parallel capacity where spreads keep reappearing. By 2002 the surviving merchant projects were curiosities, and the standard answer had become regulation.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">Era 5 · 2002–2015</div>
+        <h3>The regulated asset base goes global — and the developing-world gap opens</h3>
+        <p>Post-Enron, post-California, the pendulum settled on the regulated model, exported worldwide. Ofgem's RIIO framework (2013) is its most mature form: a <strong>totex</strong> allowance rather than separate capex and opex, an eight-year price control, an allowed return set from a cost-of-capital formula, and — the part that matters most for delivery — explicit output and incentive mechanisms, so that a transmission company which fails to deliver connections or availability is financially penalised.</p>
+        <p>Two developments in this period shaped the present. First, <strong>renewables changed what a line is for</strong>. A grid built to move baseload from a coalfield to a city was built to serve a load forecast; a grid built to collect wind from three windy districts and solar from a desert builds lines whose utilisation is low and whose option value is high. Planning shifted from load-driven to generation-driven, which changed the economics entirely. Second, the <strong>developing-world financing gap widened</strong>: in Africa, utilities were often prohibited from borrowing abroad without a sovereign guarantee, tariffs were held below cost by political pressure, and the result was a twenty-year underinvestment in exactly the countries whose grids needed to grow fastest.</p>
+        <p class="mb-0">The instrument that grew into that gap in this period was DFI and blended finance — World Bank IDA credits and guarantees, AfDB, EIB, the regional development banks, plus export credit agencies tied to equipment supply. In South Africa, Medupi and Kusile (2007 onwards) consumed the balance sheet, and transmission capex was cut to fund them: the 2010s transmission spend that TDP 2025 now measures in routine single-digit billions a year is the direct consequence.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">Era 6 · 2015–today</div>
+        <h3>Grid as the bottleneck — private capital comes back, on regulated terms</h3>
+        <p>Three things converged. The energy transition moved generation into places with no wires. Demand forecasts turned upward again — electrification, data centres, heat pumps, green hydrogen. And the regulated model, which worked in Europe with investment-grade utilities, hit a wall in emerging markets where the utility could not credibly absorb the capex. IEA tracking has transmission and distribution investment rising to roughly the same scale as generation investment, but concentrated heavily in China, the US and Europe, with Africa receiving a small fraction of it.</p>
+        <p>The new models are all variations on one idea: <strong>let the private sector take construction and availability risk, but not utilisation risk, and pay it a regulated-like revenue.</strong> That is the availability-based PPP, the concession on an existing network (Manitoba's sale, Brazil's transmission auctions with an availability payment set by a competitive bidding on the required revenue), the Indian TBCB model where tariffs are set by reverse auction, and South Africa's ITIPP.</p>
+        <p class="mb-0">The intellectual admission inside all of them is important: the merchant model is back, but wrapped in a payment mechanism that decouples revenue from congestion. Nobody has managed to build a speculative transmission line at scale, and the developed world's answer to gridlock has not been merchant capacity — it has been the same regulated base, made bigger, with private delivery capacity bolted on.</p>
+      </div>
+
+      <h3 class="h5 fw-bold">The same history in one table</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 12%;">Era</th><th style="width: 22%;">Dominant model</th><th style="width: 18%;">Who paid</th><th style="width: 22%;">What it solved</th><th style="width: 26%;">Why it failed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1900–1945</strong></td>
+              <td>Municipal / private franchise</td>
+              <td>Ratepayers, municipal bonds</td>
+              <td>Local supply, early interconnection</td>
+              <td>Too small to capture scale; wartime security made public ownership attractive</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>1945–1975</strong></td>
+              <td>Vertically integrated statutory utility</td>
+              <td>Sovereign-guaranteed debt repaid through cost-based tariff</td>
+              <td>Built the networks the world still uses</td>
+              <td>Depended on demand growth to service debt; broke when growth stopped</td>
+            </tr>
+            <tr>
+              <td><strong>1975–1990</strong></td>
+              <td>The same, under stress</td>
+              <td>Sovereign, with inflation and FX shocks</td>
+              <td>Nothing — this is the damage</td>
+              <td>Real interest rates; cancelled programmes; stranded assets</td>
+            </tr>
+            <tr>
+              <td><strong>1990–2002</strong></td>
+              <td>Unbundling, RAB, and merchant lines</td>
+              <td>Private investors; regulated customers</td>
+              <td>Efficiency; the RAB as a financeable instrument</td>
+              <td>Merchant revenue self-destroys; no answer for unprofitable but needed lines</td>
+            </tr>
+            <tr>
+              <td><strong>2002–2015</strong></td>
+              <td>RAB with output incentives; DFI fill-in</td>
+              <td>Customers through price control; DFIs in low-income markets</td>
+              <td>Predictability; cost-of-capital discipline; renewables connection</td>
+              <td>Late and slow; Africa's utilities could not carry the capex; tariffs held below cost</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>2015–now</strong></td>
+              <td>Regulated revenue, privately delivered</td>
+              <td>Customers (annuity) + private equity/debt + DFI guarantees</td>
+              <td>Delivery capacity; off-balance-sheet capex; speed</td>
+              <td>Unproven at scale; contracts are slow; still needs someone to underwrite utilisation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        The pattern across a century: every model works while its core assumption about demand holds, and every model has been abandoned after a demand shock. The current generation of models tries to answer that by putting utilisation risk on the customer through a regulated revenue rather than on the asset owner through a forecast. That is more honest — but it moves the risk into the tariff, which is where the politics lives.
+      </div>
+    </section>
+<section id="cycle" class="w-section">
+      <h2>How a line actually gets built</h2>
+      <p>The financing question is usually asked about a project that is already nine-tenths decided. In reality finance is one gate in a long chain, and the gates that fail most often are not financial at all. The chain below is generic; the timings are indicative for a 400 kV corridor of 200–400 km in a middle-income country.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Need, and whose need it is</h3>
+            <p class="small mb-0">A planning study — a national development plan, an ENTSO-E-style ten-year plan, an integrated resource plan — establishes that a corridor is needed. This step decides the financing model, because it decides the <em>justification</em>: "to connect 3 GW of contracted wind" is a project with a customer; "to relieve congestion that might appear in 2035" is a project that must be socialised. <strong>Months to two years.</strong></p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Corridor and route selection</h3>
+            <p class="small mb-0">Alternative routes are surveyed against terrain, existing servitudes, protected areas, towns, airports and cost. This is where a project's cost estimate acquires most of its uncertainty: the difference between a route through open Karoo and one through peri-urban Mpumalanga can be a multiple on the per-km cost. <strong>6–18 months.</strong></p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Land, servitude and consent</h3>
+            <p class="small mb-0">The step that kills projects. A 400 kV line needs a servitude 55–80 m wide for its whole length, negotiated with hundreds of private owners, plus environmental authorisation, heritage and water permits, and often a land court. In South Africa, expropriation is legally available and politically expensive; negotiated servitude payments are cheap and slow. <strong>2–5 years, or more with litigation.</strong></p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Final design, procurement and contract</h3>
+            <p class="small mb-0">Specification, tender, tender evaluation, contract award. For an ITIPP or PPP structure this is where the concession agreement, the availability payment, the guarantee package and the lenders' due diligence all land — which is why contracting a PPP adds 12–24 months to a project the utility could have tendered in six. <strong>9–24 months.</strong></p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">5</span>Financial close</h3>
+            <p class="small mb-0">The lenders' conditions precedent, the security package, the tariff or payment agreement, the sovereign support if needed, and the first drawdown. In a regulated build this is a two-page board approval; in a project-financed corridor it is a 2,000-page document set and a twelve-month process. <strong>6–18 months.</strong></p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">6</span>Construction, commissioning, energisation</h3>
+            <p class="small mb-0">Foundations, tower erection, conductor stringing under tension, substation build, protection and SCADA, then staged energisation and testing. This is the part everyone pictures and the shortest part of the timeline: a competent contractor does 250–400 km in 18–30 months. <strong>18–36 months.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula mb-3">Typical elapsed time, 300 km of 400 kV, middle-income country with a functioning regulator
+  Planning study and approval            12–24 months
+  Route, EIA, servitude acquisition      24–60 months   ← the long pole
+  Tender, contract, financial close       9–24 months
+  Construction and commissioning         18–30 months
+  ──────────────────────────────────────────────────
+  Total, if nothing goes to appeal        5–9 years
+  Total, with one environmental appeal    9–14 years
+
+For comparison: a 300 MW wind farm, from award to COD, is 2–4 years.
+The wire is slower than the generation it serves. That asymmetry is the entire reason grids became the transition's bottleneck.</div>
+
+      <h3 class="h5 fw-bold">What each stage costs, and who pays for it before financial close</h3>
+      <p>There is a real financing problem that sits entirely in the development phase, before any asset exists and before any banker will lend. Route surveys, EIA specialists, legal work on servitudes, geotechnical studies and land options are spent at risk, and for a large corridor it can run to 2–5% of eventual capex. A state utility funds it from its own capital budget, which means it competes with the steel it is meant to buy. A private developer funds it from its own equity and needs to know the tariff will repay it if the project succeeds — which is why unsolicited-proposal frameworks and "development cost recovery" clauses exist, and why they are so contentious.</p>
+
+      <div class="warn-box mb-3">
+        The development-phase trap is worth naming because it is where good projects die quietly. A utility that has R10 billion of capex a year and needs to start R250 billion of projects over a decade cannot fund R5–10 billion of cumulative at-risk development work out of the same envelope without stalling construction. Either development is funded separately (a ring-fenced allowance, a DFI facility, a PPP that pays for it on success) or the programme simply never gets off the drawing board. This is a specific, identifiable failure mode, not a general complaint about money.
+      </div>
+    </section>
+
+    <section id="cost" class="w-section">
+      <h2>What it costs and why</h2>
+      <p>Costs are quoted per kilometre because that is how they are budgeted, but the per-km number is misleading without the driver behind it: terrain, servitude conditions, and the number of substations in the corridor. The figures below are orders of magnitude for planning discussion, not quotations.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 16%;">Voltage</th><th style="width: 18%;">Line cost</th><th style="width: 20%;">Typical transfer</th><th style="width: 22%;">Where it is used</th><th style="width: 24%;">What drives the spread</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>132 kV</strong></td>
+              <td>Lowest per km</td>
+              <td>~50–100 MW per circuit</td>
+              <td>Distribution transmission, renewable collector networks, mining and industrial supply</td>
+              <td>Short runs, easy servitudes; cost is dominated by the substations at each end rather than the line</td>
+            </tr>
+            <tr>
+              <td><strong>220 kV</strong></td>
+              <td>Moderate</td>
+              <td>~200–400 MW per circuit</td>
+              <td>Regional reinforcement, the workhorse of many African utilities</td>
+              <td>Conductor bundle, tower type, terrain</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>400 kV</strong></td>
+              <td>Moderate to high</td>
+              <td>~600–1,300 MW per circuit with a twin bundle</td>
+              <td>The backbone standard for long-haul transmission in most of the world, including South Africa</td>
+              <td>Servitude width, tower mass, the number of angle towers, and whether it crosses mountains or towns</td>
+            </tr>
+            <tr>
+              <td><strong>765 kV</strong></td>
+              <td>Highest per km</td>
+              <td>~2,000–3,500 MW per circuit</td>
+              <td>Very long bulk corridors where the right of way is scarce or the distance is very large</td>
+              <td>Larger towers, heavier conductor bundles, higher insulation, very few suppliers of the transformers</td>
+            </tr>
+            <tr>
+              <td><strong>HVDC (line)</strong></td>
+              <td>Per-km comparable to AC; terminal cost is the barrier</td>
+              <td>~1,000–3,000 MW per bipolar pair, 3,000 MW+ at UHVDC</td>
+              <td>Cables, very long land corridors, asynchronous interconnection, offshore</td>
+              <td>Converter stations at both ends (hundreds of millions of dollars each), and a very small number of qualified vendors</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Three cost facts do more work than the per-km numbers:</p>
+      <ul>
+        <li><strong>The substation is often the single largest item.</strong> A major 400 kV substation with transformers, switchgear, reactive compensation and protection can cost as much as 100–200 km of line. Corridor budgets that count only kilometres undercount badly.</li>
+        <li><strong>The right of way is a cost driver, not a formality.</strong> Urban and peri-urban routes require narrower spans, more towers, sometimes undergrounding at multiples of the overhead cost, plus compensation claims. A route through a settlement can cost three to five times the open-veld equivalent.</li>
+        <li><strong>Equipment lead times are now a financing problem.</strong> Large power transformers increasingly run three years or more from order to delivery, and a single 400 kV transformer can be a critical-path item for a whole substation. Money committed years before a megawatt can flow is money carrying interest with no asset behind it.</li>
+      </ul>
+
+      <h3 class="h5 fw-bold">The distinction that decides policy: capital cost is not the tariff</h3>
+      <p>The tariff consequence of a line is not its cost. It is its <strong>annual cost</strong> — the annuity of the capital plus operating cost, divided by the energy actually carried. For a 30-year asset the annual cost is roughly 9–13% of the capital cost at a real discount rate of 6–10%. Two things follow, and they are the reason the market and price regime sections matter so much:</p>
+      <div class="formula mb-3">Annual cost of a transmission asset
+  = Capex × CRF(rate, life) + O&M
+  where CRF = r / (1 − (1 + r)^−n)
+
+At a 9% real rate and a 30-year life CRF ≈ 0.097 — so a R10bn line costs
+roughly R1bn a year before a single kWh is moved.
+
+Cost per MWh delivered
+  = Annual cost ÷ (capacity × 8,760 h × utilisation)
+
+At 30% utilisation a R1bn/yr line carrying 1,000 MW costs about R380/MWh.
+At 60% utilisation the same line costs about R190/MWh.
+Same steel. Same finance. Twice the price difference, entirely from utilisation.</div>
+      <p class="mb-0">That arithmetic is the whole argument in miniature: <strong>utilisation, not capex, sets the unit cost of transmission</strong>, and utilisation is set by generation siting and the market design, neither of which the transmission company controls. A grid built in the right place at the right time is the cheapest energy policy available. A grid built to a forecast that does not materialise is a debt with towers on it.</p>
+    </section>
+<section id="models" class="w-section">
+      <h2>The six financing models</h2>
+      <p>Real countries run mixtures, and the mixture is usually described in a policy document that is more optimistic than the contracts. But six archetypes cover almost everything, and each can be identified by how it answers the utilisation-risk question.</p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-vert">Model 1</div>
+            <h3>Regulated asset base (cost of service)</h3>
+            <p class="small">The utility invests, the regulator allows a return on the asset base plus depreciation plus operating cost, and customers pay through the network tariff. The regulator decides the allowed return from a cost-of-capital calculation (typically a CAPM-based weighted average), sets an efficiency factor, and reviews every three to five years.</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> the customer. If the line is never used, the asset still sits in the base and the tariff still pays for it — at least until the regulator prudence-tests the decision, which is where the real fight happens.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> low, because a monopoly with a legally assured revenue is close to a bond once the regulator is credible.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> where the regulator is independent enough to be believed for thirty years — the UK, the Netherlands, Australia, Chile, Brazil, and South Africa's transmission revenue before and after NTCSA's licensing. <strong>Where it fails:</strong> where the regulator answers to the same ministry as the utility, and the tariff is the instrument of social policy.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-state">Model 2</div>
+            <h3>On-budget, sovereign-guaranteed</h3>
+            <p class="small">The line is a public investment: funded from the national budget, or borrowed by the utility against a sovereign guarantee, or built by a state construction agency. There is no revenue requirement calculation at all — the asset is simply a thing the state provides, and the cost sits on the fiscal balance sheet.</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> the taxpayer, invisibly. There is no test of whether the line was worth building beyond the audit office.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> the sovereign's, which in a country with an investment-grade rating is the cheapest money available anywhere. In a country with a sub-investment-grade rating it is the most expensive, and this model becomes a licence to defer.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> China's grid build-out is the clearest case — state-directed, financed by state banks, planned against a national industrial strategy rather than a revenue requirement, and built at a pace no regulated model has matched. <strong>Where it fails:</strong> where the fiscal position is the constraint, because then the line competes with hospitals and loses — which is South Africa's 2010s in one sentence.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-conc">Model 3</div>
+            <h3>Availability PPP or concession</h3>
+            <p class="small">A private sponsor designs, finances, builds and maintains the corridor; the state or utility pays an <strong>availability payment</strong> — a fixed annual or monthly sum conditional on the line being available, not on how much power flows. Ownership reverts at the end of the term. The payment can be tendered competitively (Brazil, India's TBCB) or negotiated (most first-of-a-kind deals).</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> the payer, i.e. ultimately the customer or taxpayer. The sponsor carries construction, completion, availability and operating risk — which is precisely what it is better at than a state utility.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> higher than a regulated utility, because it is project finance — typically debt at 250–500 basis points over the sovereign in local currency, plus 12–18% equity. The premium buys delivery discipline and off-balance-sheet capacity.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> where delivery capability, not money, is the constraint — which is the argument for ITIPP. <strong>Where it fails:</strong> where the payer's credit is worse than the sponsor's, or the availability regime is written so loosely that "available" comes to mean "exists".</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-lmp">Model 4</div>
+            <h3>Merchant / contestable</h3>
+            <p class="small">A private developer builds a line between two price areas and is paid the <strong>congestion rent</strong> — the difference between the locational prices multiplied by the flow. In the US this exists as merchant transmission with negotiated rate authority; in Australia and the EU the same economics appear as interconnector congestion rent under regulated or cap-and-floor frameworks.</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> the sponsor, completely. That is the attraction and the fatal flaw in one property.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> the highest of any model — merchant equity demands 15%+ because revenue is a spread on a volatile price difference that the line itself compresses.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> short, high-value links where a persistent structural spread exists and cannot be arbitraged away by generation siting — some interconnectors, some urban reinforcements. <strong>Where it fails:</strong> everywhere else. It cannot finance a line to a province with no generation and no load, and it over-builds where spreads are propped up by a constraint everyone knows will be relieved.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-sb">Model 5</div>
+            <h3>Generator-led or anchor-tenant</h3>
+            <p class="small">The transmission asset is built as part of a generation project. The IPP finances a <strong>gen-tie</strong> from its plant to the network, or a group of generators jointly funds a collector corridor to a substation, and recovers it through the PPA or through a connection charge. In the largest version, a single anchor customer underwrites a strategic line in exchange for firm capacity.</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> the generator, but it is a risk it can price — because it knows its own output. That makes this the only model where utilisation risk is genuinely held by someone who can measure it.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> the IPP's, which is expensive relative to a utility — but only applied to the last few kilometres, not the backbone.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> renewable collector networks, industrial and mining connections, and the first tranche of an REZ where a small number of sponsors are already committed. <strong>Where it fails:</strong> wherever the shared backbone is the expensive part, because no single generator will pay for a corridor with thirty other future users — this is the classic free-rider problem that pushes the backbone back onto the regulated model.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-state">Model 6</div>
+            <h3>DFI, blended and guarantee-backed</h3>
+            <p class="small">Concessional or semi-concessional lending from multilateral and bilateral institutions, layered with guarantees (political risk, partial credit, liquidity), viability-gap funding and local-currency instruments. The DFI does not usually own or build anything; it changes the risk profile so that a commercial structure becomes bankable, or lengthens tenor beyond what a local market will lend.</p>
+            <p class="small mb-1"><strong>Who carries utilisation risk:</strong> whoever the guarantee covers — usually the sovereign, in the background. The DFI's real product is a transfer of political and currency risk to a balance sheet with more patience than a private lender's.</p>
+            <p class="small mb-1"><strong>Cost of capital:</strong> the political-risk premium it removes is worth several hundred basis points; the currency risk it usually cannot remove is often worth more than that.</p>
+            <p class="small mb-0"><strong>Where it works:</strong> regional interconnection — SAPP's Zimbabwe–Zambia–Mozambique links, the West African Power Pool's Coastal Interconnection, the very large hydro export corridors. <strong>Where it fails:</strong> as a substitute for a functioning tariff. A guarantee can close one deal; it cannot close a decade of deals if the underlying revenue never becomes credible.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h5 fw-bold">The models side by side</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 20%;">Model</th>
+              <th style="width: 15%;">Revenue source</th>
+              <th style="width: 15%;">Utilisation risk</th>
+              <th style="width: 14%;">Cost of capital</th>
+              <th style="width: 18%;">Delivery speed</th>
+              <th style="width: 18%;">Best case use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Regulated base</strong></td>
+              <td>Network tariff, allowed return</td>
+              <td>Customer</td>
+              <td>Lowest among commercial options</td>
+              <td>Slow if the utility is weak; steady if strong</td>
+              <td>Backbone reinforcement on an existing, creditworthy utility</td>
+            </tr>
+            <tr>
+              <td><strong>On-budget</strong></td>
+              <td>Fiscal allocation, sovereign debt</td>
+              <td>Taxpayer</td>
+              <td>Sovereign's</td>
+              <td>Fast if it is a priority for the executive; very slow if not</td>
+              <td>Strategic national corridors, and China-style national programmes</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Availability PPP</strong></td>
+              <td>Availability payment, tendered</td>
+              <td>Payer / customer</td>
+              <td>Project finance premium</td>
+              <td>Fastest for construction, slowest for contracting</td>
+              <td>Where delivery capability is scarce and the payer is creditworthy</td>
+            </tr>
+            <tr>
+              <td><strong>Merchant</strong></td>
+              <td>Congestion rent</td>
+              <td>Sponsor</td>
+              <td>Highest</td>
+              <td>Fast, because there is one decision-maker</td>
+              <td>Short high-value links with structural spreads</td>
+            </tr>
+            <tr>
+              <td><strong>Generator-led</strong></td>
+              <td>PPA or connection charge</td>
+              <td>Generator / offtaker</td>
+              <td>IPP's</td>
+              <td>Fast, and it travels with the generation programme</td>
+              <td>Collector networks, spurs, industrial connections</td>
+            </tr>
+            <tr>
+              <td><strong>DFI / blended</strong></td>
+              <td>Changed risk profile of one of the above</td>
+              <td>Usually sovereign, via guarantee</td>
+              <td>Below-market</td>
+              <td>Slow — procurement and conditions are heavy</td>
+              <td>Cross-border links and markets with no local long-term debt</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-fact mb-0">
+        Note the pattern: <strong>no model puts utilisation risk on anyone who can actually measure it except the generator-led model</strong>, and that model only works for the small end of a network. Every large transmission system in the world therefore socialises utilisation risk, and the only real question is whether the socialising institution is a regulator, a treasury, or a guarantee. The differences in cost of capital between models are, broadly, the price of that choice.
+      </div>
+    </section>
+
+    <section id="risk" class="w-section">
+      <h2>Risk allocation, line by line</h2>
+      <p>Every transmission contract, whatever its label, is a schedule of who carries which risk. The table below is the practical checklist used in due diligence; where a risk has no owner, it becomes a negotiation, and where it has two owners, it becomes a dispute.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 16%;">Risk</th>
+              <th style="width: 30%;">What it actually is</th>
+              <th style="width: 22%;">Who should carry it</th>
+              <th style="width: 32%;">How it is usually handled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Development</strong></td>
+              <td>Route, permits, EIA, servitude negotiation failing after money has been spent</td>
+              <td>Whoever is paid to develop — with a defined recovery if the state abandons the project</td>
+              <td>Development agreements with milestone payments; state-side "change in law" and abandonment compensation</td>
+            </tr>
+            <tr>
+              <td><strong>Construction and completion</strong></td>
+              <td>Cost overrun, delay, contractor insolvency, terrain surprises, cable and tower defects</td>
+              <td>The EPC contractor and its bond, then the sponsor</td>
+              <td>Fixed-price EPC, liquidated damages, performance bonds, parent guarantees, delay LDs matched to the availability revenue start date</td>
+            </tr>
+            <tr>
+              <td><strong>Availability and performance</strong></td>
+              <td>The line is built but unavailable, derated, or has higher losses than specified</td>
+              <td>The operator, funded by the availability regime</td>
+              <td>Availability targets with deductions, a maintenance reserve account, spares holding, incentive/penalty bands</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Demand / utilisation</strong></td>
+              <td>The generation that was meant to use the line is delayed, smaller, or runs less</td>
+              <td>Almost never the sponsor. The payer must accept it, or the deal does not close</td>
+              <td>Availability or regulated revenue decoupled from flow; take-or-pay; a sovereign support agreement; occasionally a minimum-utilisation guarantee</td>
+            </tr>
+            <tr>
+              <td><strong>Regulatory</strong></td>
+              <td>The regulator disallows the capex, cuts the allowed return, or changes the tariff structure mid-life</td>
+              <td>Unavoidably shared</td>
+              <td>Licence and methodology stability clauses, appeal rights, "regulatory asset" protection, and in the last resort a sovereign comfort letter that is only as good as the sovereign</td>
+            </tr>
+            <tr>
+              <td><strong>Currency</strong></td>
+              <td>Revenue in rupiah, rand or naira; debt and equipment in dollars or euros</td>
+              <td>Whoever can hedge it, which is usually nobody for twenty years</td>
+              <td>Local-currency lending where the market exists; indexation of the tariff to the exchange rate (politically explosive); DFI local-currency lines; accepting the mismatch and pricing it</td>
+            </tr>
+            <tr>
+              <td><strong>Political and sovereign</strong></td>
+              <td>Expropriation, licence revocation, payment default by a state utility, convertibility and transfer restrictions</td>
+              <td>MIGA / World Bank guarantee, export credit agency, or the treasury</td>
+              <td>Political risk insurance, partial risk guarantees, escrow, offshore collection accounts, international arbitration seated outside the host state</td>
+            </tr>
+            <tr>
+              <td><strong>Force majeure and security</strong></td>
+              <td>Extreme weather, war, civil unrest, vandalism, cable and conductor theft</td>
+              <td>Insurer for the physical loss; contract for the revenue loss</td>
+              <td>Insurance (with the theft exclusions read carefully), force majeure relief, security arrangements priced into O&M</td>
+            </tr>
+            <tr>
+              <td><strong>Interface</strong></td>
+              <td>The line is ready but the substation is not; the generation is ready but the line is not</td>
+              <td>The party that controls the critical path — which is rarely the same party twice</td>
+              <td>Coordinated commissioning obligations, deemed-completion provisions, a single programme manager with authority over all parties</td>
+            </tr>
+            <tr>
+              <td><strong>Technology and obsolescence</strong></td>
+              <td>Standards change; a corridor is superseded by a route or a technology; HVDC converters date faster than the tower line</td>
+              <td>The owner, over a very long horizon</td>
+              <td>Design life assumptions, refurbishment allowances in the allowed revenue, converter replacement sinking funds</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix-box mb-3">
+        The single most useful test of any transmission financing structure: <strong>find the party that loses money when the line is underused, and check that they signed the document.</strong> A structure where the sponsor is paid on availability, the utility pays from a tariff it may not fully recover, and the regulator has not approved the capex is a structure in which utilisation risk has been placed on the one party that has no say — the customer — without their consent or a regulatory decision to legitimise it. That is where political risk is born.
+      </div>
+    </section>
+<section id="regimes" class="w-section">
+      <h2>Why price regimes change the answer</h2>
+      <p>This is the part most transmission-finance writing skips, and it is the part that determines whether any of the models above is available to you. The price regime — how the wholesale price of electricity is formed, and whether that price varies by location — decides four things at once: whether the benefit of a line can be <em>measured</em>, whether it can be <em>monetised</em>, who is <em>charged</em>, and therefore who is willing to <em>sign</em>.</p>
+
+      <div class="key-fact mb-3">
+        The structural point: <strong>a transmission line's economic value is the congestion it relieves.</strong> In a market with locational prices that value appears as a price difference and is measurable to the rand. In a market with a single national price, congestion produces no price difference at all — it produces a constraint, a dispatch adjustment and a socialised cost. The physical line is identical; the finance is not.
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-vert">Regime A</div>
+            <h3>Vertically integrated, average-cost tariff</h3>
+            <p class="small">One utility, one tariff, no wholesale price. Congestion is not a price event: the utility discovers a constraint, redispatches its own plant, and the cost of that redispatch disappears into the average tariff. Congestion cost is real but unmeasured.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> the only available model is the balance sheet (on-budget or regulated base). The business case for a line is "we forecast that a constraint will bind", which is an engineering study, not a number with a currency sign.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> underinvestment is invisible. Because the cost of <em>not</em> building is smeared across a tariff, no one can show that the line would have paid for itself. This is the single most important reason grids in vertically integrated systems are chronically late.</p>
+            <p class="small mb-0"><strong>Examples:</strong> South Africa until SAWEM, most of sub-Saharan Africa's utilities, the Gulf states' single buyers, historically the whole of Eastern Europe.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-sb">Regime B</div>
+            <h3>Single buyer with regulated or auctioned wires</h3>
+            <p class="small">A central purchaser contracts generation and resells to a distribution company; transmission is a separate regulated utility or a series of competitively auctioned concessions paid a published availability-style tariff. There is no wholesale price for transmission to distort.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> unusually good, because<em> the wire is the only competitive element</em>. India's TBCB model reverse-auctions the transmission tariff — the bidder offering the lowest levelised charge wins — which transfers construction and cost risk while keeping utilisation risk with the beneficiary. Brazil does the same with its transmission auctions.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> the reverse auction rewards the lowest bid, which in a weak contracting state means optimistic bidders, stalled projects and renegotiation. Brazil and India both have long histories of winning bids that could not be delivered.</p>
+            <p class="small mb-0"><strong>Examples:</strong> India, Brazil, Indonesia, and most African single-buyer systems with IPP programmes.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-vert">Regime C</div>
+            <h3>Wholesale pool, one national price, no locational pricing</h3>
+            <p class="small">A competitive wholesale market with a single System Marginal Price, but no zonal or nodal differentiation. Network constraints are handled by running a Constrained Schedule after the Unconstrained one, and the difference is settled as an out-of-market payment recovered as an ancillary service.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> the market clears, but the line still has no price. Its benefit shows up as a <strong>reduction in constrained-off and constrained-on payments</strong> — a measurable, auditable number, but an ancillary cost rather than a market spread. So the investment case must be argued to the regulator as avoided ancillary cost against allowed revenue, not as a merchant opportunity.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> the congestion cost is socialised as uplift across all balance-responsible parties, so nobody can see where it comes from and nobody has an incentive to fix it. The line that would remove the constraint is competing for capex with lines that serve load growth, in a tariff process that only sees one number.</p>
+            <p class="small mb-0"><strong>Examples:</strong> South Africa's SAWEM Phase 1 design, and the pre-zonal versions of several other African and Asian pools.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-lmp">Regime D</div>
+            <h3>Locational marginal pricing (LMP)</h3>
+            <p class="small">Prices are set at each node or zone and therefore differ by location. A constrained corridor produces a persistent price difference; the congestion rent is collected by the system operator and returned to the holders of financial transmission rights. New transmission can be justified by production-cost savings or by the reduction in congestion.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> it makes the line's value visible, which is a genuine advantage — and it is the only regime in which a merchant line is even conceptually possible. The congestion rent becomes a revenue stream, so a sponsor can model it, and the regulated planner can compare a line against a generator.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> the revenue that pays a merchant line is exactly the revenue the line destroys. And because the benefit is measurable in several non-comparable currencies (congestion savings, reliability, capacity deliverability, renewable curtailment avoided, market power mitigation), the approval process becomes a fight about which metric to use.</p>
+            <p class="small mb-0"><strong>Examples:</strong> PJM, MISO, ERCOT, the US north-east ISOs, New Zealand, and in a coarser zonal form Australia's NEM and the Nordic market.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-conc">Regime E</div>
+            <h3>Liberalised market with regulated networks and cross-border allocation</h3>
+            <p class="small">Wholesale prices are locational at national or bidding-zone level; the network is a separately regulated monopoly with a totex allowance and output incentives; and cross-border lines are subject to a cost-benefit analysis followed by a negotiated allocation of costs between the member states that benefit.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> the most sophisticated and the slowest. Nobody disputes that the interconnector is needed; everybody disputes who pays for it, because the benefit lands in one country's prices and the cost in another's tariff. The EU's cross-border cost allocation process exists entirely to make that negotiation tractable.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> process. A corridor that would take four years to build can spend six in consultation, cost-benefit and cost allocation, and the outcome can be a project scaled down to what the least enthusiastic party will accept.</p>
+            <p class="small mb-0"><strong>Examples:</strong> the EU internal market and ENTSO-E's ten-year network development plan; the UK's RIIO arrangements and its cap-and-floor interconnector regime.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="w-card">
+            <div class="regime-tag tag-state">Regime F</div>
+            <h3>State-directed investment, price secondary</h3>
+            <p class="small">The grid is built to a national target — UHV corridors to move coal or hydro, provincial interconnection, renewable bases — and financed by state banks or policy lenders. Tariffs exist but are not the allocator; the balance sheet of the state is.</p>
+            <p class="small mb-1"><strong>What this does to finance:</strong> it removes the constraint that limits every other regime, which is finding a payer who accepts utilisation risk. The state accepts it as a matter of industrial policy.</p>
+            <p class="small mb-1"><strong>The failure mode:</strong> discipline comes from the plan, not from a market, so a wrong plan is expensive and the correction signal arrives very late. Stranded UHV corridors in provinces that did not industrialise as forecast are the visible cost.</p>
+            <p class="small mb-0"><strong>Examples:</strong> China's State Grid and Southern Power Grid build-out; Gulf Cooperation Council interconnection; and, in a smaller form, India's national UHV programme.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h5 fw-bold">The same six regimes, side by side</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 17%;">Regime</th>
+              <th style="width: 15%;">Is congestion priced?</th>
+              <th style="width: 17%;">How the line's benefit is measured</th>
+              <th style="width: 14%;">Who pays</th>
+              <th style="width: 15%;">Can a merchant line exist?</th>
+              <th style="width: 22%;">Typical outcome for grid delivery</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong> · Vertically integrated</td>
+              <td>No — invisible</td>
+              <td>Engineering constraint study</td>
+              <td>Tariff / balance sheet</td>
+              <td>No — there is no price to arbitrage</td>
+              <td>Late, chronically: the cost of not building has no owner</td>
+            </tr>
+            <tr>
+              <td><strong>B</strong> · Single buyer, auctioned wires</td>
+              <td>Administratively</td>
+              <td>System studies, then competitive tariff bid</td>
+              <td>Beneficiaries via a published charge</td>
+              <td>No, but competitive delivery is available</td>
+              <td>Reasonably fast and cheap where contracts are enforced</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>C</strong> · Single national price</td>
+              <td>No — socialised as uplift</td>
+              <td>Avoided constrained-on/off and ancillary cost</td>
+              <td>All market parties, via ancillary uplift</td>
+              <td>No — nothing to collect</td>
+              <td>Middle: a functioning market with an unpriceable bottleneck</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>D</strong> · LMP</td>
+              <td>Yes, at every node</td>
+              <td>Production-cost savings, congestion reduction, reliability</td>
+              <td>Load through locational prices and network charges</td>
+              <td>Yes, in principle and only for short links</td>
+              <td>Faster and more targeted, with better measurement and endless argument about metrics</td>
+            </tr>
+            <tr>
+              <td><strong>E</strong> · Liberalised + regulated networks</td>
+              <td>At zone level, plus explicit CBA</td>
+              <td>Formal cost-benefit analysis and cross-border allocation</td>
+              <td>Customers of the benefiting zones, negotiated</td>
+              <td>Yes for interconnectors, with a cap and floor</td>
+              <td>Technically excellent, procedurally slowest</td>
+            </tr>
+            <tr>
+              <td><strong>F</strong> · State-directed</td>
+              <td>No — the plan is the signal</td>
+              <td>National plan targets</td>
+              <td>The state</td>
+              <td>No</td>
+              <td>Fastest of all, when the plan is right and the fiscal position holds</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h5 fw-bold">The four places a price regime bites hardest</h3>
+      <ul>
+        <li><strong>It decides whether congestion rent exists as an asset.</strong> In regimes A, B, C and F there is no congestion rent to allocate, so the financial transmission right — the instrument that lets a market hedge locational price risk — has nothing to attach to. A country moving to LMP therefore has to build an FTR or CRR market alongside it, or the locational price signal creates a hedge gap that makes long-term contracts bankable only with locational risk priced in.</li>
+        <li><strong>It decides the currency of the business case.</strong> A regulated planner in regime A argues in "avoided constraint hours"; in regime C in "avoided constrained-off payments"; in regime D in "production-cost savings". The same corridor produces three different numbers, and the regulator can only approve one of them. Countries that run a network business case in market-savings terms while running a tariff in cost-of-service terms are asking their regulator to approve something their tariff model cannot see.</li>
+        <li><strong>It decides who can be made to pay for a line that helps a region.</strong> In an LMP market, the benefits of a line to a poor province appear as lower prices there — a transfer that the market can measure but no one has an obligation to pay for. In a socialised-tariff regime, that transfer is automatic. Regime D is more efficient; regime A is more equitable; the choice is a political one wearing an engineering costume.</li>
+        <li><strong>It decides whether private capital can be retained over the long term.</strong> An availability payment survives a change of government better than a congestion rent, because the state's obligation is written down. Where the price regime makes the transmission revenue depend on a market outcome, the sponsor needs a guarantee, and the guarantee is priced — which is why merchant capital is so expensive even where the model is technically available.</li>
+      </ul>
+
+      <div class="warn-box mb-3">
+        The specific tension in South Africa's SAWEM Phase 1 is worth naming, because it is a financing problem disguised as a market-design choice. With one national System Marginal Price and congestion settled through Constrained Schedule Adjustments recovered as an ancillary service, congestion is real but <strong>invisible in the price</strong>. The R200-billion question is therefore "what is the avoided congestion cost of the TDP corridors", and it can only be answered by modelling constrained-off volumes and ancillary costs against a counterfactual network. That is a much harder document to write — and a much harder one for a regulator to interrogate — than an LMP market's observed price spread, which is why the TDP's justification rests on connection capacity and reliability rather than on measured congestion savings. See <a href="curtailment.html">Curtailment</a> and <a href="sawem-smp.html">SMP</a> for how the settlement works.
+      </div>
+
+      <div class="fix-box mb-0">
+        One rule survives every regime: <strong>a tariff below cost recovery makes every financing model fail, and no contract structure can fix it.</strong> If the regulator's allowed revenue is less than the actual cost of money, then in an availability PPP the payer defaults, in a regulated base the utility underinvests, in a merchant line the revenue is capped away, and in a state-directed model the treasury quietly stops prioritising. Regime design determines how efficiently the real cost is discovered; it never determines whether the real cost gets paid.
+      </div>
+    </section>
+<section id="sa" class="w-section">
+      <h2>South Africa: the 2026 position</h2>
+      <p>South Africa is an unusually complete case study, because it has lived through five of the six eras in one century and is currently in the middle of the sixth. The 1923 statutory utility, the 1970s–80s build-out, the 1990s ideological turn to corporatisation, the 2000s and 2010s capital famine while Medupi and Kusile consumed the balance sheet, and now a regulated base supplemented by private delivery through ITIPP.</p>
+
+      <div class="tl mb-4">
+        <div class="tl-item">
+          <div class="ty">1923</div>
+          <p>Escom becomes a statutory public utility under the Electricity Act, with an obligation to supply and a cost-based tariff. The financing model for the next sixty years — borrow against the sovereign, recover through the tariff — is established in this Act.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1945–1975</div>
+          <p>The Highveld build-out: 132 kV, then 275 kV, then 400 kV. Cheap capital, 7%+ demand growth, and a network designed against a forecast rather than a customer. This is the period that built the system South Africa still runs.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1970s–1980s</div>
+          <p>The 765 kV programme is designed to move bulk power from the north-east coalfields and from Cahora Bassa. It is built only partially, because the demand trajectory it was designed for did not arrive. The country's first large stranded-transmission lesson, and the origin of institutional caution about big corridors.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1990s</div>
+          <p>Corporatisation, the first REIPPPP thinking, and the beginning of the policy debate about a separate transmission company and an independent system operator. Transmission investment begins to compete for capital inside a single integrated utility.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2007–2020</div>
+          <p>Medupi and Kusile dominate the capital programme. Transmission capex is squeezed to single-digit billions a year while the generation projects overrun. Demand also flattens after 2008. The result is the very specific situation TDP 2025 now describes: a network adequate for the load it has, and nowhere near adequate for the generation the IRP wants to connect.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2022–2024</div>
+          <p>The transmission constraint becomes binding publicly: the Cape corridors cannot accept more renewable connection without curtailment, the GCCA shows no spare firm capacity in the resource-rich regions, and IGCAR is introduced to ration what exists. ITIPP is conceived as the delivery answer.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1 July 2024</div>
+          <p>The National Transmission Company South Africa (NTCSA) is licensed and begins operating as a separate transmission entity within Eskom Holdings — the legal precondition for a transmission business with its own revenue requirement, its own tariff and the ability to raise money against transmission assets rather than against the group.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2025–2026</div>
+          <p>TDP 2025–2034 published: ~14,000 km, R200–210 billion plus. NERSA's MYPD6 decision sets the multi-year tariff path. ITIPP Stage 1 launches on the highest-priority corridors. SAWEM's Market Code rev 2.3 proceeds toward an April 2027 go-live. The congestion ancillary runs to 31 March 2028. All three tracks — wires, market, and regulation — are now running at the same time, which is progress and also the reason each is a moving target for the others.</p>
+        </div>
+      </div>
+
+      <h3 class="h5 fw-bold">The financing structure, as it actually stands</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Channel</th><th style="width: 26%;">What it funds</th><th style="width: 26%;">Who carries the risk</th><th style="width: 26%;">Constraint today</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>NTCSA regulated revenue</strong></td>
+              <td>The bulk of the TDP: backbone corridors, substations, refurbishment</td>
+              <td>Customers, through the transmission tariff approved by NERSA in MYPD6</td>
+              <td>The allowed revenue is set against an approved capex programme, so under-delivery is not automatically funded; and the tariff path is politically contested in a weak economy</td>
+            </tr>
+            <tr>
+              <td><strong>Eskom Holdings balance sheet</strong></td>
+              <td>Working capital, development costs, some early works</td>
+              <td>Eskom's lenders and the sovereign</td>
+              <td>Group debt in the region of R400–500 billion, with National Treasury's R254 billion debt-relief package (announced 2023, spread over three years) covering a substantial share of interest and principal</td>
+            </tr>
+            <tr>
+              <td><strong>Sovereign support and guarantees</strong></td>
+              <td>Larger project tranches; often a condition of lending</td>
+              <td>The fiscus</td>
+              <td>Guarantee framework capacity and the fiscal consolidation path; every guarantee is a contingent liability</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>ITIPP (private capital)</strong></td>
+              <td>Ring-fenced corridors — Stage 1 covers roughly 2,000–3,000 km of the highest-priority routes</td>
+              <td>Sponsor on construction and availability; NTCSA and ultimately customers on utilisation, through an availability-style payment</td>
+              <td>Contract design, procurement capacity, the credit quality of the payer, and the fact that no ITIPP project has yet reached financial close and COD</td>
+            </tr>
+            <tr>
+              <td><strong>DFIs and export credit</strong></td>
+              <td>Specific corridors, cross-border links, and the equipment supply behind them</td>
+              <td>Usually the sovereign, via guarantee</td>
+              <td>Procurement conditions and lead times; DFI money is slow and its benefit is the tenor rather than the price</td>
+            </tr>
+            <tr>
+              <td><strong>Wheeling and connection charges</strong></td>
+              <td>Specific customer-driven reinforcement; third-party access</td>
+              <td>The wheeling customer, through a use-of-system charge</td>
+              <td>Methodology still being settled; a deep connection can be a fraction of the cost of the reinforcement it triggers, which is the classic cost-allocation problem</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h5 fw-bold">Is the TDP affordable? The arithmetic worth doing</h3>
+      <p>The number that circulates is R200–210 billion, which sounds impossible next to an annual transmission capital budget of R10–12 billion. But capital cost is not the burden; the annuity is. Taking the figure at face value:</p>
+      <div class="formula mb-3">R210bn of transmission capex, assumed evenly over 10 years = R21bn/yr
+  Annualised at a 9% real rate over a 30-year asset life (CRF ≈ 0.097)
+  → roughly R2bn a year per R21bn tranche, and about R20bn a year
+    once the whole programme is in the asset base.
+
+South African transmission throughput is in the region of 200–230 TWh a year.
+R20bn ÷ ~220 TWh ≈ R90/MWh... of capex recovered over 30 years
+→ roughly 9–10 c/kWh if the whole R210bn were charged to energy in one year,
+  or under 1 c/kWh when annualised properly.
+
+The honest version: the full TDP adds something of the order of 1 c/kWh to
+the average tariff once built. The problem was never the customer's ability
+to pay it. The problem is that R21bn a year has to be found and spent by an
+institution whose capex envelope was R10–12bn, at a delivery rate of
+400–600 km/yr against a requirement of 1,400 km/yr.</div>
+      <p>That comparison is the most important single calculation on this page. <strong>The TDP is not expensive per unit of energy delivered. It is expensive per year, relative to a constrained balance sheet and a constrained delivery organisation.</strong> Which is exactly the problem that private delivery capital, ITIPP and a bigger regulated asset base are each trying to solve — and exactly why the binding constraint is now procurement, servitudes, contractor capacity and transformers rather than the cost of money.</p>
+      <div class="key-fact mb-3">
+        There is a corollary that gets missed. A one-cent-per-kWh tariff increase is politically easy in the abstract and difficult in practice when the current tariff is already contentious and arrears are large. A transmission programme is therefore not just a capital-raising problem: it is a sequencing problem, in which the cheapest lines must be built first so that the tariff rises against visibly delivered capacity rather than against a plan.
+      </div>
+
+      <h3 class="h5 fw-bold">What the ITIPP structure has to get right</h3>
+      <ul>
+        <li><strong>The payer must be credible.</strong> An availability payment from a state-owned transmission company is only as good as that company's revenue, which comes from a NERSA-approved tariff. If the tariff does not cover the availability payments, ITIPP has created a claim on the fiscus disguised as a private contract. Expect lenders to require either a guarantee, a letter of comfort, or a direct agreement with NERSA on the pass-through. See <a href="itipp.html">ITIPP</a> and <a href="ntcsa.html">NTCSA</a>.</li>
+        <li><strong>Availability must be defined against an operational test.</strong> "Available" has to mean energised, within specified ratings, and dispatchable — measured by the system operator, not by the owner. Otherwise the sponsor is paid for steel that exists.</li>
+        <li><strong>The interface with NTCSA's own programme has to be managed by one party.</strong> The most likely failure mode for ITIPP is not a bad contract; it is an ITIPP line and an NTCSA substation both being "nearly ready" for two years, with the availability clock running and nobody able to energise.</li>
+        <li><strong>Development risk must be paid for on success, not upfront.</strong> A sponsor bearing five years of at-risk servitude work needs either a development fee on financial close or a state contribution to the early work. Without one, the private sector will bid a risk premium that makes private delivery look expensive and proves the wrong point.</li>
+        <li><strong>Handover must be specified.</strong> At the end of the concession the asset reverts, and the condition it reverts in is a negotiated fact unless the maintenance and handback standard is written into the contract at signature, with a deduction regime.</li>
+      </ul>
+      <div class="warn-box mb-0">
+        The specific South African risk worth naming: ITIPP is being designed at the same time as MYPD6, SAWEM and the congestion-curtailment framework. A transmission payment mechanism that is not reflected in NERSA's allowed revenue, or a network limit that does not flow into SAWEM's Constrained Schedule, will produce a contract that works on paper and a business that loses money in practice. Sequencing the regulatory instruments matters more than the elegance of any one of them.
+      </div>
+    </section>
+
+    <section id="fail" class="w-section">
+      <h2>What goes wrong, and the graveyard</h2>
+      <p>Transmission projects fail in a small number of recognisable ways, and the same ones recur across continents and decades. Studying the failures is more useful than studying the successes, because a successful corridor is a project where none of these happened.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Case</th><th style="width: 24%;">What happened</th><th style="width: 26%;">The financing lesson</th><th style="width: 28%;">The general form</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>South Africa, 765 kV programme, 1980s</strong></td>
+              <td>A very high-voltage backbone designed for a demand trajectory that arrived late or not at all; parts were built, parts deferred indefinitely</td>
+              <td>Designing for the upper bound of a forecast puts the cost of optimism into the tariff for thirty years</td>
+              <td>Over-build against a forecast. The asset is real, the demand is not, and the annuity is unchanged</td>
+            </tr>
+            <tr>
+              <td><strong>Kenya, Lake Turkana wind and its 400 kV evacuation line</strong></td>
+              <td>The wind farm was complete before the transmission line was, and capacity payments ran on a plant that could not export</td>
+              <td>A transmission delay is not a transmission cost — it becomes a generation cost, paid under a take-or-pay-style PPA, and it is far larger than the line</td>
+              <td>Interface risk between generation and wires. The classic sequencing failure, and the reason commissioning obligations must be written together</td>
+            </tr>
+            <tr>
+              <td><strong>Germany, SuedLink and the north–south HVDC corridors</strong></td>
+              <td>Announced in the early 2010s, repeatedly re-routed and delayed; undergrounding requirements changed the cost and the schedule</td>
+              <td>Even with unlimited capital, sovereign credit and a regulator, a corridor can be delayed a decade by consent and public opposition</td>
+              <td>Consent risk dominates capital risk in wealthy democracies. Money cannot buy a servitude</td>
+            </tr>
+            <tr>
+              <td><strong>Nigeria, transmission management contract</strong></td>
+              <td>A private operator was brought in to run the state transmission company under a management contract; the arrangement ended early after limited results</td>
+              <td>Bringing in operating capability without resolving tariff, funding and ownership does not fix a grid</td>
+              <td>Institutional reform substituted for capital. Management contracts transfer skill, not risk</td>
+            </tr>
+            <tr>
+              <td><strong>Alberta and several US merchant projects</strong></td>
+              <td>Merchant transmission was tried and largely abandoned in favour of regulated expansion; several proposed lines failed at the permitting stage after years of development spend</td>
+              <td>The merchant model requires a revenue stream that survives its own success, and a permitting process that a private developer can navigate</td>
+              <td>The congestion-rent paradox: the line pays for itself only while it is needed, and stops paying when it works</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>California, Path 15 (a rare merchant success)</strong></td>
+              <td>A constrained 500 kV path was upgraded by a merchant developer with long-term transmission rights sold to anchor users</td>
+              <td>Merchant transmission can work when the line is short, the constraint is structural, and anchor customers contract for the capacity in advance</td>
+              <td>Anchor-tenant economics, not merchant economics. The revenue came from users, not from the spread</td>
+            </tr>
+            <tr>
+              <td><strong>Australia, EnergyConnect and HumeLink</strong></td>
+              <td>Major regulated interconnectors approved through a formal cost-benefit process, then hit cost overruns and schedule slips that changed the approved cost after the fact</td>
+              <td>A regulated base absorbs a cost overrun, but it does so through a tariff increase and a regulator inquiry — a political cost even when the money is available</td>
+              <td>Even the best process does not price construction risk accurately; the question is who pays when the estimate was wrong</td>
+            </tr>
+            <tr>
+              <td><strong>Brazil and India, transmission auctions</strong></td>
+              <td>Reverse auctions produced very low winning tariffs, and a recurring pattern of winning bidders who could not deliver, followed by renegotiation or replacement</td>
+              <td>A competitive tender transfers cost risk only if the bidder's balance sheet can absorb being wrong</td>
+              <td>The winner's curse in a low-bid auction on an asset whose cost is uncertain by a factor of two</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        Read the table as a checklist for ITIPP and the TDP. None of these failures was primarily a shortage of capital. They were: demand forecast error, sequencing between generation and wires, consent, institutional capability, the merchant revenue paradox, cost-estimate error, and low-bid selection. A financing structure can make several of those worse — but it can only fix the last two.
+      </div>
+    </section>
+<section id="calc" class="w-section">
+      <h2>Worked model: what a corridor must earn</h2>
+      <p>This model answers the question every transmission business case is really about: given a corridor of a certain length and cost, what tariff does it need in order to pay for itself — and how violently does that answer move with utilisation? It is a simplified annuity calculation, not a regulated revenue requirement: it ignores working capital, construction-period interest, tax, depreciation profile and losses. But it gets the two trade-offs that matter exactly right.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <div class="calc-label">Corridor length <span class="calc-unit">km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tLen" min="10" max="1500" step="10" value="300">
+                <input type="number" class="form-control form-control-sm" id="tLenNum" min="10" max="2000" step="10" value="300" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Line cost <span class="calc-unit">R million / km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tPerKm" min="5" max="200" step="1" value="40">
+                <input type="number" class="form-control form-control-sm" id="tPerKmNum" min="5" max="400" step="1" value="40" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Substations & compensation <span class="calc-unit">R million total</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tSubs" min="0" max="20000" step="250" value="2500">
+                <input type="number" class="form-control form-control-sm" id="tSubsNum" min="0" max="50000" step="250" value="2500" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Cost of capital (real) <span class="calc-unit">% per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tWacc" min="3" max="20" step="0.25" value="9">
+                <input type="number" class="form-control form-control-sm" id="tWaccNum" min="1" max="30" step="0.25" value="9" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Asset life <span class="calc-unit">years</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tLife" min="15" max="50" step="5" value="30">
+                <input type="number" class="form-control form-control-sm" id="tLifeNum" min="10" max="60" step="5" value="30" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">O&M <span class="calc-unit">% of capex per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tOm" min="0" max="5" step="0.1" value="1.2">
+                <input type="number" class="form-control form-control-sm" id="tOmNum" min="0" max="10" step="0.1" value="1.2" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Firm transfer capacity <span class="calc-unit">MW</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tCap" min="100" max="4000" step="50" value="1200">
+                <input type="number" class="form-control form-control-sm" id="tCapNum" min="50" max="8000" step="50" value="1200" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="calc-label">Average utilisation <span class="calc-unit">% of capacity, annual</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="tUtil" min="5" max="100" step="1" value="45">
+                <input type="number" class="form-control form-control-sm" id="tUtilNum" min="1" max="100" step="1" value="45" style="width: 92px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-2" id="tReset">Reset to a 300 km, 400 kV corridor</button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <div class="res-box res-capex">
+                  <div class="rl">Total capex</div>
+                  <div class="rv" id="resCapex">—</div>
+                  <div class="rn" id="resCapexNote">—</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-annuity">
+                  <div class="rl">Annual revenue needed</div>
+                  <div class="rv" id="resAnnuity">—</div>
+                  <div class="rn" id="resAnnuityNote">—</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="res-box res-tariff">
+                  <div class="rl">Cost per MWh delivered</div>
+                  <div class="rv" id="resTariff">—</div>
+                  <div class="rn" id="resTariffNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box">
+                  <div class="rl">Capex per kW of capacity</div>
+                  <div class="rv" id="resPerKw">—</div>
+                  <div class="rn" id="resPerKwNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box res-compare">
+                  <div class="rl">Utilisation needed for R150/MWh</div>
+                  <div class="rv" id="resBreak">—</div>
+                  <div class="rn" id="resBreakNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="tariffChart" aria-label="Cost per MWh against utilisation"></div>
+              <div class="legend mt-1">
+                <span class="me-3"><i style="background:#00b3b8;"></i>Cost per MWh</span>
+                <span class="me-3"><i style="background:#212529;"></i>Your utilisation</span>
+                <span><i style="background:#43a047;"></i>R150/MWh reference</span>
+              </div>
+              <p class="small text-muted mb-1 mt-2" id="calcFoot2">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-3">Three things to watch as you move the sliders:</p>
+      <ul>
+        <li><strong>Utilisation dominates everything.</strong> Double the length and the cost per MWh doubles. Double the utilisation and the cost per MWh halves. Nothing else in the model has that much leverage — which is why siting generation near existing corridors is worth more than negotiating the cost of steel.</li>
+        <li><strong>The cost of capital is a multiplier, not an adjustment.</strong> Going from 9% to 15% real — which is roughly the difference between a utility-backed regulated asset and an unguaranteed emerging-market project — adds about half again to the annual revenue requirement, forever. This is the entire reason ITIPP's value depends on the payer's credit rather than on the contractor's efficiency.</li>
+        <li><strong>A short line looks cheap per MWh and is not cheap per kW.</strong> The capex-per-kW figure is the one that matters when you are comparing a line against other ways of delivering the same capacity — a battery, a gas peaker, or a different generation site.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        Use the model to test the case that matters in South Africa. A 400 kV corridor at R40 million a kilometre, 300 km long, carrying 1,200 MW runs at a few hundred rand per MWh if it is 45% used — and well over R600/MWh at 20%. That is not an argument against building it: it is an argument for the sequencing question the TDP and IRP jointly answer, which is where the generation goes relative to the wire.
+      </div>
+    </section>
+<section id="future" class="w-section">
+      <h2>Where this is heading</h2>
+      <p>Six shifts are changing how transmission gets built and paid for, and all six are visible in South Africa's 2026 programme rather than being theoretical.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>1. From "big steel" to a portfolio of options</h3>
+            <p class="small mb-0">Grid-enhancing technologies — dynamic line rating, topology optimisation, advanced high-temperature low-sag conductor, power flow control — deliver capacity in months rather than a decade and cost a small fraction of a new corridor. They do not replace reinforcement, but they shift the question from "which line" to "what is the cheapest sequence of small and large interventions". For the financing model, this is awkward: a regulated base is built for large assets with thirty-year lives, and GETs arrive as procurement of software and services. See <a href="dynamic-line-rating.html">Dynamic line rating</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>2. Independent transmission becomes a sector</h3>
+            <p class="small mb-0">A decade ago there were almost no pure transmission developers. There are now funds, contractors and utilities building a business around availability-based transmission concessions in Brazil, Chile, India, and increasingly in Africa. ITIPP is South Africa's entry into that market. The consequence is a real one: transmission development becomes a business with a pipeline, a supply chain and a return expectation, rather than a task inside a state monopoly.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>3. Supply chain and skills replace capital as the constraint</h3>
+            <p class="small mb-0">Transformer and switchgear lead times of two to four years, a global shortage of qualified linesmen and high-voltage engineers, and a very small number of HVDC vendors are now the hard limits. Money can be raised at short notice; a 765 kV transformer cannot. This is why "delivery capability" has displaced "financing gap" in the language of every serious grid plan, South Africa's included.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>4. Anticipatory investment gets a formal place</h3>
+            <p class="small mb-0">The historic rule was that a line must be justified by identified generation or demand. That rule guarantees the grid is always behind. Regulators and governments are introducing explicit anticipatory mechanisms — strategic investment funds, uncertainty mechanisms in price controls, and REZ-level pre-build — that accept the risk of building ahead of need rather than the certainty of building too late. Whether these survive their first stranded asset is the test.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>5. Guarantees and blended finance get institutionalised</h3>
+            <p class="small mb-0">The shift in development finance is from lending to a utility toward providing the guarantee that makes a private structure bankable — political risk cover, partial credit guarantees, liquidity backstops, local-currency facilities. The MDB reform agenda pushes in the same direction: more guarantee capacity per dollar of capital. For a country like South Africa, the practical question is not whether a guarantee exists but whether it is available for a transmission corridor rather than only for generation.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>6. Consent becomes the binding constraint in rich and poor countries alike</h3>
+            <p class="small mb-0">The German, British, Australian and American experience all point the same way: the technical and financial problems are solvable, and the social ones are not. Corridor selection, compensation, benefit-sharing with host communities, and honest engagement now determine a project's schedule more than the cost of capital does. Any transmission programme that treats consent as a permitting formality will be delivered late.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-fact mb-0">
+        The synthesising point: for most of the twentieth century, transmission was a solved technical problem financed by a state that had no alternative. In the twenty-first it is a financeable technical problem whose constraint has moved to delivery. Every reform now on the table — ITIPP, anticipatory investment, guarantees, GETs — is an attempt to build institutional capability faster than the wires can be built. That is a harder problem than capital, and it is the actual subject of transmission development finance in 2026.
+      </div>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Signal</th><th style="width: 34%;">Why it matters</th><th style="width: 40%;">What specifically to look for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>The first ITIPP financial close</strong></td>
+              <td>It is the moment the programme stops being a policy and becomes a precedent — the template every later project will be priced against</td>
+              <td>The identity of the lenders, the shape of the payment mechanism, whether a government guarantee was required, the tenor achieved, and the identity of the offtaker of last resort</td>
+            </tr>
+            <tr>
+              <td><strong>NTCSA's delivered kilometres</strong></td>
+              <td>The single number that determines whether the TDP is real: commissioned line built per year against a requirement near 1,400 km</td>
+              <td>Annual report and TDP progress updates; energised kilometres rather than kilometres under construction</td>
+            </tr>
+            <tr>
+              <td><strong>NERSA's treatment of transmission revenue</strong></td>
+              <td>The allowed return and the capex allowance determine whether NTCSA can fund the programme at all, and whether an availability payment is ultimately affordable</td>
+              <td>MYPD7 and any separate transmission revenue decision; whether unbundled transmission tariffs appear properly; whether capex is allowed on an ex-ante basis</td>
+            </tr>
+            <tr>
+              <td><strong>The cost of a transmission concession</strong></td>
+              <td>A large spread between the regulated cost of capital and the private one is the price of private delivery capacity — and it should be compared against the cost of the delay it removes</td>
+              <td>Bid tariffs or availability payments; how many bidders; whether international transmission developers bid at all</td>
+            </tr>
+            <tr>
+              <td><strong>Transformer and equipment lead times</strong></td>
+              <td>An unglamorous number that can silently set the schedule for the entire programme</td>
+              <td>Order books of the major OEMs; whether NTCSA pre-orders long-lead equipment ahead of project approval, which requires a regulatory mechanism to allow it</td>
+            </tr>
+            <tr>
+              <td><strong>SAWEM's network-limit treatment</strong></td>
+              <td>How the Constrained Schedule reflects real network capability determines whether transmission constraints are priced, socialised, or both</td>
+              <td>Market Code clauses on network limits and ancillary recovery; whether zonal pricing is reconsidered after Phase 1</td>
+            </tr>
+            <tr>
+              <td><strong>The 2028 end of the congestion ancillary</strong></td>
+              <td>The Cape curtailment framework is the current substitute for wires, and it expires — the review is the natural moment for a transmission-based answer</td>
+              <td>NTCSA six-monthly reports; NERSA's position on extension or replacement; whether the 4% cap is relaxed or deepened</td>
+            </tr>
+            <tr>
+              <td><strong>Grid-enhancing technology pilots</strong></td>
+              <td>Cheap capacity that can be delivered in a year rather than a decade, and the fastest possible answer to a constraint</td>
+              <td>Any NTCSA pilot of dynamic line rating, reconductoring with advanced conductor, or topology optimisation on a binding corridor</td>
+            </tr>
+            <tr>
+              <td><strong>Servitude and land reform in practice</strong></td>
+              <td>The consent bottleneck decides schedules, and South Africa's compensation and expropriation practice is unsettled</td>
+              <td>Published corridor route approvals; litigation over servitudes; whether a streamlined land-acquisition mechanism is legislated</td>
+            </tr>
+            <tr>
+              <td><strong>Transmission procurement by private offtakers</strong></td>
+              <td>The scope for third-party and private transmission beyond ITIPP, and whether open access becomes real</td>
+              <td>Wheeling rules; whether an IPP can fund and own a shared corridor; the treatment of deep connection charges</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Sources and basis. South African figures: TDP 2025–2034 (~14,000 km, R200–210bn, ~R20bn a year against ~R10–12bn historical transmission capex), ITIPP Stage 1 (~2,000–3,000 km ring-fenced), the ~33,000 km existing high-voltage network, construction capability of ~400–600 km a year, transformer lead times of three years plus, and the connection-capacity and curtailment framework on the <a href="curtailment.html">Curtailment</a> page. Institutional facts: NTCSA licensed and operating from 1 July 2024; National Treasury's R254bn Eskom debt-relief package announced 2023; NERSA MYPD6 multi-year decision. International material: Ofgem RIIO-2 and RIIO-T2 price controls and the cap-and-floor interconnector regime; ENTSO-E ten-year network development planning and EU cross-border cost allocation; PJM/MISO/ERCOT market and transmission planning; India's TBCB reverse-auction framework; Brazil's transmission auctions; FERC Order 1000 and the US merchant transmission experience; IEA World Energy Investment tracking of transmission and distribution spend; World Bank and AfDB guarantee and blended-finance instruments. Case material is drawn from published accounts of the Lake Turkana evacuation line, Germany's SuedLink, Nigeria's transmission management contract, Alberta's merchant transmission experience, California's Path 15, and Australian interconnector cost reviews; characterisations are summaries and should be checked against primary sources before being relied on commercially. All cost, tariff and annuity figures are indicative orders of magnitude for teaching purposes, not South African contract prices, and the calculator is a simplified annuity model, not a regulatory revenue requirement.</p>
+    </section>
+<hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="TDP2025.html" class="btn btn-outline-success btn-sm">TDP 2025–2034</a>
+      <a href="itipp.html" class="btn btn-outline-success btn-sm">ITIPP</a>
+      <a href="ntcsa.html" class="btn btn-outline-success btn-sm">NTCSA</a>
+      <a href="ntcsa-contractors.html" class="btn btn-outline-success btn-sm">NTCSA contractors</a>
+      <a href="curtailment.html" class="btn btn-outline-success btn-sm">Curtailment</a>
+      <a href="wheeling.html" class="btn btn-outline-success btn-sm">Wheeling</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="lcot.html" class="btn btn-outline-success btn-sm">LCOT (World Bank)</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TARGET_TARIFF = 150;
+
+      function number(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+      function group(n) { return Math.round(n).toLocaleString('en-US'); }
+
+      function crf(rate, years) {
+        var r = rate / 100;
+        if (r <= 0) return 1 / years;
+        return r / (1 - Math.pow(1 + r, -years));
+      }
+
+      function model(inputs, utilisationPct) {
+        var capex = inputs.length * inputs.perKm + inputs.subs; // R million
+        var annual = capex * crf(inputs.wacc, inputs.life) + capex * inputs.om / 100;
+        var energy = inputs.capacity * 8760 * (utilisationPct / 100); // MWh/yr
+        var tariff = energy > 0 ? (annual * 1e6) / energy : Infinity;
+        return { capex: capex, annual: annual, tariff: tariff, energy: energy };
+      }
+
+      function readInputs() {
+        return {
+          length: clamp(number('tLenNum', 300), 1, 5000),
+          perKm: clamp(number('tPerKmNum', 40), 0, 1000),
+          subs: clamp(number('tSubsNum', 2500), 0, 100000),
+          wacc: clamp(number('tWaccNum', 9), 0.5, 40),
+          life: clamp(number('tLifeNum', 30), 5, 80),
+          om: clamp(number('tOmNum', 1.2), 0, 15),
+          capacity: clamp(number('tCapNum', 1200), 10, 20000),
+          util: clamp(number('tUtilNum', 45), 1, 100)
+        };
+      }
+
+      function drawChart(current, util) {
+        var host = document.getElementById('tariffChart');
+        if (!host) return;
+
+        var width = 640, height = 280;
+        var padL = 62, padR = 14, padT = 14, padB = 36;
+        var plotW = width - padL - padR;
+        var plotH = height - padT - padB;
+
+        var yMax = Math.max(current.tariff * 1.2, TARGET_TARIFF * 1.6, 300);
+        var yStep = yMax > 2400 ? 500 : (yMax > 1200 ? 250 : (yMax > 600 ? 100 : 50));
+        yMax = Math.ceil(yMax / yStep) * yStep;
+
+        function x(u) { return padL + ((u - 5) / 95) * plotW; }
+        function y(v) { return padT + plotH - (clamp(v, 0, yMax) / yMax) * plotH; }
+
+        var curve = [];
+        for (var u = 5; u <= 100.001; u += 1) {
+          var m = model(current, u);
+          curve.push({ u: u, t: m.tariff });
+        }
+
+        var parts = [];
+        parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" role="img">');
+        parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#fbfdfc" stroke="#212529" stroke-width="1.5"/>');
+
+        for (var g = 0; g <= yMax; g += yStep) {
+          var gy = y(g);
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plotW) + '" y2="' + gy + '" stroke="#dfe7e3" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" font-size="11" fill="#6c757d" text-anchor="end">R' + group(g) + '</text>');
+        }
+        for (var t = 10; t <= 100; t += 10) {
+          var tx = x(t);
+          parts.push('<line x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + (padT + plotH) + '" stroke="#eef3f0" stroke-width="1"/>');
+          parts.push('<text x="' + tx + '" y="' + (padT + plotH + 16) + '" font-size="11" fill="#6c757d" text-anchor="middle">' + t + '%</text>');
+        }
+        parts.push('<text x="' + (padL + plotW / 2) + '" y="' + (height - 4) + '" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">AVERAGE UTILISATION OF THE CORRIDOR</text>');
+        parts.push('<text transform="translate(14,' + (padT + plotH / 2) + ') rotate(-90)" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">COST PER MWh DELIVERED (R)</text>');
+
+        // target line
+        if (TARGET_TARIFF <= yMax) {
+          var ty = y(TARGET_TARIFF);
+          parts.push('<line x1="' + padL + '" y1="' + ty + '" x2="' + (padL + plotW) + '" y2="' + ty + '" stroke="#43a047" stroke-width="2.5" stroke-dasharray="7 5"/>');
+        }
+
+        // curve, only from where it fits inside the plot
+        var d = '';
+        var started = false;
+        curve.forEach(function (p) {
+          if (p.t > yMax) return;
+          d += (started ? 'L' : 'M') + x(p.u).toFixed(1) + ' ' + y(p.t).toFixed(1) + ' ';
+          started = true;
+        });
+        if (d) parts.push('<path d="' + d + '" fill="none" stroke="#00b3b8" stroke-width="3"/>');
+
+        var markerX = x(util);
+        parts.push('<line x1="' + markerX + '" y1="' + padT + '" x2="' + markerX + '" y2="' + (padT + plotH) + '" stroke="#212529" stroke-width="2" stroke-dasharray="5 4"/>');
+        parts.push('<circle cx="' + markerX + '" cy="' + y(current.tariff) + '" r="5" fill="#212529"/>');
+
+        parts.push('</svg>');
+        host.innerHTML = parts.join('');
+      }
+
+      function update() {
+        var inputs = readInputs();
+        var current = model(inputs, inputs.util);
+
+        var capexBox = document.getElementById('resCapex');
+        capexBox.textContent = 'R ' + (current.capex / 1000).toFixed(1) + 'bn';
+        document.getElementById('resCapexNote').textContent =
+          group(inputs.length) + ' km × R' + group(inputs.perKm) + 'm/km + R' + group(inputs.subs) + 'm of substations';
+
+        document.getElementById('resAnnuity').textContent = 'R ' + group(current.annual) + 'm';
+        document.getElementById('resAnnuityNote').textContent =
+          'capital recovery factor ' + crf(inputs.wacc, inputs.life).toFixed(3) +
+          ' at ' + inputs.wacc.toFixed(2) + '% over ' + inputs.life + ' years, plus ' + inputs.om.toFixed(1) + '% O&M';
+
+        var tariffBox = document.getElementById('resTariff');
+        tariffBox.textContent = 'R ' + group(current.tariff);
+        tariffBox.style.color = current.tariff <= TARGET_TARIFF ? '#1b5e20' : (current.tariff <= 400 ? '#8d6e00' : '#b71c1c');
+        document.getElementById('resTariffNote').textContent =
+          (current.energy / 1e6).toFixed(1) + ' TWh a year at ' + inputs.util + '% of ' + group(inputs.capacity) + ' MW';
+
+        var perKw = current.capex * 1000 / inputs.capacity;
+        var perKwBox = document.getElementById('resPerKw');
+        perKwBox.textContent = 'R ' + group(perKw) + '/kW';
+        perKwBox.style.color = perKw > 20000 ? '#b71c1c' : (perKw > 10000 ? '#8d6e00' : '#1b5e20');
+        document.getElementById('resPerKwNote').textContent =
+          'capex ÷ firm transfer capacity — compare against a generator or a battery at the same capacity';
+
+        var requiredUtil = (current.annual * 1e6) / (TARGET_TARIFF * inputs.capacity * 8760) * 100;
+        var breakBox = document.getElementById('resBreak');
+        if (requiredUtil <= 100) {
+          breakBox.textContent = requiredUtil.toFixed(0) + '%';
+          breakBox.style.color = requiredUtil <= inputs.util ? '#1b5e20' : (requiredUtil <= 60 ? '#8d6e00' : '#b71c1c');
+          document.getElementById('resBreakNote').textContent =
+            requiredUtil <= inputs.util
+              ? 'you are above it — the corridor can pay for itself at this tariff'
+              : 'you need ' + (requiredUtil - inputs.util).toFixed(0) + ' points more utilisation than you have';
+        } else {
+          breakBox.textContent = 'not reachable';
+          breakBox.style.color = '#b71c1c';
+          document.getElementById('resBreakNote').textContent =
+            'even at 100% utilisation this corridor costs more than R' + TARGET_TARIFF + '/MWh';
+        }
+
+        var foot = document.getElementById('calcFoot2');
+        foot.textContent = 'At ' + group(inputs.capacity) + ' MW and ' + inputs.util + '% utilisation the corridor costs R'
+          + group(current.tariff) + '/MWh to deliver. Halve the utilisation and it costs about R'
+          + group(model(inputs, Math.max(1, inputs.util / 2)).tariff) + '/MWh. Raise the cost of capital from '
+          + inputs.wacc.toFixed(2) + '% to ' + (inputs.wacc + 6).toFixed(2) + '% and it costs R'
+          + group(model({ length: inputs.length, perKm: inputs.perKm, subs: inputs.subs, wacc: inputs.wacc + 6, life: inputs.life, om: inputs.om, capacity: inputs.capacity }, inputs.util).tariff)
+          + '/MWh — the same steel, financed worse.';
+
+        drawChart(current, inputs.util);
+      }
+
+      var pairs = [
+        ['tLen', 'tLenNum', 10, 2000, 300],
+        ['tPerKm', 'tPerKmNum', 5, 400, 40],
+        ['tSubs', 'tSubsNum', 0, 50000, 2500],
+        ['tWacc', 'tWaccNum', 1, 30, 9],
+        ['tLife', 'tLifeNum', 10, 60, 30],
+        ['tOm', 'tOmNum', 0, 10, 1.2],
+        ['tCap', 'tCapNum', 50, 8000, 1200],
+        ['tUtil', 'tUtilNum', 1, 100, 45]
+      ];
+
+      pairs.forEach(function (p) {
+        var slider = document.getElementById(p[0]);
+        var box = document.getElementById(p[1]);
+        if (!slider || !box) return;
+        slider.addEventListener('input', function () {
+          box.value = slider.value;
+          update();
+        });
+        box.addEventListener('input', function () {
+          var v = parseFloat(box.value);
+          if (isFinite(v)) slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+        box.addEventListener('blur', function () {
+          var v = parseFloat(box.value);
+          box.value = isFinite(v) ? clamp(v, p[2], p[3]) : p[4];
+          slider.value = clamp(parseFloat(box.value), parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+      });
+
+      var resetBtn = document.getElementById('tReset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          var defaults = {
+            tLen: 300, tLenNum: 300,
+            tPerKm: 40, tPerKmNum: 40,
+            tSubs: 2500, tSubsNum: 2500,
+            tWacc: 9, tWaccNum: 9,
+            tLife: 30, tLifeNum: 30,
+            tOm: 1.2, tOmNum: 1.2,
+            tCap: 1200, tCapNum: 1200,
+            tUtil: 45, tUtilNum: 45
+          };
+          Object.keys(defaults).forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.value = defaults[k];
+          });
+          update();
+        });
+      }
+
+      update();
+    })();
+  </script>
+</body>
+</html>

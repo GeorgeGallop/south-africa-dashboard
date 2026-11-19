@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NTCSA Contractors • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 24%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card { background: #fff; border: 1px solid #dcece4; border-radius: 12px; padding: 1rem 1.1rem; height: 100%; }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .gap-box { background: #fff4e5; border-left: 5px solid #e65100; border-radius: 8px; padding: 1rem 1.15rem; }
+    .gap-box h4 { font-size: 0.98rem; font-weight: 800; color: #b23c00; margin-bottom: 0.6rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+
+    .panel-head {
+      display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap;
+      background: #002395; color: #fff;
+      border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.9rem;
+    }
+    .panel-head .pn { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; }
+    .panel-head .pc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; background: rgba(255,255,255,0.16); padding: 2px 8px; border-radius: 6px; }
+    .panel-head.epc { background: #007A4D; }
+    .panel-head.pc2 { background: #002395; }
+    .panel-head.con { background: #455a64; }
+
+    .co-card {
+      background: #fff; border: 1px solid #dcece4; border-radius: 10px;
+      padding: 0.8rem 0.9rem; height: 100%;
+      border-top: 4px solid #00b3b8;
+    }
+    .co-card.epc-top { border-top-color: #007A4D; }
+    .co-card.multi { border-top-color: #ffb300; }
+    .co-name { font-weight: 800; font-size: 0.94rem; color: #002395; line-height: 1.2; }
+    .co-tag {
+      display: inline-block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 7px; border-radius: 4px;
+      background: #e3f2fd; color: #0d47a1; margin: 0.35rem 0.25rem 0.35rem 0;
+    }
+    .co-tag.hv { background: #e8f5e9; color: #1b5e20; }
+    .co-tag.sub { background: #fff3e0; color: #e65100; }
+    .co-tag.live { background: #f3e5f5; color: #6a1b9a; }
+    .co-tag.large { background: #eceff1; color: #263238; }
+    .co-card p { font-size: 0.83rem; margin-bottom: 0; }
+    .co-sub { font-size: 0.72rem; color: #6c757d; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .co-roster { font-size: 0.86rem; }
+    .co-roster li { margin-bottom: 0.2rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="ntcsa.html" class="btn btn-light btn-sm">NTCSA</a>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · <a href="ntcsa.html">NTCSA</a> · Contractors</p>
+    <h1 class="display-6 fw-bold text-sa-green">NTCSA Overhead Line Contractor Panels</h1>
+    <p class="lead">In August 2024 NTCSA signed long-term framework agreements with 19 South African companies for overhead line construction, arranged into three panels — EPC, PC and Construction. This page is the roster: who is on each panel, what each firm actually does, and what the panel as a group still cannot deliver that the market needs.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">19 companies · 3 panels</span>
+      <span class="status-badge status-consolidation ms-1">~R32bn over 8 years</span>
+      <span class="status-badge status-watch ms-1">80–90% of build contracted out</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>Signed</th><td>August 2024 — framework agreements with 19 local companies, structured into three panels (EPC, PC, Construction) with overlap across panels.</td></tr>
+        <tr><th>Programme value</th><td>On the order of <strong>R32 billion over eight years</strong> for the overhead line programme associated with the panels.</td></tr>
+        <tr><th>What NTCSA keeps in-house</th><td>Planning, standards, owners' engineer oversight, quality assurance and coordination. The physical work — design detail, procurement, tower erection, conductor stringing, testing and commissioning — is contracted out, with <strong>80–90% of the physical build</strong> expected to be executed by the private sector.</td></tr>
+        <tr><th>Panel sizing</th><td><strong>EPC</strong> — typically 5 companies. <strong>PC</strong> — typically 9. <strong>Construction</strong> — typically 17, with overlap across panels. Companies on a panel compete for individual project tenders rather than holding guaranteed volume.</td></tr>
+        <tr><th>Refresh</th><td>The <strong>EPC panel is reopened annually, around July</strong>, so new entrants can join. The other panels are refreshed less frequently.</td></tr>
+        <tr><th>Capacity context</th><td>Industry delivery capacity has historically run at about <strong>800 km/year</strong> against a required average nearer <strong>1,400 km/year</strong> to deliver the TDP's ~14,500 km by the mid-2030s. NTCSA runs a line contractor incubation programme to grow local capacity.</td></tr>
+        <tr><th>Source document</th><td><a href="../documents/NTCSA_Transmission_Build_Plan_and_Opportunity.pdf" target="_blank" rel="noopener">NTCSA Transmission Infrastructure Build Plan — Contractor Panels, Delivery Model, Gaps and Strategic Fit <span class="small">(PDF, opens in a new tab)</span></a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#model">How NTCSA delivers the build</a> ·
+        <a href="#panel-epc">Panel 1 — EPC</a> ·
+        <a href="#panel-pc">Panel 2 — PC</a> ·
+        <a href="#panel-con">Panel 3 — Construction</a> ·
+        <a href="#all19">All 19 companies at a glance</a> ·
+        <a href="#gaps">What is missing across the three panels</a> ·
+        <a href="#opportunity">Where the market gap sits</a> ·
+        <a href="#documents">Documents</a>
+      </div>
+    </div>
+
+    <div class="warn-box mb-4">
+      <strong>On the panel split.</strong> NTCSA has not published a per-company EPC / PC / Construction assignment, and many of these firms are capable of more than one category. The panel membership shown below is a reconstruction from each company's published capability and award record, constrained by the panel sizes NTCSA has stated (5 / 9 / 17 with overlap). Treat the panel placement as indicative and verify it directly with NTCSA or the contractor before using it commercially.
+    </div>
+
+<section id="model" class="w-section">
+      <h2>How NTCSA delivers the build</h2>
+      <p>The National Transmission Company South Africa became operational as an independent entity on <strong>1 July 2024</strong>, taking over the transmission function from Eskom. Its mandate is the Transmission Development Plan: roughly <strong>14,500 km of new lines and substantial transformer capacity by the mid-2030s</strong>, mostly to connect renewables in the Cape provinces and the Northern Cape solar belt.</p>
+      <p>NTCSA does not primarily self-perform. Internal teams hold planning, standards, owners' engineer oversight, quality assurance and coordination. Everything physical — design detail, procurement, tower erection, conductor stringing, testing and commissioning — goes to contractors, and NTCSA expects <strong>80–90% of the physical build</strong> to be executed by the private sector.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The three panels</h3>
+            <p class="small mb-0">EPC carries full turnkey responsibility: design, procurement, construction, testing and handover. PC covers procurement and construction with less full engineering. Construction is primarily execution. Panels are pools to compete from, not allocations of work.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The volume problem</h3>
+            <p class="small mb-0">Delivery capacity has run near 800 km/year against a TDP requirement averaging about 1,400 km/year. Even with 19 contracted firms plus an incubation programme, the industry cannot yet string at the rate the plan assumes — which is why every hour saved per kilometre matters.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>The commercial shape</h3>
+            <p class="small mb-0">About R32 billion over eight years across the panel programme. Contracts are awarded per project through competitive tender inside the panel, so a panel seat buys eligibility, not revenue — and the EPC panel reopens each July, which is the practical entry point for a new capability.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 18%;">Panel</th><th style="width: 10%;">Size</th><th style="width: 38%;">Scope carried</th><th style="width: 34%;">Who it suits</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>EPC</strong></td>
+              <td>~5</td>
+              <td>Full turnkey — design, procurement, construction, testing, commissioning and handover, with performance accountability to NTCSA.</td>
+              <td>Firms with engineering depth, the balance sheet for package risk, and a delivery record on 400 kV work.</td>
+            </tr>
+            <tr>
+              <td><strong>PC</strong></td>
+              <td>~9</td>
+              <td>Procurement plus construction. Engineering is thinner than EPC; the contractor buys material and builds.</td>
+              <td>Established constructors and empowered firms scaling into transmission from distribution or civils.</td>
+            </tr>
+            <tr>
+              <td><strong>Construction</strong></td>
+              <td>~17</td>
+              <td>Construction execution — foundations, tower erection and stringing, under others' design or procurement.</td>
+              <td>Line crews and smaller contractors, including the incubation cohort. Overlaps heavily with the two panels above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-fact mb-0">
+        The structural point: the panels were built to buy <em>conventional construction capacity at scale</em>. They were not built to buy technology. Nothing in the panel structure requires a contractor to offer a high-temperature low-sag conductor, a monitoring system, or a performance guarantee on the capacity delivered — and that is the origin of every gap set out on the rest of this page.
+      </div>
+    </section>
+<section id="panel-epc" class="w-section">
+      <h2>Panel 1 — EPC (Engineering, Procurement and Construction)</h2>
+      <div class="panel-head epc">
+        <span class="pn">EPC panel</span>
+        <span class="pc">~5 companies</span>
+        <span class="pc">full turnkey · design + build + commission</span>
+        <span class="pc">reopened each July</span>
+      </div>
+      <p>This is the panel that matters for a technology package, because an EPC contractor can choose what conductor goes on the tower and can carry a performance guarantee. Five firms are typically named here — the largest balance sheets and the deepest engineering benches in the local market.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="co-card epc-top">
+            <div class="co-name">Murray and Roberts</div>
+            <span class="co-tag large">Scale</span><span class="co-tag">EPC</span>
+            <p class="mt-1">The major established construction group on the list, with significant multi-disciplinary infrastructure capability — civils, mechanical, electrical and project management — and the balance sheet to carry large package risk. For a transmission line this is the firm most able to take a full turnkey obligation and the commercial weight that comes with a performance guarantee.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card epc-top">
+            <div class="co-name">Tractionel Enterprise</div>
+            <span class="co-tag hv">400 kV accredited</span><span class="co-tag sub">Substation panels</span><span class="co-tag">Since 1982</span>
+            <p class="mt-1">A 100% Black-owned, <strong>Level 1 BBBEE</strong> electrical construction company operating since 1982, with a track record across transmission and distribution lines, substations and related infrastructure. Accredited for 400 kV work and also present on the separate substation panels, it is one of the few firms on any panel that combines transformation credentials, HV accreditation and active capacity investment.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card epc-top">
+            <div class="co-name">Power Line Africa (SA)</div>
+            <span class="co-tag hv">Transmission lines</span><span class="co-tag">Award record</span>
+            <p class="mt-1">A specialised power line contractor rather than a general builder, and the clearest line-construction specialist on the list. It has won major Eskom and NTCSA line awards, including the <strong>Aggeneis–Paulputs 400 kV</strong> line — a Northern Cape corridor directly relevant to the renewable build. Practical strength: stringing and construction on large transmission projects.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card epc-top">
+            <div class="co-name">Olot Engineering</div>
+            <span class="co-tag">Engineering + construction</span><span class="co-tag sub">Substation panels</span>
+            <p class="mt-1">An engineering and construction contractor that also appears on the substation panels, which signals high-voltage capability beyond line work alone. That combination matters for corridors where the constraint sits at the terminal rather than in the span.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card epc-top">
+            <div class="co-name">Siyavuya Power Projects</div>
+            <span class="co-tag">Power projects</span><span class="co-tag sub">Substation work</span>
+            <p class="mt-1">A power projects contractor that also works in substations. Positioned at the smaller end of the EPC panel, with the substation exposure that lets it bid terminal and line packages together.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card multi">
+            <div class="co-sub">Read the panel as a whole</div>
+            <p class="mt-1 mb-0">Five firms for a programme worth roughly R32 billion over eight years is a thin competitive field at the top. When a new technology needs a champion inside the EPC panel, there are only five doors to knock on — and the annual July reopening is the only scheduled moment to add a sixth.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gap-box mb-0">
+        <h4>What is missing from the EPC panel</h4>
+        <ul class="mb-0 small">
+          <li><strong>No high-temperature low-sag (HTLS) design experience at scale.</strong> These firms design in ACSR and AAAC because that is what they have built and what their standard designs, sag-tension tables and type-test records cover. Composite-core conductors — carbon or glass-fibre cores, trapezoidal stranding, different modulus and creep behaviour — sit outside that library.</li>
+          <li><strong>No conductor supply relationship or performance guarantee.</strong> An EPC contractor will procure wire, but none of them manufactures it, and none carries a warranty on capacity delivered. There is no local pultrusion or specialised stranding capacity to fall back on, so advanced conductor is an import with FX and lead-time exposure inside a lump-sum price.</li>
+          <li><strong>No monitoring, analytics or control-room integration capability.</strong> Dynamic line rating, or any sensor-to-SCADA rating layer, is a software and data business, not a construction business. None of the five has that bench in-house, so any DLR scope would be subcontracted to a third party the EPC does not control.</li>
+          <li><strong>No performance-based commercial model.</strong> The panels are paid for construction, not for MW unlocked, loss reduction or delivery speed. An EPC bidder has no mechanism — and no incentive — to propose a package that is judged on capacity outcome rather than on kilometres strung.</li>
+          <li><strong>Owner's-engineer depth is the real bottleneck.</strong> Because NTCSA keeps design oversight in-house, every new technology has to pass an owner's engineer who is also learning it. The panel has no obligation to bring that expertise with it, and the burden lands on NTCSA's own team.</li>
+        </ul>
+      </div>
+    </section>
+<section id="panel-pc" class="w-section">
+      <h2>Panel 2 — PC (Procurement and Construction)</h2>
+      <div class="panel-head pc2">
+        <span class="pn">PC panel</span>
+        <span class="pc">~9 companies</span>
+        <span class="pc">procurement + build · thinner engineering</span>
+        <span class="pc">the working majority of the programme</span>
+      </div>
+      <p>Nine firms sit here. This is where the bulk of stringing hours will actually be spent, and it is the most mixed group on the list: established constructors, electrical specialists, a civils-and-water firm, an engineering contractor and a joint venture. Several of them also appear on the substation panels.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Mkhulu Electro Distribution Projects</div>
+            <span class="co-tag">Electro-distribution</span><span class="co-tag sub">Substation panels</span>
+            <p class="mt-1">Electro-distribution and projects contractor with reach into substation work as well as lines. Typical of the PC tier: strong in distribution networks and rural reticulation, moving up the voltage range into transmission.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Thenga Holdings</div>
+            <span class="co-tag">Holdings / projects</span><span class="co-tag sub">Substation panels</span>
+            <p class="mt-1">A holdings and projects group that also appears on the substation panels. Group structure gives it access to capital and multiple operating entities; the transmission line capability sits inside the projects business.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">KRM Global Works</div>
+            <span class="co-tag">Construction / works</span>
+            <p class="mt-1">A construction and works contractor. General civil and structural capability rather than a line specialist — which is fine for foundations, access roads and tower pads, and thinner for stringing.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Mico Construction</div>
+            <span class="co-tag">Construction</span>
+            <p class="mt-1">A construction contractor in the conventional sense: civils and building works. Value on a line project is in the civil scope; it would typically partner for the electrical and stringing portion.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">NYC Water and Mining</div>
+            <span class="co-tag">Diversified</span>
+            <p class="mt-1">A diversified contractor spanning water, mining and related infrastructure. Mining exposure is relevant: those sites need heavy-haul access, platform works and high-voltage connections, and the firm knows that environment.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Imbawula Technical Services and Suppliers Group</div>
+            <span class="co-tag">Technical services</span><span class="co-tag">Supply</span>
+            <p class="mt-1">Technical services plus supply. The supplier side is the interesting part for this analysis: a firm that already buys and delivers material into projects is the most natural local channel for conductor, hardware and fittings.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Bona-GPWG JV</div>
+            <span class="co-tag">Joint venture</span>
+            <p class="mt-1">A joint-venture vehicle rather than a single company — the standard South African structure for combining a compliance-strong partner with a technically experienced one. Capability depends entirely on which members sit behind it on a given project.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Siya and Aya Engineering</div>
+            <span class="co-tag">Engineering contractor</span>
+            <p class="mt-1">An engineering contractor working in the general electrical and infrastructure space. Smaller than the EPC names, with the engineering bent that makes a PC package workable.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">SKM Africa</div>
+            <span class="co-tag">Local contractor</span>
+            <p class="mt-1">A local contractor on the panel with limited public profile. For commercial purposes it should be treated as a general works contractor until its line-construction references are confirmed directly.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card multi">
+            <div class="co-sub">Pattern across the nine</div>
+            <p class="mt-1 mb-0">Two distinct populations: electrical / line specialists (Mkhulu, Siya and Aya) and civil-led general contractors (KRM, Mico, NYC). Neither population normally carries conductor engineering, and neither is set up to take a technology risk on a lump-sum tender.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gap-box mb-0">
+        <h4>What is missing from the PC panel</h4>
+        <ul class="mb-0 small">
+          <li><strong>No specialised conductor procurement capability.</strong> PC scope means buying the material — but nobody here buys composite-core conductor, matched fittings, or the tension-stringing hardware it demands. The purchasing expertise in the panel is built around standard ACSR drums and conventional fittings catalogues.</li>
+          <li><strong>No type-test and QA pathway for a new conductor.</strong> A PC contractor has to accept what it is given and prove it installed correctly. There is no local laboratory that type-tests a composite core, and no in-panel QA procedure for trapezoidal strand compaction or core-integrity checks after stringing.</li>
+          <li><strong>No rated-performance accountability.</strong> The incentive is metres of line, not capacity. If an advanced conductor arrives and is installed badly — over-tensioned, wrong sheave, core damaged at a mid-span joint — the loss shows up years later as a rating shortfall that nobody in the PC contract owns.</li>
+          <li><strong>No monitoring, telemetry or O&M service layer.</strong> Sensors on conductors need to be installed, powered, connected, maintained and read. None of the nine has a service organisation for that, so a DLR scope has no natural home and no long-term owner.</li>
+          <li><strong>Supply-chain finance is the quiet constraint.</strong> Imported conductor means paying in foreign currency months before the first kilometre is certified. Several of these firms cannot carry that working capital on top of retention, which pushes the risk to the EPC above them or to the supplier below.</li>
+          <li><strong>Training and certification are absent.</strong> Nothing in the panel structure requires crews to be certified in handling a low-sag composite conductor — torsion limits, sheave radius, no-walking-on-conductor rules, low-tension stringing. The knowledge sits with the manufacturer, not the panel.</li>
+        </ul>
+      </div>
+    </section>
+<section id="panel-con" class="w-section">
+      <h2>Panel 3 — Construction</h2>
+      <div class="panel-head con">
+        <span class="pn">Construction panel</span>
+        <span class="pc">~17 of the 19</span>
+        <span class="pc">execution · foundations, towers, stringing</span>
+        <span class="pc">overlaps both panels above</span>
+      </div>
+      <p>Seventeen of the nineteen carry construction scope, which is why the panel sizes (5 + 9 + 17) add up to more than nineteen. The EPC and PC firms are almost all on it as well. The construction-only additions — and the two specialists who sit outside it — are the interesting part.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Ady Em Technical</div>
+            <span class="co-tag">Electrical / technical</span>
+            <p class="mt-1">A local electrical and technical contractor. Construction-panel depth rather than turnkey capability; the kind of firm that supplies crews and supervision into a larger contractor's package.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Letacla</div>
+            <span class="co-tag">Local contractor</span>
+            <p class="mt-1">A local contractor on the construction panel with a limited published record. Execution capacity — useful for foundations, access and general works under supervision.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-name">Melees Electrical Lines</div>
+            <span class="co-tag hv">Lines focus</span>
+            <p class="mt-1">An electrical lines specialist — the most directly relevant capability set on this panel for stringing work. Distribution and line construction rather than transmission design.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card multi">
+            <div class="co-name">Rethuseng Live Line and Services</div>
+            <span class="co-tag live">Live-line specialist</span><span class="co-tag">Ex-Eskom founders</span>
+            <p class="mt-1">Founded by former Eskom personnel and specialised in <strong>live-line work</strong> — high-voltage line construction, maintenance and live work. On a reconductoring programme this is the single most valuable capability in the entire 19, because replacing a conductor without taking an outage is a live-line problem first and a materials problem second. It operates as a specialist subcontractor rather than a general construction-panel seat.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card multi">
+            <div class="co-name">Take Five To Make Ten General Trading</div>
+            <span class="co-tag">General trading</span>
+            <p class="mt-1">A general trading and contracting entity. The least specialised name on the list; its role on a line project would be supply or general works rather than technical execution.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="co-card">
+            <div class="co-sub">The overlap, stated plainly</div>
+            <p class="mt-1 mb-0">Because 17 of 19 carry construction scope, the panel is deep in bodies but shallow in specialty. The same firms that bid the EPC package also compete for the stringing package — so a distinctive technical offering has to be sold across the whole roster, not to one tier.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gap-box mb-3">
+        <h4>What is missing from the Construction panel</h4>
+        <ul class="mb-0 small">
+          <li><strong>Composite-core handling skills.</strong> An ACCC-style conductor is less forgiving than ACSR: it cannot be walked on, has a minimum sheave radius and a torsion limit, and needs low-tension stringing with lined sheaves. No crew in the panel is certified for it, and the training that would fix that is a manufacturer service, not a construction line item.</li>
+          <li><strong>Equipment rated for the job.</strong> Pullers, tensioners and sheave blocks in the local fleet are sized and lined for conventional conductor. Composite core damage is invisible at installation and permanent — a single wrong sheave can scrap a drum.</li>
+          <li><strong>One live-line capability for a reconductoring decade.</strong> Rethuseng is the credible live-line firm on the list. If the TDP turns into reconductoring of existing corridors — and the cheapest capacity is almost always on an existing line — one specialist is a single point of failure for the whole programme.</li>
+          <li><strong>Balance sheet for package risk.</strong> Several construction-panel firms are small, black-owned and newly scaled. They can build, but they cannot easily carry performance bonds, retention and imported-material exposure at once — which restricts them to subcontract roles on exactly the projects where their cost advantage would matter most.</li>
+          <li><strong>Digital as-builts and QA records.</strong> Advanced conductor plus monitoring only pays if the installation record is trustworthy: tension logs, per-span sag measurements, sheave counts, splice locations. Paper-based QA on a monitored line destroys the business case, because the rating can never be defended without it.</li>
+          <li><strong>Sensor installation and maintenance.</strong> Fitting conductor monitors or tension sensors is live-line work with an electronics discipline attached. No construction-panel firm does this today, and it is the physical interface between the panel and any DLR product.</li>
+        </ul>
+      </div>
+
+      <div class="key-fact mb-0">
+        The arithmetic that frames all of it: <strong>about 800 km/year delivered against roughly 1,400 km/year required</strong>. Solving that with more crews alone is slow and expensive. Getting more capacity out of lines already built — reconductoring with a low-sag conductor and rating the result dynamically — is the only route that does not require the industry to double its headcount first.
+      </div>
+    </section>
+<section id="all19" class="w-section">
+      <h2>All 19 companies at a glance</h2>
+      <p>Alphabetical, as published. "Panel" is the indicative placement described in the caveat at the top; "HV / substation" marks the firms with published high-voltage or substation capability, which is the best available proxy for how far up the voltage range they can work.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 4%;">#</th>
+              <th style="width: 26%;">Company</th>
+              <th style="width: 38%;">What it does</th>
+              <th style="width: 14%;">Panel</th>
+              <th style="width: 18%;">HV / substation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Ady Em Technical</strong></td><td>Local electrical and technical contracting</td><td>Construction</td><td>—</td></tr>
+            <tr><td>2</td><td><strong>Bona-GPWG JV</strong></td><td>Joint venture vehicle for line construction</td><td>PC</td><td>—</td></tr>
+            <tr><td>3</td><td><strong>Imbawula Technical Services and Suppliers Group</strong></td><td>Technical services and material supply</td><td>PC</td><td>—</td></tr>
+            <tr><td>4</td><td><strong>KRM Global Works</strong></td><td>Construction and general works</td><td>PC</td><td>—</td></tr>
+            <tr><td>5</td><td><strong>Letacla</strong></td><td>Local construction contractor</td><td>Construction</td><td>—</td></tr>
+            <tr><td>6</td><td><strong>Melees Electrical Lines</strong></td><td>Electrical line construction</td><td>Construction</td><td>Lines</td></tr>
+            <tr><td>7</td><td><strong>Mico Construction</strong></td><td>Civils and building construction</td><td>PC</td><td>—</td></tr>
+            <tr><td>8</td><td><strong>Mkhulu Electro Distribution Projects</strong></td><td>Electro-distribution and projects</td><td>PC</td><td>Substations</td></tr>
+            <tr><td>9</td><td><strong>Murray and Roberts</strong></td><td>Major multi-disciplinary infrastructure group</td><td>EPC</td><td>Yes</td></tr>
+            <tr><td>10</td><td><strong>NYC Water and Mining</strong></td><td>Water, mining and related infrastructure</td><td>PC</td><td>—</td></tr>
+            <tr><td>11</td><td><strong>Olot Engineering</strong></td><td>Engineering and construction</td><td>EPC</td><td>Substations</td></tr>
+            <tr><td>12</td><td><strong>Power Line Africa (SA)</strong></td><td>Specialised power line contractor; Aggeneis–Paulputs 400 kV</td><td>EPC</td><td>400 kV lines</td></tr>
+            <tr><td>13</td><td><strong>Rethuseng Live Line and Services</strong></td><td>Live-line construction, maintenance and live work</td><td>Specialist (outside construction seat)</td><td>Live-line HV</td></tr>
+            <tr><td>14</td><td><strong>Siya and Aya Engineering</strong></td><td>Engineering contracting</td><td>PC</td><td>—</td></tr>
+            <tr><td>15</td><td><strong>Siyavuya Power Projects</strong></td><td>Power projects and substation work</td><td>EPC</td><td>Substations</td></tr>
+            <tr><td>16</td><td><strong>SKM Africa</strong></td><td>Local construction contracting</td><td>PC</td><td>—</td></tr>
+            <tr><td>17</td><td><strong>Take Five To Make Ten General Trading</strong></td><td>General trading and contracting</td><td>Specialist (outside construction seat)</td><td>—</td></tr>
+            <tr><td>18</td><td><strong>Thenga Holdings</strong></td><td>Holdings group with a projects arm</td><td>PC</td><td>Substations</td></tr>
+            <tr><td>19</td><td><strong>Tractionel Enterprise</strong></td><td>Electrical construction since 1982; Level 1 BBBEE</td><td>EPC</td><td>400 kV + substations</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Also worth noting: Tractionel, Mkhulu, Olot, Siyavuya and Thenga all appear on the separate <em>substation</em> construction panels, not just the overhead line panels — a signal of broader high-voltage capability, and of where the multi-panel experience sits.</p>
+    </section>
+
+    <section id="gaps" class="w-section">
+      <h2>What is missing across the three panels</h2>
+      <p>Six gaps cut across all three panels. Each has been stated per panel above; this is the consolidated view, with why the market needs it filled.</p>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Missing from the group</th><th style="width: 34%;">Why it is missing</th><th style="width: 40%;">What the market needs instead</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HTLS / composite-core conductor supply and expertise</strong></td>
+              <td>Panel contractors are built around ACSR and AAAC installation. Very few have proven experience with carbon or glass-fibre composite cores, trapezoidal stranding, the specialised hardware, or the lower-tension and different sheave requirements of an ACCC-style conductor.</td>
+              <td>A supplier-backed technical package: conductor, matched fittings, stringing procedure, crew certification and a capacity guarantee carried by someone who will be here after handover.</td>
+            </tr>
+            <tr>
+              <td><strong>Dynamic line rating integration</strong></td>
+              <td>Sensor placement, real-time rating software, SCADA integration and ongoing monitoring are not core competencies of a line contractor. It is a technology and analytics overlay, not a construction trade.</td>
+              <td>A single integrator who can take the rating from sensor to control-room screen, with the validation and audit trail NTCSA and NERSA would need to use it.</td>
+            </tr>
+            <tr>
+              <td><strong>Integrated package delivery</strong></td>
+              <td>EPC firms can procure material, but almost no one locally combines advanced conductor technology, DLR analytics, trained installation crews and a performance guarantee in one offer.</td>
+              <td>A bundle that a panel contractor can bid without becoming a technology company — conductor plus monitoring plus skills, with the risk priced by the party best able to carry it.</td>
+            </tr>
+            <tr>
+              <td><strong>Local manufacturing and finishing</strong></td>
+              <td>Core pultrusion and specialised stranding capacity is limited or absent in the region. Advanced conductor is currently an import.</td>
+              <td>Either a local assembly or finishing step, or an import model with buffer stock, agreed lead times and a working-capital facility — because FX and lead time inside a lump-sum price is what kills the option on a live tender.</td>
+            </tr>
+            <tr>
+              <td><strong>Capacity and skills for rapid scale</strong></td>
+              <td>Even with the panels and the incubation programme, delivery capacity sits near 800 km/year against a 1,400 km/year requirement. Specialised reconductoring skills are a further constraint on top of that.</td>
+              <td>Methods that raise km/yr per crew: low-sag conductor on existing corridors, live-line reconductoring, and prefabricated or pre-assembled components that cut site hours.</td>
+            </tr>
+            <tr>
+              <td><strong>Technology differentiation and performance outcomes</strong></td>
+              <td>Current contracting is construction-capacity focused. There is no mechanism to pay for MW unlocked, reduced losses or faster delivery through better materials and monitoring.</td>
+              <td>A partner — and a contract form — that can be judged on capacity outcome: MVA released per kilometre, MWh of curtailment avoided, or months of schedule removed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gap-box mb-0">
+        <h4>The one-line version</h4>
+        <p class="small mb-0">NTCSA has bought nineteen ways to build a conventional line and no way to buy a better one. The gap is not contractor quality — it is that the panel structure has no category for materials technology, monitoring or performance guarantees, so nothing in it can respond to an offer built around those things.</p>
+      </div>
+    </section>
+
+    <section id="opportunity" class="w-section">
+      <h2>Where the market gap sits</h2>
+      <p>The strongest position for a technology and materials provider is not to compete with these firms but to sit upstream of them: supply the advanced conductor and rating package to panel contractors who install it under their own EPC or PC contracts with NTCSA.</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Highest-potential partners in the 19</h3>
+            <ul class="small mb-0 ps-3">
+              <li class="mb-2"><strong>Tractionel Enterprise</strong> — established, 400 kV accredited, Level 1 BBBEE, strong transmission and substation record, already investing in capacity. The best candidate for a joint installation or technology partnership.</li>
+              <li class="mb-2"><strong>Power Line Africa</strong> — a demonstrated ability to win large line awards. The practical partner for stringing and construction on major corridors.</li>
+              <li class="mb-2"><strong>Rethuseng Live Line</strong> — live-line capability is the key to reconductoring without outages. The critical partner for any existing-line work.</li>
+              <li class="mb-2"><strong>Murray and Roberts</strong> — scale and balance sheet, so the natural counterparty for a larger EPC partnership or a sub-supply arrangement.</li>
+              <li class="mb-0"><strong>Mkhulu, Olot, Siyavuya, Thenga</strong> — multi-panel and substation-active, so broader HV exposure that can be leveraged across line and terminal scope.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Four practical entry routes</h3>
+            <ol class="small mb-0 ps-3">
+              <li class="mb-2"><strong>Supply into the panel.</strong> Sell the conductor plus DLR package to panel contractors who install it under their existing NTCSA contracts. Capital-light, and it uses a contractual route NTCSA already has.</li>
+              <li class="mb-2"><strong>Partner for a differentiated bid.</strong> Team with Tractionel, Power Line Africa or Rethuseng so they can bid an HTLS plus DLR solution as a distinct offering rather than a commodity line.</li>
+              <li class="mb-2"><strong>Enter at a panel reopening.</strong> Position as a specialist technology supplier when the EPC panel reopens around July, or bid into specific priority or reconductoring projects where capacity uplift is urgent.</li>
+              <li class="mb-0"><strong>Sell the skills, not only the wire.</strong> Supervised installation support and certified training let a panel contractor install the specialised conductor correctly — and that service is billable before a single drum ships.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="fix-box mb-0">
+        Why this keeps capital light: the installation crews, the bonds and the NTCSA contract stay with the panel contractor. The technology provider supplies material, know-how and a measurable capacity outcome — the one thing the panel demonstrably cannot produce on its own, and the only input that unlocks more megawatts per kilometre without a new tower line.
+      </div>
+    </section>
+
+    <section id="documents" class="w-section">
+      <h2>Documents</h2>
+      <p>The source document behind this page is published with the dashboard so it can be read alongside the roster.</p>
+      <div class="w-card mb-3">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+          <div>
+            <div class="co-name">NTCSA Transmission Infrastructure Build Plan — Contractor Panels, Delivery Model, Gaps and Strategic Fit</div>
+            <p class="small mb-0 mt-1">Three pages. Covers NTCSA's delivery model and the TDP context, the 19 companies on the overhead line panels, the gaps relative to an advanced conductor plus DLR strategy, and the partner and entry-route options.</p>
+            <p class="src-note mb-0 mt-2">PDF · 9.8 KB · opens in a new tab</p>
+          </div>
+          <a href="../documents/NTCSA_Transmission_Build_Plan_and_Opportunity.pdf" target="_blank" rel="noopener" class="btn btn-success btn-sm">Open the PDF →</a>
+        </div>
+      </div>
+      <p class="src-note mb-0">Sources for this page: the NTCSA build plan document above (August 2024 panel signing, three-panel structure, R32 billion over eight years, 80–90% private execution, 800 vs 1,400 km/year, the 19-company list and the gap analysis); NTCSA and industry announcements on the panels and the TDP; public company profiles and award records for the individual capabilities described. Panel membership per company and individual firm capabilities should be verified directly with NTCSA or the contractor before commercial use. Prepared as at October 2026.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="ntcsa.html" class="btn btn-outline-success btn-sm">NTCSA overview</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="TDP2025.html" class="btn btn-outline-success btn-sm">TDP 2025</a>
+      <a href="curtailment.html" class="btn btn-outline-success btn-sm">Curtailment</a>
+      <a href="wheeling.html" class="btn btn-outline-success btn-sm">Wheeling</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+</body>
+</html>

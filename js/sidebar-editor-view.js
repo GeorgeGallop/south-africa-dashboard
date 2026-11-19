@@ -141,6 +141,7 @@ window.SASidebarEditor = (function () {
       return;
     }
     if (item.type === 'section') item.arrow = !!parentId && !item.image;
+    if (item.type === 'link') item.arrow = !!parentId;
     commit();
     setStatus('Moved "' + item.label + '".', 'text-success');
   }
@@ -425,6 +426,7 @@ window.SASidebarEditor = (function () {
 
     snapshot();
     var link = Model.newLink(label, href);
+    link.arrow = !!parentId;
     Model.insertItem(state.model, parentId, null, link);
     labelInput.value = '';
     hrefInput.value = '';
