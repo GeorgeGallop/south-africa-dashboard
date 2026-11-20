@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History of ACCC Conductors • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 27%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #007A4D;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #dcece4;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #007A4D; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .formula {
+      background: #f4f7f5; border: 1px solid #dcece4; border-radius: 8px;
+      padding: 0.75rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem; white-space: pre-wrap;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box.res-plain { height: auto; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.18rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-a { border-left: 8px solid #9aa5b1; }
+    .res-b { border-left: 8px solid #002395; }
+    .res-c { border-left: 8px solid #00b3b8; }
+    .res-d { border-left: 8px solid #43a047; }
+    .era { border-left: 6px solid #007A4D; padding-left: 0.9rem; margin-bottom: 1.1rem; }
+    .era .ey { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #007A4D; }
+    .era h3 { font-size: 1.02rem; font-weight: 800; color: #002395; margin-bottom: 0.25rem; }
+    .era p { font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .tl { border-left: 3px solid #FFCD00; padding-left: 1rem; }
+    .tl-item { position: relative; margin-bottom: 0.9rem; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -1.42rem; top: 0.35rem;
+      width: 11px; height: 11px; border-radius: 50%; background: #007A4D; border: 2px solid #fff;
+    }
+    .tl-item .ty { font-size: 0.7rem; font-weight: 800; color: #007A4D; letter-spacing: 0.04em; }
+    .tl-item p { font-size: 0.88rem; margin-bottom: 0.1rem; }
+    table.cmp td, table.cmp th { font-size: 0.86rem; }
+    .bar-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; }
+    .bar-label { width: 130px; font-size: 0.72rem; font-weight: 700; text-align: right; color: #495057; }
+    .bar-track { flex: 1; background: #eef3f0; border-radius: 4px; height: 16px; position: relative; }
+    .bar-fill { height: 16px; border-radius: 4px; }
+    .bar-val { width: 78px; font-size: 0.72rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .chart-wrap {
+      background: #fff;
+      border: 1.5px solid #212529;
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem 0.35rem;
+    }
+    .chart-plot { position: relative; width: 100%; height: 220px; }
+    .chart-plot svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex flex-wrap gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="composite-core-rod-pultrusion.html" class="btn btn-light btn-sm">Composite Core</a>
+        <a href="transmission-development-finance.html" class="btn btn-light btn-sm">Transmission Finance</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · ACCC Conductor History</p>
+    <h1 class="display-6 fw-bold text-sa-green">Aluminium Core Carbon Composite: A History</h1>
+    <p class="lead">For eighty years the weak link in an overhead line was the thing holding it up: the steel core, which expands when it gets hot and lets the conductor sag into whatever is underneath. The fix — a core of carbon fibre that barely expands at all — was obvious in principle and took four decades to make commercial. This is the story of how it was built, who bought it, and why a technology that can double the capacity of an existing tower line is still a niche product.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">Commercially proven</span>
+      <span class="status-badge status-consolidation ms-1">~25 years of field record</span>
+      <span class="status-badge status-watch ms-1">Never became the default</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>19 November 2026</td></tr>
+        <tr><th>What ACCC is</th><td>Aluminium Conductor Composite Core (ACCC®) — a registered brand of CTC Global. A hybrid carbon-fibre/glass-fibre reinforced epoxy core, pultruded and pre-tensioned, stranded with fully annealed trapezoidal aluminium wires. The core carries the mechanical load and has a thermal expansion coefficient roughly an order of magnitude below steel; the aluminium carries current and is soft enough to run hot. Sold as a line-upgrade product, not a commodity conductor.</td></tr>
+        <tr><th>Who developed it</th><td>No single inventor. The core technology was industrial R&D, not a laboratory discovery: Composite Technology Corporation (CTC) of Irvine, California commercialised ACCC from the late 1990s, building on 1950s pultrusion, 1960s carbon fibre and decades of aerospace composite practice. 3M ran a parallel, chemically different programme (ACCR, an alumina-fibre/aluminium metal-matrix core) from the mid-1990s. Both were trying to solve the same 1920s problem with 1990s materials.</td></tr>
+        <tr><th>The core insight</th><td>An overhead line's capacity is limited by sag, not by strength. A conductor sags because its core expands thermally. Replace the core with something whose expansion is near zero and the same towers, the same clearances and the same servitude can carry far more current — because the conductor can be run at 150–180 °C without dropping into the trees. The conductor becomes, in effect, a different asset on the same foundations.</td></tr>
+        <tr><th>Scale of adoption</th><td>Genuinely large in absolute terms and still small relative to the market. Vendor and industry figures put cumulative ACCC installations in the tens of thousands of kilometres, across several hundred utilities in dozens of countries, with China the single largest market. For scale: global high-voltage overhead line stock is measured in millions of circuit-kilometres, and the overwhelming majority is still steel-cored ACSR built to designs that predate the composite.</td></tr>
+        <tr><th>Why it matters here</th><td>ACCC is the cleanest example of the central problem in transmission economics: a technology that adds capacity on existing infrastructure, quickly, without new servitudes — and still loses to new build, because the institutions that plan, pay for and regulate grids are built around assets rather than throughput. That is the same argument as the Finance page and the Dynamic Line Rating page, seen from the materials side.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="composite-core-rod-pultrusion.html">Composite core rod pultrusion (the engineering)</a> ·
+          <a href="transmission-development-finance.html">Transmission development finance</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a> ·
+          <a href="transmission-system-basics.html">Transmission system basics</a> ·
+          <a href="TDP2025.html">TDP 2025–2034</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="lcot.html">LCOT (World Bank)</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#problem">The problem, defined in the 1920s</a> ·
+        <a href="#lineage">The materials lineage</a> ·
+        <a href="#invent">Who actually invented it</a> ·
+        <a href="#timeline">Timeline, 1951–2026</a> ·
+        <a href="#rivals">The rivals and the licences</a> ·
+        <a href="#adoption">Who has used it at scale</a> ·
+        <a href="#record">What the field record says</a> ·
+        <a href="#why">Why it never became the default</a> ·
+        <a href="#calc">What the premium actually costs</a> ·
+        <a href="#change">What would change it</a> ·
+        <a href="#sa">The South African question</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="problem" class="w-section">
+      <h2>The problem, defined in the 1920s</h2>
+      <p>Everything about ACCC is a response to a discovery made almost a century before it was sold. In the 1910s and 1920s, as voltages climbed past 100 kV, engineers worked out that the limit on a long overhead line was not the conductor's strength but its <em>sag</em>: heat the conductor and it lengthens, and the lengthening lowers the lowest point of the span until it breaches the statutory clearance to the ground.</p>
+      <p>For a steel-cored aluminium conductor (ACSR) the arithmetic is unforgiving. Steel's coefficient of thermal expansion is around 11–13 × 10⁻⁶ per °C, aluminium around 23 × 10⁻⁶. At 80 °C a 400 m span sags perhaps a metre or two more than it did when it was strung at 20 °C — which is why the conductor's temperature rating, and therefore the line's capacity, was historically set at 75–80 °C even though the aluminium could physically go hotter.</p>
+      <p>The industry spent sixty years attacking this in three ways, and each attempt tells you what the composite core later had to beat:</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Approach</th><th style="width: 14%;">Era</th><th style="width: 30%;">How it works</th><th style="width: 36%;">Why it was not enough</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Invar cored conductor</strong></td>
+              <td>1920s onward</td>
+              <td>A steel core made from an iron–nickel alloy (Invar) whose thermal expansion is near zero, so the conductor hardly sags when hot.</td>
+              <td>Works mechanically, but Invar is expensive and the steel is still a modest strength member; it never became a mainstream product outside a few markets.</td>
+            </tr>
+            <tr>
+              <td><strong>Gap-type conductor</strong></td>
+              <td>1960s, Japan</td>
+              <td>Aluminium tubes or shaped wires are arranged so the aluminium can expand into a gap, leaving a steel or Invar core to carry the tension without transferring the expansion to the sag.</td>
+              <td>Clever and effective at 150–200 °C, but a bespoke, expensive, hard-to-string product that stayed largely Japanese.</td>
+            </tr>
+            <tr>
+              <td><strong>ACSS (aluminium clad steel supported)</strong></td>
+              <td>1970s onward</td>
+              <td>Fully annealed aluminium over a steel core, designed so that at high temperature the soft aluminium carries no tension and the steel carries it all; rated to ~200 °C.</td>
+              <td>Cheap and widely used, but the steel core still expands — so ACSS buys temperature without buying much sag relief, and it needs careful tensioning and higher clearances.</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Composite core</strong></td>
+              <td>1990s onward</td>
+              <td>A fibre-reinforced polymer (or metal-matrix) core with high strength and near-zero thermal expansion, plus annealed aluminium.</td>
+              <td>The unresolved problems are commercial and industrial, not physical: cost, qualification, installation fragility and a single-supplier ecosystem.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        The historical pattern is worth noticing. Every one of these solutions works. The reason a 2026 utility still buys ordinary ACSR is not that the alternatives fail in the laboratory — it is that the industry's standards, procurement lists, design tools, line crews and regulatory incentives were all built around the ordinary one.
+      </div>
+    </section>
+<section id="lineage" class="w-section">
+      <h2>The materials lineage: four technologies that had to exist first</h2>
+      <p>ACCC is not one invention. It is the meeting point of four industrial technologies, none of which was developed for power lines, and all of which had to be mature, cheap and reliable before a composite core could be sold to a utility.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Pultrusion, 1951</h3>
+            <p class="small mb-0">The manufacturing process that makes the whole idea possible. Patented by <strong>W. Brandt Goldsworthy</strong> in the United States in 1951, pultrusion pulls continuous fibre rovings through a resin bath and then through a heated die, producing a constant-section composite profile of unlimited length. Every ACCC core is a pultruded rod: the process is what allows a structural member to be made continuously, to tight tolerance, at a cost a utility might pay.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Carbon fibre, 1958–1970s</h3>
+            <p class="small mb-0">Carbon fibre was patented by <strong>Union Carbide</strong> in 1958 (from a rayon precursor), and the process that made it practical — using polyacrylonitrile precursor — was developed at <strong>Rolls-Royce</strong> in the early 1960s. Japanese producers industrialised PAN-based fibre through the 1970s. Aerospace demand then did the rest: it drove consistency up and cost down for forty years, which is why a conductor manufacturer could eventually afford a core made of the same material as a wing spar.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Glass fibre and hybrid laminates, 1930s onward</h3>
+            <p class="small mb-0">Glass fibre (industrialised by <strong>Owens Corning</strong> in the 1930s) is the cheap structural fibre, and in ACCC it does two unglamorous but essential jobs: it forms the outer layer of the core, adding hoop strength and impact resistance, and it <strong>separates the carbon from the aluminium</strong>. Carbon in direct contact with aluminium in the presence of moisture is a galvanic couple — the aluminium becomes the anode and corrodes. The glass layer is what makes the hybrid core chemically survivable.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Metal-matrix composites, 1990s</h3>
+            <p class="small mb-0">The parallel route. <strong>3M</strong> developed a core of aluminium-oxide (Nextel) fibres in a pure aluminium matrix — a metal-matrix composite rather than a polymer one. It has no polymer to degrade at temperature and can run hotter (around 210 °C), but it is heavier, harder to make and much more expensive. It became the ACCR conductor, and its commercial fate is part of the story of why the polymer version won.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The historical accident worth appreciating: the material that would fix transmission lines — a stiff, strong, thermally inert rod — had been manufacturable since the 1950s and affordable since the 1980s. What was missing for another decade was not the physics. It was someone with a reason to care about conductor sag, and a customer willing to buy an unfamiliar product.
+      </div>
+    </section>
+
+    <section id="invent" class="w-section">
+      <h2>Who actually invented it</h2>
+      <p>The honest answer is that nobody did, in the sense a patent office or a school textbook would recognise. There is no lone inventor of the ACCC conductor. What exists is a small number of corporate R&D programmes that arrived at the same idea within a few years of each other, and one of them commercialised it successfully.</p>
+
+      <div class="era">
+        <div class="ey">The polymer route</div>
+        <h3>Composite Technology Corporation, Irvine, California</h3>
+        <p>CTC was a small composites company with aerospace-adjacent expertise. From the late 1990s it developed what became the ACCC conductor: a pultruded core of carbon fibres in an epoxy matrix, wrapped in a glass-fibre outer layer, with the carbon fibres held under <strong>tension during curing</strong> so that the finished rod sits in compression — the trick that stops the aluminium from carrying load at high temperature and removes most of the residual sag.</p>
+        <p class="mb-1">The design is protected by patents on the hybrid core, the pre-tensioning and the manufacturing method, and <strong>ACCC® is a registered trademark of CTC Global</strong> — the name the company took after divesting an unrelated wind-turbine business around the end of the 2000s. That trademark matters commercially: "ACCC" is a brand, and the generic class is "carbon fibre composite core conductor" or "composite core conductor".</p>
+        <p class="mb-0">The company's strategy was never to build its own strand mills everywhere. It licensed manufacture to established conductor makers in <strong>China, India, Brazil, Korea and elsewhere</strong>, and sold on the strength of type-test data and reference installations. That is a sensible way for a small firm to enter a commodity industry — and it is also the origin of one of the sector's structural problems: a licensed, patented core in a market where utilities prefer three qualified suppliers.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">The metal-matrix route</div>
+        <h3>3M, and the ACCR conductor</h3>
+        <p>3M attacked the same problem from materials science rather than composites manufacturing. Its ACCR conductor uses <strong>aluminium-oxide fibres in an aluminium matrix</strong> — effectively a conductor whose core is a metal, with ceramic reinforcement. The advantages are real: no polymer to degrade at temperature, a higher continuous rating (around 210 °C), and no galvanic couple to manage because the matrix is aluminium already.</p>
+        <p class="mb-0">The disadvantages decided its fate. Metal-matrix composite rod is harder and slower to make, so it costs more, and it is heavier. 3M eventually <strong>withdrew the product from the market in the mid-2010s</strong>, leaving the polymer route as the only commercially available composite core at scale. A utility choosing a composite conductor in 2026 is, in practice, choosing one supplier's technology or a licensed version of it.</p>
+      </div>
+
+      <div class="era">
+        <div class="ey">The institutional backdrop</div>
+        <h3>Utility research programmes and the long testing tradition</h3>
+        <p>Neither company worked in a vacuum. Utility research bodies — above all <strong>EPRI</strong> in the United States — had been testing advanced and high-temperature conductors since the 1970s, and the standards infrastructure (IEEE, CIGRE, later ASTM) provided the test protocols that any new conductor has to pass: tensile, creep, thermal cycling, fault current, aeolian vibration, hardware compatibility.</p>
+        <p class="mb-0">This is the part of the story that explains the slow start better than any technical limitation. A new conductor is not qualified by a datasheet. It is qualified by a utility's own engineers, against their own line designs, and then accepted by a procurement committee that must live with the choice for forty years. That process takes years per utility, and it is why the technology's adoption curve looks like a slow staircase rather than a take-off.</p>
+      </div>
+    </section>
+
+    <section id="timeline" class="w-section">
+      <h2>Timeline, 1951–2026</h2>
+      <p>Dates are given where they are well established; where the record is a period rather than an event, the period is given. Commercial installation dates in particular vary by source because installations were often trials before they were deployments.</p>
+      <div class="tl mb-3">
+        <div class="tl-item">
+          <div class="ty">1930s</div>
+          <p>Glass fibre industrialised (Owens Corning). Later becomes the outer layer of the ACCC core and the reason the carbon does not corrode the aluminium.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1920s–1960s</div>
+          <p>The sag problem is attacked with Invar cores, then with gap-type conductors in Japan. Both work; neither becomes a global standard. ACSS arrives in the 1970s as the cheap high-temperature option.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1951</div>
+          <p>W. Brandt Goldsworthy patents pultrusion in the United States — the process that makes a continuous structural composite rod possible.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1958–1963</div>
+          <p>Carbon fibre patented by Union Carbide (1958); the PAN-precursor route developed at Rolls-Royce in the early 1960s. Industrial scale follows in Japan through the 1970s.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1970s–1980s</div>
+          <p>Utility research programmes test advanced conductors. The concept of a thermally inert composite core is discussed in the technical literature long before anything is sold.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">1990s</div>
+          <p>Two parallel commercial programmes: 3M develops ACCR (alumina fibre in aluminium); Composite Technology Corporation develops the polymer-matrix hybrid core that becomes ACCC. Patents are filed on the pre-tensioned carbon/glass core and its manufacture.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">Early 2000s</div>
+          <p>First commercial installations, mostly in the United States and mostly short: substation-to-substation links, river and highway crossings, urban rebuilds where a new line was impossible and a re-string was the only option. This is the pattern that persists — composite core sells first where the alternative is not "a cheaper conductor" but "no conductor".</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">Mid-2000s</div>
+          <p>Licensed manufacture begins in China, India, Brazil and Korea. Cumulative installed length moves from kilometres to hundreds of kilometres. Type-test programmes at national laboratories accumulate.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">End of the 2000s</div>
+          <p>CTC divests its wind-turbine business and becomes CTC Global, focusing entirely on the conductor and core business.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2010s</div>
+          <p>China becomes the largest single market for composite-core conductor, through State Grid and China Southern Power Grid and a domestic manufacturing base. Chinese technical literature also begins reporting failures — core damage during stringing, brittleness under bending, hardware problems — which become an important part of the global safety case.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">Mid-2010s</div>
+          <p>3M withdraws ACCR from the conductor market. The composite-core segment consolidates around one technology family and its licensees.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2018</div>
+          <p><strong>ASTM B987</strong> is published — a standard specification for carbon-fibre thermoset polymer matrix composite core for overhead conductors. For the first time the core itself has a formal, internationally recognised specification rather than being qualified only by its maker and its customers.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2020s</div>
+          <p>"Reconductoring" enters mainstream grid policy. Analyses in the United States and Europe argue that restringing existing towers with advanced conductors delivers capacity in a fraction of the time of new build, and that the constraint on doing it is permitting and utility practice rather than engineering. Grid-enhancing technologies — dynamic line rating, advanced conductors, topology optimisation — begin to be discussed as one portfolio. Demand rises, and with it aluminium and carbon-fibre input costs.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2023–2026</div>
+          <p>Public funding and utility programmes for reconductoring scale up in the United States and parts of Europe; manufacturing capacity expands; lead times for conductor and for hardware lengthen. The technology is no longer novel. It is simply still not the default.</p>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        If you compress the timeline to one sentence: the physics was solved around 1995, the product was proven by 2010, the standard arrived in 2018, and the market still has not tipped — which tells you the binding constraint was never the material.
+      </div>
+    </section>
+<section id="rivals" class="w-section">
+      <h2>The rivals, and why the market consolidated</h2>
+      <p>A composite core does not compete only with steel. It competes with every other way of getting more capacity out of a corridor, and several of those are cheaper, better understood, or both. Understanding the field it entered is essential to understanding why it stayed small.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Alternative</th><th style="width: 16%;">Capacity gain</th><th style="width: 18%;">Relative cost</th><th style="width: 46%;">Why it takes share from the composite core</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>More ACSR (bigger conductors)</strong></td>
+              <td>10–40%</td>
+              <td>Cheapest</td>
+              <td>The default answer. If the towers can take the weight and the clearances allow it, a heavier conventional conductor is always the first option a designer prices — and it needs no new supplier, no new hardware and no new crew training.</td>
+            </tr>
+            <tr>
+              <td><strong>Shaped / compact (trapezoidal wire) conductor</strong></td>
+              <td>5–15%</td>
+              <td>Low premium</td>
+              <td>Squeezes more aluminium into the same diameter. Often paired with a composite or ACSS core, but frequently adopted on its own because it is a straightforward commodity upgrade.</td>
+            </tr>
+            <tr>
+              <td><strong>ACSS (annealed aluminium, steel supported)</strong></td>
+              <td>50–100% thermal rating</td>
+              <td>Modest premium</td>
+              <td>The incumbent "high-temperature" answer since the 1970s, covered by its own ASTM standard, available from every conductor maker. It runs at 200 °C but sags more than a composite core — so it wins wherever clearance is not the binding problem.</td>
+            </tr>
+            <tr>
+              <td><strong>Gap-type and Invar-cored conductor</strong></td>
+              <td>60–100%</td>
+              <td>High premium</td>
+              <td>Genuine low-sag performance, but a niche product concentrated in Japan, with its own manufacturing base and very limited global supply.</td>
+            </tr>
+            <tr>
+              <td><strong>ACCR (3M, metal-matrix)</strong></td>
+              <td>60–100%</td>
+              <td>Highest premium</td>
+              <td>The direct technical rival. Withdrawn from the market in the mid-2010s, which removed the only real alternative to the polymer core and left utilities without the competitive tension they prefer.</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Dynamic line rating</strong></td>
+              <td>10–30% average, higher in wind</td>
+              <td>Very low</td>
+              <td>Not an alternative to a better conductor — but it competes for the same budget. DLR is cheaper, reversible, needs no outage, and captures much of the headroom that a reconductoring would have bought. See <a href="dynamic-line-rating.html">Dynamic line rating</a>.</td>
+            </tr>
+            <tr>
+              <td><strong>New line</strong></td>
+              <td>Unlimited</td>
+              <td>Highest per km, slowest</td>
+              <td>Not cheaper, but it is what a capital plan is built to deliver and what a regulator is built to approve. It wins on institutional grounds rather than economics.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The licensing structure deserves its own note, because it is unusual in a commodity industry. CTC Global does not supply every market directly; it licenses core and conductor manufacture to established cable makers in different countries, who then sell to their own utilities under local type approvals. The consequences cut both ways:</p>
+      <ul>
+        <li><strong>It scaled the technology into markets CTC could never have reached</strong> — notably China, India and Brazil, where local content and local qualification are prerequisites for a utility purchase.</li>
+        <li><strong>It kept the technology proprietary</strong> in a sector where the standard commercial practice is that at least three manufacturers can bid the same article number. A utility that must sole-source a fifty-year asset with a patented core is being asked to accept a supply risk it is not structured to hold.</li>
+        <li><strong>It created an inspection problem.</strong> Licensed cores are made to a specification and a quality system, but the failure modes are in manufacture and installation, not in the datasheet — which is why the ASTM standard for the core itself, published in 2018, mattered more than any single technical improvement.</li>
+      </ul>
+      <p class="mb-0">A newer generation of competitors has since appeared — several firms now offer carbon-fibre cores with aluminium cladding or modified hybrid laminates, aimed specifically at easier installation and multi-source supply. Their existence is the strongest evidence that the original barriers were commercial rather than physical.</p>
+    </section>
+
+    <section id="adoption" class="w-section">
+      <h2>Who has used it at scale</h2>
+      <p>Adoption has been real but geographically lopsided, and the pattern is instructive: the technology went where reconductoring is a normal, repeated activity rather than a one-off engineering drama. Figures below are order-of-magnitude and drawn from vendor and industry reporting; treat them as scale indicators rather than audited statistics.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 16%;">Market</th><th style="width: 16%;">Scale</th><th style="width: 34%;">How it has been used</th><th style="width: 34%;">What it tells you</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>China</strong></td>
+              <td>Largest single market — tens of thousands of km across composite-core types</td>
+              <td>State Grid and China Southern Power Grid, plus a large domestic manufacturing base making both licensed and locally developed carbon-core conductor. Heavy use in urban reinforcement, capacity uprating of existing corridors and long river-crossing spans.</td>
+              <td>A single national utility with a central standard, a domestic supply chain and no requirement for competitive multi-sourcing is the ideal customer for this product. Where those conditions exist, adoption is fast.</td>
+            </tr>
+            <tr>
+              <td><strong>United States</strong></td>
+              <td>Hundreds of installations, cumulative thousands of km</td>
+              <td>Mostly reconductoring: urban and suburban rebuilds where a new right of way was impossible, crossing replacements where clearance was the constraint, and substation-to-substation uprates. A long tail of investor-owned utilities and public power agencies, each with its own qualification.</td>
+              <td>The original market, and the one that demonstrates the core commercial logic: composite conductor wins where the alternative is not a cheaper conductor but no project at all.</td>
+            </tr>
+            <tr>
+              <td><strong>Brazil</strong></td>
+              <td>Meaningful, concentrated in distribution and subtransmission uprates</td>
+              <td>Urban reconductoring in dense corridors, coastal and high-ambient applications, and uprating of existing 138–230 kV lines without new towers.</td>
+              <td>A middle-income market with congested urban networks and slow permitting is close to the ideal case for uprating rather than building.</td>
+            </tr>
+            <tr>
+              <td><strong>India</strong></td>
+              <td>Growing, with domestic licensed manufacture</td>
+              <td>State transmission utilities and urban distribution uprates; coastal and high-temperature corridors; some river crossings.</td>
+              <td>Local manufacture is the precondition. Once a domestic supplier exists, procurement objections soften quickly.</td>
+            </tr>
+            <tr>
+              <td><strong>Middle East and Gulf</strong></td>
+              <td>Modest but technically well suited</td>
+              <td>High ambient temperature corridors where conventional conductor ratings are heavily derated, plus long crossing spans.</td>
+              <td>The thermal case is strongest where ambient temperature is highest — exactly where a low-sag, high-temperature conductor earns most of its premium.</td>
+            </tr>
+            <tr>
+              <td><strong>Europe and UK</strong></td>
+              <td>Limited, mostly trials and specific uprates</td>
+              <td>Individual projects with a hard routing constraint; some interconnector-adjacent uprates; a small number of utility qualification programmes.</td>
+              <td>The most institutionally conservative market. Regulated network companies with mature ACSR design libraries and long equipment frameworks have little incentive to introduce a single-source conductor.</td>
+            </tr>
+            <tr>
+              <td><strong>Africa</strong></td>
+              <td>Small — trials and specialist spans</td>
+              <td>Crossing spans and specific uprates; South African evaluation activity rather than fleet deployment.</td>
+              <td>Where capital is scarcest, the case for uprating ought to be strongest — and the institutional barriers (procurement, qualification, skills, spares) are the highest.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-0">
+        Read the table as a map of institutions rather than a map of need. The technology spread fastest where a single utility could standardise it nationally and manufacture it domestically, and slowest where procurement rules require three qualified bidders, design libraries are decades old, and nobody is rewarded for avoiding a new line.
+      </div>
+    </section>
+
+    <section id="record" class="w-section">
+      <h2>What the field record shows</h2>
+      <p>Twenty-five years of installations is enough to know where the product works and where it is fragile. Both lists matter, because the failure list is what a utility's asset manager will read first.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#a5d6a7;">
+            <h3>Where it has earned its premium</h3>
+            <ul class="small mb-0">
+              <li><strong>Long water and highway crossings.</strong> The span where clearance is hardest and tower replacement is most expensive is where a low-sag conductor is worth almost any price.</li>
+              <li><strong>Urban reconductoring.</strong> Dense corridors where a new line needs land nobody will grant, and where construction access for taller towers does not exist.</li>
+              <li><strong>Capacity uprates on fixed structures.</strong> Existing towers, existing foundations, existing servitude — an uprate that would otherwise require a rebuild.</li>
+              <li><strong>High-ambient networks.</strong> In the Gulf, parts of India and northern Australia, the conventional conductor is thermally derated for much of the year, so a conductor rated to a higher temperature earns more of its keep.</li>
+              <li><strong>Generator connections.</strong> A wind or solar farm needing to reach a substation on a constrained route will often pay the premium, because the alternative is no connection at all.</li>
+              <li><strong>Fewer losses.</strong> The annealed, trapezoidal aluminium strands conduct better per unit of cross-section than conventional ACSR, which shows up as a small but real loss saving over decades.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#ef9a9a;">
+            <h3>Where it has failed or frightened people</h3>
+            <ul class="small mb-0">
+              <li><strong>Stringing damage.</strong> The most documented problem. Composite rod is strong along its axis and weak in bending and torsion; running it out badly, over-tensioning, over-bending at a sheave or allowing it to twist can damage the core in a way that is invisible afterwards. Several published analyses, notably in Chinese technical literature, document core breakage traced to installation.</li>
+              <li><strong>Invisible failure.</strong> You cannot inspect the inside of the conductor. A damaged core gives no external sign until the span fails, which is precisely the risk profile an asset manager is employed to avoid.</li>
+              <li><strong>Hardware and fittings.</strong> Dead-ends, splices, jumpers, dampers and mid-span joints all need re-qualification for the composite core's stiffness and its thermal behaviour. The hardware ecosystem is small, and a bad fitting is a failure with the supplier's name on it.</li>
+              <li><strong>Galvanic and moisture effects.</strong> The glass layer protects the carbon from the aluminium, but damage to that layer, or moisture ingress at a fitting, creates a corrosion path that conventional conductors do not have.</li>
+              <li><strong>Fault and lightning damage.</strong> Carbon conducts. An arc that would scorch an ACSR strand can consume a polymer core locally, with a stress concentration that then grows.</li>
+              <li><strong>Long-term creep confidence.</strong> The oldest installations are around twenty years old against an expected forty-to-fifty-year life. Extrapolation is reasonable; it is not the same as evidence.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="warn-box mb-0">
+        The field record's honest summary: <strong>the product works when it is installed by people who have been trained to install it, and the failures cluster around installation rather than service.</strong> That is a manageable problem in a market with a handful of sophisticated utilities, and a hard problem in a market with hundreds of contractors and no national training standard. It is also the reason the technology is often described as "proven but demanding" — a phrase that sounds like faint praise and is, in fact, the accurate description.
+      </div>
+    </section>
+<section id="why" class="w-section">
+      <h2>Why it never became the default</h2>
+      <p>This is the question that matters, and it has a clean answer that is almost entirely institutional. Ten reasons, roughly in order of how much they explain:</p>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 5%;">#</th><th style="width: 26%;">Barrier</th><th style="width: 40%;">How it actually works in practice</th><th style="width: 29%;">Is it technical?</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-warning">
+              <td><strong>1</strong></td>
+              <td><strong>Its natural market is structurally tiny</strong></td>
+              <td>A composite core only makes sense where the <em>existing</em> towers, foundations and servitude are the constraint. On a new build you simply design taller towers with wider spacing and use cheap ACSR. So the product is not competing for the whole conductor market — it is competing for the small slice of projects where re-using steel is the whole point.</td>
+              <td>No — this is a market-definition problem, and it caps the addressable market before anything else is considered.</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>2</strong></td>
+              <td><strong>The extra capacity often cannot be used</strong></td>
+              <td>You restring a line to 1,100 MVA and discover the substation transformer is rated 700 MVA, the terminations and breakers are rated 800 MVA, the N−1 security case still limits the corridor to 650 MVA, and the next span along has the clearance problem you have just fixed on this one. The conductor is no longer the binding element — so the money bought nothing that the system can dispatch.</td>
+              <td>No — this is systems engineering, and it is the single most important reason in this table. It is the same argument as dynamic line rating.</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>3</strong></td>
+              <td><strong>The money is not in the right bucket</strong></td>
+              <td>In a regulated network a new line adds to the asset base and earns an allowed return for thirty years. Reconductoring is usually booked as maintenance or replacement capex: it earns a lower return, it may be funded from a constrained opex allowance, it appears in a different regulatory account, and it produces no new asset to point at. The utility is financially better off building a line than uprating one, even when uprating is better for the customer.</td>
+              <td>No — this is regulatory accounting, and it is the reason the technology's best customers have been vertically integrated or state-directed utilities rather than liberalised network companies.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>Forty-year asset, invisible failure mode, single source</strong></td>
+              <td>An asset manager is being asked to put a patented core, made by one company or its licensees, into a fifty-year asset whose internal damage cannot be inspected, on the strength of twenty years of field data. Utilities are not structured to accept that combination, and the procurement rules of most of them require at least three qualified bidders for a standard article.</td>
+              <td>No — this is risk appetite and procurement policy.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Installation fragility and skills</strong></td>
+              <td>The most documented failure mode is damage during stringing: over-bending at a sheave, torsion from the reel, over-tensioning, wrong running-out blocks. It needs trained crews, the right tensioner and the right sheave geometry. A single failure on a reference project can set a utility's assessment back a decade.</td>
+              <td>Partly — but it is a training and quality-assurance problem, not a limitation of the material.</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>The premium is visible even though the total is small</strong></td>
+              <td>The conductor costs roughly 1.5–3× the ACSR equivalent. That is a line item someone has to defend in a tender, whereas the avoided new line — the thing the premium is buying — does not appear on the same page. Behavioural accounting, but real, and it survives contact with every spreadsheet.</td>
+              <td>No — and the calculator below shows how small the premium is once the benefit is counted.</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>Cheaper ways to capture the same headroom</strong></td>
+              <td>Dynamic line rating, topology optimisation, a heavier conventional conductor, or demand flexibility can each deliver a slice of the same benefit at a fraction of the cost and with none of the qualification burden. The composite core competes for a budget line — "relieve this constraint" — that several instruments now want.</td>
+              <td>No — competition from other interventions.</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>Design libraries, tools and habits are ACSR-shaped</strong></td>
+              <td>Sag-tension tables, tower loading cases, hardware catalogues, fault-current assumptions and line-design software all have decades of ACSR defaults baked in. Specifying a composite conductor means doing the engineering again with new inputs, and engineering hours are the scarcest resource in a network company.</td>
+              <td>No — this is institutional inertia, and it is underrated.</td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td><strong>Nobody was rewarded for speed until recently</strong></td>
+              <td>A utility with a five-year connection queue had no reason to care that a reconductoring could be done in nine months. The incentive to use the fast instrument only appeared when the grid became the binding constraint on the energy transition — roughly after 2020.</td>
+              <td>No — this is policy timing, and it is changing.</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><strong>It is genuinely a demanding product</strong></td>
+              <td>Worth stating plainly: this is not a drop-in commodity. It needs its own hardware, its own installation discipline, its own quality regime and its own spares strategy. That is a real cost, and pretending otherwise is how suppliers lose credibility.</td>
+              <td>Partly — but it is a cost of adoption, not a reason the physics fails.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-fact mb-3">
+        Notice what is missing from that list: any reason to do with performance. The conductor does what it claims. Eight of the ten barriers are institutional, and the two that are technical (#5 and #10) are about <em>how it is installed</em>, not whether it works. That is the answer to "why hasn't it been adopted more", and it is the same answer as the Finance page and the Dynamic Line Rating page: <strong>grids are optimised for building assets, not for extracting throughput from the assets they already have.</strong>
+      </div>
+
+      <div class="fix-box mb-0">
+        A useful test for any advanced-conductor business case: state the constraint in the language of the thing that binds. If the binding constraint is "we need 300 MVA more into this substation by 2028", a conductor may be the answer. If it is "the transformer is full", "the N−1 case fails", or "the regulator has not approved the capex", then a better conductor is a solution to a question nobody asked — and it will lose to whatever instrument is aimed at the actual bottleneck.
+      </div>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>What the premium actually costs</h2>
+      <p>This model tests the argument in barrier 6. It takes a corridor, applies a conductor cost premium, and asks what that premium buys when the extra capacity can genuinely be used — and what it is worth when it cannot. It is deliberately optimistic about the physics and pessimistic about utilisation, because that is the honest way to price this decision.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <div class="calc-label">Corridor length <span class="calc-unit">km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cLen" min="10" max="600" step="10" value="100">
+                <input type="number" class="form-control form-control-sm" id="cLenNum" min="1" max="1000" step="10" value="100" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Conventional conductor cost <span class="calc-unit">R million / km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cAcsr" min="0.5" max="10" step="0.1" value="2.5">
+                <input type="number" class="form-control form-control-sm" id="cAcsrNum" min="0.1" max="30" step="0.1" value="2.5" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Composite core premium <span class="calc-unit">× conventional</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cMult" min="1" max="5" step="0.1" value="2.2">
+                <input type="number" class="form-control form-control-sm" id="cMultNum" min="1" max="6" step="0.1" value="2.2" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Existing circuit rating <span class="calc-unit">MVA</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cRating" min="50" max="3000" step="50" value="700">
+                <input type="number" class="form-control form-control-sm" id="cRatingNum" min="10" max="5000" step="50" value="700" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Capacity uplift from the new conductor <span class="calc-unit">%</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cUplift" min="10" max="150" step="5" value="60">
+                <input type="number" class="form-control form-control-sm" id="cUpliftNum" min="5" max="200" step="5" value="60" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Share of the uplift the system can actually use <span class="calc-unit">%</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cUse" min="0" max="100" step="5" value="30">
+                <input type="number" class="form-control form-control-sm" id="cUseNum" min="0" max="100" step="5" value="30" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Hours a year the constraint binds <span class="calc-unit">h</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cHours" min="100" max="8760" step="100" value="1500">
+                <input type="number" class="form-control form-control-sm" id="cHoursNum" min="0" max="8760" step="100" value="1500" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="calc-label">Value of the energy moved <span class="calc-unit">R / MWh</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cValue" min="100" max="5000" step="50" value="1200">
+                <input type="number" class="form-control form-control-sm" id="cValueNum" min="0" max="10000" step="50" value="1200" style="width: 92px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-1" id="cReset">Reset</button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box res-a">
+                  <div class="rl">Extra conductor spend</div>
+                  <div class="rv" id="resExtra">—</div>
+                  <div class="rn" id="resExtraNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box res-b">
+                  <div class="rl">Extra capacity you can use</div>
+                  <div class="rv" id="resMw">—</div>
+                  <div class="rn" id="resMwNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box res-c">
+                  <div class="rl">Cost per kW of usable capacity</div>
+                  <div class="rv" id="resPerKw">—</div>
+                  <div class="rn" id="resPerKwNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box res-d">
+                  <div class="rl">Value of that capacity per year</div>
+                  <div class="rv" id="resAnnual">—</div>
+                  <div class="rn" id="resAnnualNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="res-box res-plain mb-2" style="border-left:8px solid #212529;">
+              <div class="rl">Simple payback on the conductor premium</div>
+              <div class="rv" id="resPayback">—</div>
+              <div class="rn" id="resPaybackNote">—</div>
+            </div>
+            <div class="chart-wrap" style="border-width:1px;">
+              <div id="paybackChart" class="chart-plot" aria-label="Payback against share of capacity usable"></div>
+              <p class="small text-muted mb-1 mt-1" id="calcFoot3">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-0">Two things the model makes obvious. First, when the extra capacity is genuinely usable, the premium pays back in months and costs a fraction of a new line per kW — the money was never the obstacle. Second, the payback is wildly sensitive to the share of the uplift the rest of the network can absorb: drop that to 10% and the case collapses, which is barrier 2 rendered as arithmetic.</p>
+    </section>
+<tr>
+              <td><strong>7</strong></td>
+              <td><strong>Cheaper ways to capture the same headroom</strong></td>
+              <td>Dynamic line rating, topology optimisation, a heavier conventional conductor, or demand flexibility can each deliver a slice of the same benefit at a fraction of the cost and with none of the qualification burden. The composite core competes for a budget line — "relieve this constraint" — that several instruments now want.</td>
+              <td>No — competition from other interventions.</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>Design libraries, tools and habits are ACSR-shaped</strong></td>
+              <td>Sag-tension tables, tower loading cases, hardware catalogues, fault-current assumptions and line-design software all have decades of ACSR defaults baked in. Specifying a composite conductor means doing the engineering again with new inputs, and engineering hours are the scarcest resource in a network company.</td>
+              <td>No — this is institutional inertia, and it is underrated.</td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td><strong>Nobody was rewarded for speed until recently</strong></td>
+              <td>A utility with a five-year connection queue had no reason to care that a reconductoring could be done in nine months. The incentive to use the fast instrument only appeared when the grid became the binding constraint on the energy transition — roughly after 2020.</td>
+              <td>No — this is policy timing, and it is changing.</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><strong>It is genuinely a demanding product</strong></td>
+              <td>Worth stating plainly: this is not a drop-in commodity. It needs its own hardware, its own installation discipline, its own quality regime and its own spares strategy. That is a real cost, and pretending otherwise is how suppliers lose credibility.</td>
+              <td>Partly — but it is a cost of adoption, not a reason the physics fails.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-fact mb-3">
+        Notice what is missing from that list: any reason to do with performance. The conductor does what it claims. Eight of the ten barriers are institutional, and the two that are technical (#5 and #10) are about <em>how it is installed</em>, not whether it works. That is the answer to "why hasn't it been adopted more", and it is the same answer as the Finance page and the Dynamic Line Rating page: <strong>grids are optimised for building assets, not for extracting throughput from the assets they already have.</strong>
+      </div>
+
+      <div class="fix-box mb-0">
+        A useful test for any advanced-conductor business case: state the constraint in the language of the thing that binds. If the binding constraint is "we need 300 MVA more into this substation by 2028", a conductor may be the answer. If it is "the transformer is full", "the N−1 case fails", or "the regulator has not approved the capex", then a better conductor is a solution to a question nobody asked — and it will lose to whatever instrument is aimed at the actual bottleneck.
+      </div>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>What the premium actually costs</h2>
+      <p>This model tests the argument in barrier 6. It takes a corridor, applies a conductor cost premium, and asks what that premium buys when the extra capacity can genuinely be used — and what it is worth when it cannot. It is deliberately optimistic about the physics and pessimistic about utilisation, because that is the honest way to price this decision.</p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <div class="calc-label">Corridor length <span class="calc-unit">km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cLen" min="10" max="600" step="10" value="100">
+                <input type="number" class="form-control form-control-sm" id="cLenNum" min="1" max="1000" step="10" value="100" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Conventional conductor cost <span class="calc-unit">R million / km</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cAcsr" min="0.5" max="10" step="0.1" value="2.5">
+                <input type="number" class="form-control form-control-sm" id="cAcsrNum" min="0.1" max="30" step="0.1" value="2.5" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Composite core premium <span class="calc-unit">× conventional</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cMult" min="1" max="5" step="0.1" value="2.2">
+                <input type="number" class="form-control form-control-sm" id="cMultNum" min="1" max="6" step="0.1" value="2.2" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Existing circuit rating <span class="calc-unit">MVA</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cRating" min="50" max="3000" step="50" value="700">
+                <input type="number" class="form-control form-control-sm" id="cRatingNum" min="10" max="5000" step="50" value="700" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Capacity uplift from the new conductor <span class="calc-unit">%</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cUplift" min="10" max="150" step="5" value="60">
+                <input type="number" class="form-control form-control-sm" id="cUpliftNum" min="5" max="200" step="5" value="60" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Share of the uplift the system can actually use <span class="calc-unit">%</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cUse" min="0" max="100" step="5" value="30">
+                <input type="number" class="form-control form-control-sm" id="cUseNum" min="0" max="100" step="5" value="30" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Hours a year the constraint binds <span class="calc-unit">h</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cHours" min="100" max="8760" step="100" value="1500">
+                <input type="number" class="form-control form-control-sm" id="cHoursNum" min="0" max="8760" step="100" value="1500" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="calc-label">Value of the energy moved <span class="calc-unit">R / MWh</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="cValue" min="100" max="5000" step="50" value="1200">
+                <input type="number" class="form-control form-control-sm" id="cValueNum" min="0" max="10000" step="50" value="1200" style="width: 92px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-1" id="cReset">Reset</button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box res-a">
+                  <div class="rl">Extra conductor spend</div>
+                  <div class="rv" id="resExtra">—</div>
+                  <div class="rn" id="resExtraNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box res-b">
+                  <div class="rl">Extra capacity you can use</div>
+                  <div class="rv" id="resMw">—</div>
+                  <div class="rn" id="resMwNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="res-box res-c">
+                  <div class="rl">Cost per kW of usable capacity</div>
+                  <div class="rv" id="resPerKw">—</div>
+                  <div class="rn" id="resPerKwNote">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="res-box res-d">
+                  <div class="rl">Value of that capacity per year</div>
+                  <div class="rv" id="resAnnual">—</div>
+                  <div class="rn" id="resAnnualNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="res-box mb-2" style="border-left:8px solid #212529;">
+              <div class="rl">Simple payback on the conductor premium</div>
+              <div class="rv" id="resPayback">—</div>
+              <div class="rn" id="resPaybackNote">—</div>
+            </div>
+            <div class="chart-wrap" style="border-width:1px;">
+              <div id="paybackChart" aria-label="Payback against share of capacity usable"></div>
+              <p class="small text-muted mb-1 mt-1" id="calcFoot3">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-0">Two things the model makes obvious. First, when the extra capacity is genuinely usable, the premium pays back in months and costs a fraction of a new line per kW — the money was never the obstacle. Second, the payback is wildly sensitive to the share of the uplift the rest of the network can absorb: drop that to 10% and the case collapses, which is barrier 2 rendered as arithmetic.</p>
+    </section>
+
+    <section id="change" class="w-section">
+      <h2>What would change it</h2>
+      <p>Six things, and they are all in motion to some degree. None of them is a materials breakthrough, because none is needed.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>The constraint becomes speed rather than capital</h3>
+            <p class="small mb-0">Once a connection queue is measured in years and the cost of waiting exceeds the cost of the conductor, the premium stops being a premium. This is the single largest change and it is already visible in the United States, where reconductoring has moved from an engineering footnote to a funded policy instrument.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>Regulators start paying for throughput, not just assets</h3>
+            <p class="small mb-0">If a network company can earn a return on a reconductoring that delivers capacity in nine months, the incentive misalignment in barrier 3 disappears. Output-based and totex-style regulation is the obvious vehicle; it has been tried for other assets and would work here. This is the highest-leverage fix and the hardest to get right.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Competitive supply after the patents</h3>
+            <p class="small mb-0">Multiple qualified manufacturers selling an interchangeable composite core, to a published standard, removes the sole-source objection and the price premium in one move. ASTM B987 is the specification half of that; the commercial half is time and a few more entrants, some of which have already appeared.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Installation becomes routine</h3>
+            <p class="small mb-0">Training, standardised stringing procedures, sheave and tensioner specifications, and a generation of crews who have done it before. The failure record is concentrated in first-time installation; the fix is unglamorous and effective.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">5</span>It gets bundled with GETs rather than sold alone</h3>
+            <p class="small mb-0">A reconductoring plus dynamic line rating plus better topology monitoring is a package that delivers more than the sum of its parts and shares one outage and one integration cost. Selling a conductor as a standalone product asks a utility to run a procurement for a single line item; selling a capacity programme does not.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">6</span>Its value gets counted in carbon and curtailment</h3>
+            <p class="small mb-0">If an uprate demonstrably reduces constrained-off renewable energy, the benefit stops being "capacity" and becomes "MWh of wind not spilled" — which is a number a regulator, a Treasury or a climate fund can all recognise. In South Africa that is a very specific and very large number.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The historical arc, stated fairly: from 2000 to 2020 the technology was a solution looking for a problem that utilities were incentivised to have. From 2020 onward the problem arrived — grids as the binding constraint on the energy transition — and the remaining barriers are the slow-moving ones: regulation, standards, supply competition and skills. That is a much better position than the one it spent its first two decades in.
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>The South African question</h2>
+      <p>South Africa is, on paper, close to an ideal case for this technology and on practice one of the slower adopters. Both halves are worth being precise about.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#a5d6a7;">
+            <h3>Why the case is strong here</h3>
+            <ul class="small mb-0">
+              <li><strong>The constraint is real and measured.</strong> Cape congestion, the 4% curtailment cap and the IGCAR queue are all the same physical problem: corridors that cannot carry what is behind them. An uprate that adds 30–60% to an existing corridor is a direct answer.</li>
+              <li><strong>New lines take 5–10 years.</strong> The TDP corridors in the Cape and Northern Cape are the ones with the longest consent and servitude timelines. An uprate takes one outage season.</li>
+              <li><strong>The corridors are long and high.</strong> Long spans and escarpment crossings are exactly where low sag earns its keep, and where re-tensioning a conventional conductor is hardest.</li>
+              <li><strong>The weather is thermally demanding.</strong> High ambient temperatures in the Northern Cape derate a conventional conductor for much of the year — a higher temperature rating is worth more here than in a temperate market.</li>
+              <li><strong>The load factor of the wind corridors is honest.</strong> The hours when Cape wind is curtailed are the hours when more conductor capacity has value, so the "share of uplift the system can use" is unusually high.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#ffe082;">
+            <h3>Why it has not happened</h3>
+            <ul class="small mb-0">
+              <li><strong>No domestic manufacture.</strong> South Africa fabricates tower steel and ACSR locally (Aberdare, ACTM-adjacent supply chains) but not composite core. Procurement rules and local-content policy both push toward what can be bought locally.</li>
+              <li><strong>Single-source discomfort.</strong> A state-owned transmission company under Treasury oversight buying a patented core from one offshore supplier, for a forty-year asset, in dollars, is a procurement file nobody wants to own.</li>
+              <li><strong>The regulatory bucket problem.</strong> Reconductoring sits awkwardly between NTCSA's capex programme and its maintenance allowance, and the allowed-revenue framework rewards new assets. Until that changes, an uprate competes for a budget it does not naturally fit.</li>
+              <li><strong>Skills and spares.</strong> A specialised stringing discipline and a spares holding for a product family that is not in the standard catalogue is a real barrier for a utility that is already rebuilding its transmission engineering capability.</li>
+              <li><strong>The TDP answer is new lines.</strong> The political and institutional energy is going into 14,000 km of new build and ITIPP. An uprating programme is a smaller, less visible story with no ribbon-cutting — which is precisely the incentive problem described in barrier 3.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="formula mb-3">The arithmetic that makes this worth a study, using the model above at SA-like inputs
+
+  Cape corridor, 150 km, existing 400 kV circuit rated ~1,000 MVA
+  Conductor premium over ACSR           R2.5–3 m/km  →  R400–450 m for the corridor
+  Usable additional capacity at 40%     ~240 MW
+  Constrained hours (curtailment)        1,500 h/yr
+  Value of wind not spilled              R1,200/MWh
+  ────────────────────────────────────────────────────────────
+  Annual value                           ~R430 m/yr
+  Simple payback                         ~1 year
+  Cost per kW of usable capacity         ~R1,800/kW
+
+  Against a new 400 kV corridor in the Cape:
+  R12–15 m/km, 5–10 years, new servitude, new EIA.
+  The comparison is not close. What stops it is not the number.</div>
+      <div class="warn-box mb-0">
+        The specific South African recommendation, if one were being given: treat reconductoring as a competitive instrument alongside new build in the TDP, with its own budget line and its own regulatory treatment, and require the TDP to show why each constrained corridor is being rebuilt rather than uprated. As at November 2026 the dashboard has not verified a fleet-scale South African deployment of composite-core conductor; the technology appears in the country's engineering discussion far more than in its asset register.
+      </div>
+    </section>
+
+    <section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Signal</th><th style="width: 34%;">Why it matters</th><th style="width: 40%;">What specifically to look for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A second source of composite core at scale</strong></td>
+              <td>Removes the sole-source objection, which is the strongest argument left against adoption in regulated markets</td>
+              <td>Independent manufacturers selling to a published specification, and utilities accepting more than one brand in a tender</td>
+            </tr>
+            <tr>
+              <td><strong>Regulatory treatment of reconductoring</strong></td>
+              <td>The single highest-leverage change: does an uprate earn a return, or is it booked as maintenance?</td>
+              <td>NERSA, Ofgem and US state commissions' treatment of reconductoring capex; any output-based incentive for speed of delivery</td>
+            </tr>
+            <tr>
+              <td><strong>NTCSA corridor decisions</strong></td>
+              <td>Whether uprating enters the TDP as a genuine option rather than a footnote</td>
+              <td>TDP revisions; any tender specifying advanced conductor on a constrained Cape or Northern Cape corridor</td>
+            </tr>
+            <tr>
+              <td><strong>Installation standards and training</strong></td>
+              <td>The failure record is concentrated in installation, so standardising it is what converts "demanding" into "routine"</td>
+              <td>CIGRE and IEEE guidance on stringing composite core; utility-issued work instructions; contractor accreditation</td>
+            </tr>
+            <tr>
+              <td><strong>Field data past twenty years</strong></td>
+              <td>The remaining technical uncertainty is long-term creep and fatigue, and it is answered only by time</td>
+              <td>Published condition assessments of the oldest installations; any retirement or replacement for cause</td>
+            </tr>
+            <tr>
+              <td><strong>Bundling with DLR and GETs</strong></td>
+              <td>Turns a conductor purchase into a capacity programme, which is what utilities are actually set up to buy</td>
+              <td>Projects combining reconductoring with dynamic rating or topology optimisation; the commercial packaging</td>
+            </tr>
+            <tr>
+              <td><strong>Input costs</strong></td>
+              <td>Aluminium and carbon fibre both rose sharply in the 2020s, and the premium is a materials premium</td>
+              <td>Premium multiples quoted in tenders; whether the gap to ACSR widens or narrows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Sources and basis. Technical and materials history: patent and company literature on pultrusion (W. Brandt Goldsworthy, 1951), early carbon fibre (Union Carbide, 1958; PAN route at Rolls-Royce in the early 1960s), glass fibre industrialisation (Owens Corning, 1930s), CTC Global technical literature on ACCC conductor and the composite core, 3M ACCR conductor literature, ASTM B987/B987M (carbon fibre thermoset polymer matrix composite core), IEEE and CIGRE conductor test guidance, and published Chinese analyses of composite-core damage during stringing. Adoption and market-shape material: vendor installation claims, utility conference papers and industry trade reporting — these are vendor-originated and should be treated as indicative rather than audited; where a figure is given here it is explicitly an order of magnitude. The commentary on regulatory treatment, the addressable-market argument and the South African assessment is analysis by this dashboard as at 19 November 2026, not a quotation of any published study, and the calculator is a simplified payback model, not a financial appraisal. Cross-references: <a href="composite-core-rod-pultrusion.html">composite core rod pultrusion</a> (the engineering), <a href="dynamic-line-rating.html">dynamic line rating</a>, <a href="transmission-development-finance.html">transmission development finance</a>.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="composite-core-rod-pultrusion.html" class="btn btn-outline-success btn-sm">Composite core rod pultrusion</a>
+      <a href="transmission-development-finance.html" class="btn btn-outline-success btn-sm">Transmission development finance</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-success btn-sm">Transmission basics</a>
+      <a href="TDP2025.html" class="btn btn-outline-success btn-sm">TDP 2025–2034</a>
+      <a href="curtailment.html" class="btn btn-outline-success btn-sm">Curtailment</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function number(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+      function group(n) { return Math.round(n).toLocaleString('en-US'); }
+
+      function readInputs() {
+        return {
+          length: clamp(number('cLenNum', 100), 1, 2000),
+          acsrCost: clamp(number('cAcsrNum', 2.5), 0.1, 50),
+          multiple: clamp(number('cMultNum', 2.2), 1, 8),
+          rating: clamp(number('cRatingNum', 700), 10, 10000),
+          uplift: clamp(number('cUpliftNum', 60), 0, 300),
+          use: clamp(number('cUseNum', 30), 0, 100),
+          hours: clamp(number('cHoursNum', 1500), 0, 8760),
+          value: clamp(number('cValueNum', 1200), 0, 50000)
+        };
+      }
+
+      function compute(i, useShare) {
+        var incPerKm = i.acsrCost * (i.multiple - 1);
+        var incTotal = incPerKm * i.length;
+        var extraMva = i.rating * i.uplift / 100;
+        var usableMw = extraMva * (useShare / 100);
+        var energy = usableMw * i.hours;
+        var annual = energy * i.value / 1e6;
+        var perKw = usableMw > 0 ? (incTotal * 1000) / usableMw : Infinity;
+        var payback = annual > 0 ? incTotal / annual : Infinity;
+        return { incPerKm: incPerKm, incTotal: incTotal, extraMva: extraMva, usableMw: usableMw, annual: annual, perKw: perKw, payback: payback };
+      }
+
+      function drawChart(i, current) {
+        var host = document.getElementById('paybackChart');
+        if (!host) return;
+
+        var width = 640, height = 240;
+        var padL = 52, padR = 14, padT = 14, padB = 34;
+        var plotW = width - padL - padR;
+        var plotH = height - padT - padB;
+
+        var yMax = Math.max(isFinite(current.payback) ? current.payback * 1.25 : 5, 2);
+        var yStep = yMax > 40 ? 10 : (yMax > 20 ? 5 : (yMax > 8 ? 2 : 1));
+        yMax = Math.ceil(yMax / yStep) * yStep;
+
+        function x(u) { return padL + (u / 100) * plotW; }
+        function y(v) { return padT + plotH - (clamp(v, 0, yMax) / yMax) * plotH; }
+
+        var parts = [];
+        parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" role="img">');
+        parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#fbfdfc" stroke="#212529" stroke-width="1.5"/>');
+
+        for (var g = 0; g <= yMax; g += yStep) {
+          var gy = y(g);
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (padL + plotW) + '" y2="' + gy + '" stroke="#dfe7e3" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" font-size="11" fill="#6c757d" text-anchor="end">' + g + ' yr</text>');
+        }
+        for (var t = 0; t <= 100; t += 20) {
+          var tx = x(t);
+          parts.push('<line x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + (padT + plotH) + '" stroke="#eef3f0" stroke-width="1"/>');
+          parts.push('<text x="' + tx + '" y="' + (padT + plotH + 16) + '" font-size="11" fill="#6c757d" text-anchor="middle">' + t + '%</text>');
+        }
+        parts.push('<text x="' + (padL + plotW / 2) + '" y="' + (height - 4) + '" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">SHARE OF THE CAPACITY UPLIFT THE SYSTEM CAN USE</text>');
+
+        var d = '';
+        var started = false;
+        for (var u = 1; u <= 100; u += 1) {
+          var r = compute(i, u);
+          if (!isFinite(r.payback) || r.payback > yMax) { started = false; d += ''; continue; }
+          d += (started ? 'L' : 'M') + x(u).toFixed(1) + ' ' + y(r.payback).toFixed(1) + ' ';
+          started = true;
+        }
+        if (d) parts.push('<path d="' + d + '" fill="none" stroke="#00b3b8" stroke-width="3"/>');
+
+        if (isFinite(current.payback) && current.payback <= yMax) {
+          var mx = x(i.use);
+          parts.push('<line x1="' + mx + '" y1="' + padT + '" x2="' + mx + '" y2="' + (padT + plotH) + '" stroke="#212529" stroke-width="2" stroke-dasharray="5 4"/>');
+          parts.push('<circle cx="' + mx + '" cy="' + y(current.payback) + '" r="5" fill="#212529"/>');
+        }
+
+        parts.push('</svg>');
+        host.innerHTML = parts.join('');
+      }
+
+      function update() {
+        var i = readInputs();
+        var current = compute(i, i.use);
+
+        document.getElementById('resExtra').textContent = 'R ' + group(current.incTotal) + 'm';
+        document.getElementById('resExtraNote').textContent =
+          'R' + current.incPerKm.toFixed(1) + 'm/km premium over ' + group(i.length) + ' km — this is the whole bet';
+
+        document.getElementById('resMw').textContent = group(current.usableMw) + ' MW';
+        document.getElementById('resMwNote').textContent =
+          group(i.uplift) + '% uplift on ' + group(i.rating) + ' MVA = ' + group(current.extraMva) + ' MVA, of which ' + i.use + '% is usable';
+
+        var perKwBox = document.getElementById('resPerKw');
+        if (isFinite(current.perKw)) {
+          perKwBox.textContent = 'R ' + group(current.perKw) + '/kW';
+          perKwBox.style.color = current.perKw < 6000 ? '#1b5e20' : (current.perKw < 15000 ? '#8d6e00' : '#b71c1c');
+          document.getElementById('resPerKwNote').textContent =
+            'a new 400 kV corridor is typically R10,000–15,000/kW of capacity, before servitude and delay';
+        } else {
+          perKwBox.textContent = '—';
+          perKwBox.style.color = '#6c757d';
+          document.getElementById('resPerKwNote').textContent = 'no usable capacity at this setting';
+        }
+
+        document.getElementById('resAnnual').textContent = 'R ' + group(current.annual) + 'm';
+        document.getElementById('resAnnualNote').textContent =
+          group(current.usableMw) + ' MW × ' + group(i.hours) + ' h × R' + group(i.value) + '/MWh';
+
+        var pbBox = document.getElementById('resPayback');
+        if (isFinite(current.payback)) {
+          pbBox.textContent = current.payback < 1
+            ? (current.payback * 12).toFixed(1) + ' months'
+            : current.payback.toFixed(1) + ' years';
+          pbBox.style.color = current.payback <= 3 ? '#1b5e20' : (current.payback <= 10 ? '#8d6e00' : '#b71c1c');
+          document.getElementById('resPaybackNote').textContent =
+            'R ' + group(current.incTotal) + 'm of premium against R ' + group(current.annual) + 'm a year of value — undiscounted';
+        } else {
+          pbBox.textContent = 'never';
+          pbBox.style.color = '#b71c1c';
+          document.getElementById('resPaybackNote').textContent =
+            'with none of the extra capacity usable there is nothing to pay it back — this is the situation the technology keeps running into';
+        }
+
+        var foot = document.getElementById('calcFoot3');
+        var half = compute(i, i.use / 2);
+        foot.textContent = 'At ' + i.use + '% usable the premium pays back in ' +
+          (isFinite(current.payback) ? (current.payback < 1 ? (current.payback * 12).toFixed(1) + ' months' : current.payback.toFixed(1) + ' years') : 'never') +
+          '. At half that usability it takes ' +
+          (isFinite(half.payback) ? (half.payback < 1 ? (half.payback * 12).toFixed(1) + ' months' : half.payback.toFixed(1) + ' years') : 'forever') +
+          '. The product rises and falls on whether the rest of the network can absorb the capacity — not on the price of the conductor.';
+
+        drawChart(i, current);
+      }
+
+      var pairs = [
+        ['cLen', 'cLenNum', 1, 1000, 100],
+        ['cAcsr', 'cAcsrNum', 0.1, 30, 2.5],
+        ['cMult', 'cMultNum', 1, 6, 2.2],
+        ['cRating', 'cRatingNum', 10, 5000, 700],
+        ['cUplift', 'cUpliftNum', 5, 200, 60],
+        ['cUse', 'cUseNum', 0, 100, 30],
+        ['cHours', 'cHoursNum', 0, 8760, 1500],
+        ['cValue', 'cValueNum', 0, 10000, 1200]
+      ];
+
+      pairs.forEach(function (p) {
+        var slider = document.getElementById(p[0]);
+        var box = document.getElementById(p[1]);
+        if (!slider || !box) return;
+        slider.addEventListener('input', function () {
+          box.value = slider.value;
+          update();
+        });
+        box.addEventListener('input', function () {
+          var v = parseFloat(box.value);
+          if (isFinite(v)) slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+        box.addEventListener('blur', function () {
+          var v = parseFloat(box.value);
+          box.value = isFinite(v) ? clamp(v, p[2], p[3]) : p[4];
+          slider.value = clamp(parseFloat(box.value), parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+      });
+
+      var resetBtn = document.getElementById('cReset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          var defaults = {
+            cLen: 100, cLenNum: 100,
+            cAcsr: 2.5, cAcsrNum: 2.5,
+            cMult: 2.2, cMultNum: 2.2,
+            cRating: 700, cRatingNum: 700,
+            cUplift: 60, cUpliftNum: 60,
+            cUse: 30, cUseNum: 30,
+            cHours: 1500, cHoursNum: 1500,
+            cValue: 1200, cValueNum: 1200
+          };
+          Object.keys(defaults).forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.value = defaults[k];
+          });
+          update();
+        });
+      }
+
+      update();
+    })();
+  </script>
+</body>
+</html>

@@ -152,6 +152,14 @@ window.SA_SIDEBAR_LAYOUT = {
             },
             {
               "type": "link",
+              "label": "ACCC Conductor History",
+              "href": "pages/accc-conductor-history.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#007A4D;"
+            },
+            {
+              "type": "link",
               "label": "Dynamic Line Rating",
               "href": "pages/dynamic-line-rating.html",
               "arrow": true,
