@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmission Cost Allocation • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 25%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #002395;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #d8e0f0;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #002395; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    .tag { display: inline-block; font-size: 0.63rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 0.4rem; }
+    .tag-load { background: #e3f2fd; color: #0d47a1; }
+    .tag-gen { background: #fff3e0; color: #e65100; }
+    .tag-both { background: #e8f5e9; color: #1b5e20; }
+    .tag-state { background: #eceff1; color: #37474f; }
+    .tag-loc { background: #f3e5f5; color: #6a1b9a; }
+    table.cmp td, table.cmp th { font-size: 0.85rem; }
+    .formula {
+      background: #f4f6fa;
+      border: 1px solid #d8e0f0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.16rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-gen { border-left: 8px solid #e65100; }
+    .res-load { border-left: 8px solid #0d47a1; }
+    .res-total { border-left: 8px solid #002395; }
+    .res-check { border-left: 8px solid #43a047; }
+    .chart-wrap { border: 2px solid #212529; border-radius: 10px; background: #fff; padding: 0.5rem; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .legend { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #495057; }
+    .legend i { display: inline-block; width: 14px; height: 9px; border: 2px solid #212529; margin-right: 4px; vertical-align: middle; }
+    .tl { border-left: 3px solid #FFCD00; padding-left: 1rem; }
+    .tl-item { position: relative; margin-bottom: 0.9rem; }
+    .tl-item::before { content: ""; position: absolute; left: -1.42rem; top: 0.35rem; width: 11px; height: 11px; border-radius: 50%; background: #002395; border: 2px solid #fff; }
+    .tl-item .ty { font-size: 0.7rem; font-weight: 800; color: #002395; letter-spacing: 0.04em; }
+    .tl-item p { font-size: 0.88rem; margin-bottom: 0.1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex flex-wrap gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="transmission-development-finance.html" class="btn btn-light btn-sm">Development Finance</a>
+        <a href="wheeling.html" class="btn btn-light btn-sm">Wheeling</a>
+        <a href="eskom-tariffs.html" class="btn btn-light btn-sm">Tariffs</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Transmission Cost Allocation</p>
+    <h1 class="display-6 fw-bold" style="color:#002395;">Transmission Cost Allocation</h1>
+    <p class="lead">A transmission network has no customers of its own. It exists so that somebody else's electricity can reach somebody else's load, and every rand of it has to be attached to one of those two parties — or to the taxpayer standing behind both. Cost allocation is the set of rules that decides who that is, in what proportion, on what measure, and with what geographic reach. It is the least glamorous subject in the power sector and it quietly determines where generation gets built.</p>
+    <p class="mb-4">
+      <span class="status-badge status-approved">Postage stamp nationally</span>
+      <span class="status-badge status-consolidation ms-1">Locational signals weak</span>
+      <span class="status-badge status-watch ms-1">Connection charges under review</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>23 November 2026</td></tr>
+        <tr><th>What this page covers</th><td>How the world's electricity systems divide the cost of the wires — between generation and load, between shallow and deep connection, between national socialisation and locational signals — and who therefore ends up funding construction in each structure.</td></tr>
+        <tr><th>How it differs from <a href="transmission-development-finance.html">Transmission Development Finance</a></th><td>That page is about <strong>raising</strong> the money: who puts up the capital, who carries utilisation and construction risk, how a corridor gets from plan to energised steel. This page is about <strong>repaying</strong> it: once the asset exists on somebody's balance sheet, which customer class, which region, and which individual user is charged for it, on what basis, and what behaviour that charge creates. A country can get the financing model right and the allocation model wrong and still build the grid in the wrong place at the wrong time.</td></tr>
+        <tr><th>The four questions allocation answers</th><td>(1) <strong>Who is charged</strong> — load, generation, or both. (2) <strong>On what basis</strong> — energy, capacity, connection capacity, distance, or a locational signal. (3) <strong>Deep or shallow</strong> — does a connecting party pay only for the spur to its own gate, or for the shared reinforcement its connection triggers. (4) <strong>Over what geography</strong> — socialised nationally, shared between beneficiaries, or borne by the participant who caused it.</td></tr>
+        <tr><th>Why it matters more than it sounds</th><td>Allocation rules are the only price signal most grids have. A generator that connects in a load pocket pays less for the network than one that connects in a windy desert — but only if the rules say so. Get the split wrong and you produce a decade of generation in the wrong place, paid for by a customer class that never agreed to it. South Africa's curtailment problem in the Cape is, at bottom, an allocation problem that was deferred until the physics caught up.</td></tr>
+        <tr><th>The honest one-liner</th><td>Everyone agrees transmission should be paid for by its beneficiaries. Nobody agrees who the beneficiaries are, how to measure the benefit, or what to do when the line that connects a wind farm also keeps the lights on in a city 900 km away.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="transmission-development-finance.html">Transmission development finance</a> ·
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="eskom-tariffs.html">Eskom tariffs</a> ·
+          <a href="ntcsa.html">NTCSA</a> ·
+          <a href="itipp.html">ITIPP</a> ·
+          <a href="lcot.html">LCOT (World Bank)</a> ·
+          <a href="refa.html">REFA Tool (LBNL)</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#distinction">Financing versus allocation</a> ·
+        <a href="#stack">The cost stack: what is being allocated</a> ·
+        <a href="#axes">The four axes</a> ·
+        <a href="#basis">Postage stamp, zonal, nodal</a> ·
+        <a href="#split">Generation versus load</a> ·
+        <a href="#deep">Deep versus shallow connection</a> ·
+        <a href="#world">Nine national models side by side</a> ·
+        <a href="#congestion">Congestion, redispatch and losses</a> ·
+        <a href="#crossborder">Cross-border allocation</a> ·
+        <a href="#sa">South Africa</a> ·
+        <a href="#calc">Worked model: the same corridor, allocated five ways</a> ·
+        <a href="#fail">Where allocation goes wrong</a> ·
+        <a href="#watch">What to watch</a>
+      </div>
+    </div>
+
+    <section id="distinction" class="w-section">
+      <h2>Financing versus allocation</h2>
+      <p>The two subjects are constantly confused because both are described as "who pays for transmission". They are different questions asked about different moments, and a country can be sophisticated at one and primitive at the other.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <div class="tag tag-both">Financing</div>
+            <h3>Where the money comes from</h3>
+            <p class="small mb-0">Balance sheet, sovereign borrowing, project finance, concession, DFI lending. This decides the <strong>cost of capital</strong> and who carries <strong>construction, availability and utilisation risk</strong>. It is a question about the asset and its owners, answered once, at financial close. See <a href="transmission-development-finance.html">Transmission Development Finance</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <div class="tag tag-load">Allocation</div>
+            <h3>Who repays it, and in what shares</h3>
+            <p class="small mb-0">A tariff methodology. It decides the <strong>price signal</strong> each network user sees, and therefore where generation and load locate. It is a question about customers, answered continuously, for the life of the asset, and revisited in every price control.</p>
+          </div>
+        </div>
+      </div>
+      <div class="formula mb-3">The distinction in one line
+  Financing decides what the money costs. Allocation decides who pays the price of it.
+
+  A concession can finance a line at 12% and allocate the cost over 40 years to 200 million
+  consumers at a fraction of a cent per kWh — politically invisible.
+  A state utility can finance the same line at 7% and allocate it to eight industrial customers
+  through a capacity charge that triples their bill — politically explosive.
+
+  Same asset. Same cost. Opposite outcomes, decided entirely by the allocation rule.</div>
+      <div class="key-fact mb-0">
+        There is a hard constraint that sits between the two: <strong>the total recovered must equal the total allowed, or somebody is not being paid.</strong> Every allocation methodology is therefore a zero-sum argument about shares. The efficiency argument (charge the party who caused the cost) and the equity argument (spread it over everyone who benefits) are always in conflict, and the resolution is always political — even when it is dressed as engineering.
+      </div>
+    </section>
+
+    <section id="stack" class="w-section">
+      <h2>The cost stack: what is being allocated</h2>
+      <p>People say "transmission costs" as if it were one number. It is at least five, and different methodologies allocate different ones. Confusing them is the most common error in the debate — particularly when someone claims generators "pay nothing for the grid" while looking only at the capital line.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Cost element</th><th style="width: 30%;">What it is</th><th style="width: 22%;">Who usually pays</th><th style="width: 26%;">Why it is contentious</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>Return of capital</strong></td>
+              <td>Depreciation of the asset over its life — the repayment of the original steel</td>
+              <td>Almost always load, through a use-of-system charge</td>
+              <td>The number is fixed once the asset is built; only its distribution can be argued about</td>
+            </tr>
+            <tr>
+              <td><strong>Return on capital</strong></td>
+              <td>The allowed return on the regulated asset base</td>
+              <td>Load, and in some regimes generation too</td>
+              <td>Depends on the asset valuation, so revaluations and stranded-asset write-downs land here</td>
+            </tr>
+            <tr>
+              <td><strong>O&M and refurbishment</strong></td>
+              <td>Operating the network, maintenance, replacement of components</td>
+              <td>Load, with some connection-specific charges to users</td>
+              <td>Rises with age; the incentives to spend it efficiently are the whole point of a price control</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Losses</strong></td>
+              <td>Energy lost in the wires — 2–6% of throughput on a long-haul network</td>
+              <td>In marginal-loss regimes, largely the generator; otherwise socialised to load</td>
+              <td>Marginal loss factors are the sharpest locational signal in the entire system, and the most disliked</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Congestion and redispatch</strong></td>
+              <td>The cost of running a different, more expensive set of plants because the wires cannot carry the economic flow</td>
+              <td>All market parties via uplift, or the system operator, or the users who caused it</td>
+              <td>This is the cost of <em>not</em> having built the line, and it is the hardest to allocate to anyone</td>
+            </tr>
+            <tr>
+              <td><strong>Ancillary services</strong></td>
+              <td>Frequency, voltage, black start, reserves required because the network exists</td>
+              <td>Socialised across supply and demand</td>
+              <td>Small in absolute terms but a real line item, and one of the few that is nearly always socialised</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-3">
+        The asymmetry worth noticing: <strong>capital is recovered over thirty years from a charge that is set annually, but congestion is paid every half hour to whoever relieved it.</strong> A transmission company can be under-recovering its capital for a decade and nobody notices, while congestion costs are visible in every settlement. That asymmetry is why the visible argument is always about congestion and the invisible one — which matters more — is about the asset base.
+      </div>
+      <p class="mb-0">The five elements also explain a common misunderstanding in the generation-versus-load debate. Generators frequently do pay for the network — they pay for their connection assets, they pay for losses through marginal loss factors, and in several markets they pay a generation-side use-of-system charge for the shared network. What they rarely pay for is the <em>deep reinforcement</em> that their connection made necessary, and that is the specific, expensive thing at the centre of most allocation fights.</p>
+    </section>
+<section id="axes" class="w-section">
+      <h2>The four axes</h2>
+      <p>Every allocation methodology in the world is a point on four axes. Once you can locate a country on all four you can predict what its generators will build and where, without reading a single planning document.</p>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">1</span>Who is charged</h3>
+            <p class="small mb-1"><strong>Load only.</strong> The simplest and still the most common. Transmission is a service to consumers; generators connect for free and the network cost arrives in the retail tariff. Used in South Africa (in the main), Germany, ERCOT, France, China.</p>
+            <p class="small mb-1"><strong>Generation only.</strong> Rare as a total, common as a substantial share. Argentina and Chile have historically placed large transmission shares on generators; India charges generators for their connection and a share of the system.</p>
+            <p class="small mb-0"><strong>Both, split.</strong> The direction most liberalised markets have drifted toward, because a network that serves both should be paid for by both. The split is arbitrary and heavily lobbied: GB sits near 27% generation / 73% demand on the shared network, Brazil charges both with different methodologies, and Chile's trunk system charges both.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">2</span>On what measure</h3>
+            <p class="small mb-1"><strong>Energy (R/kWh).</strong> Simple, and a poor signal: a consumer using the network at peak pays the same per kWh as one using it at 3 a.m.</p>
+            <p class="small mb-1"><strong>Capacity or demand (R/kW or R/kVA).</strong> The dominant choice for load, because the network is sized for peaks, not for energy. GB's triad charge and Eskom's network demand and capacity charges are of this family.</p>
+            <p class="small mb-1"><strong>Connection capacity (R/MW of access).</strong> Charges the user for the right to inject or withdraw, whether or not they do. This is where the generator/load split actually bites, and where a renewable developer's business case can be made or destroyed.</p>
+            <p class="small mb-0"><strong>Locational signal.</strong> The charge varies by where you connect — a zonal or nodal multiplier, a marginal loss factor, or a distance-based element. This is the only measure that changes <em>behaviour</em>, and the only one with a political cost.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">3</span>Deep or shallow</h3>
+            <p class="small mb-0">Does a new generator pay only for the bay, the spur and the local substation upgrade to its own gate — the <strong>shallow</strong> connection — or also for the shared network reinforcement that its output makes necessary, sometimes hundreds of kilometres away — the <strong>deep</strong> connection? This single choice decides whether network costs drive generation siting or are invisible to it. It gets its own section <a href="#deep">below</a> because it is the most consequential rule in the whole subject for renewable procurement.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3><span class="step-n">4</span>Over what geography</h3>
+            <p class="small mb-1"><strong>National socialisation.</strong> Everyone in the country pays the average cost. Cheap to administer, blind to location, and the reason a remote line is never anyone's problem until it is a constraint.</p>
+            <p class="small mb-1"><strong>Beneficiary pays.</strong> The zones or users that benefit from an asset pay for it. The US approach for large projects, and the EU's for interconnectors. Efficient, and it produces multi-year arguments about who benefits and by how much.</p>
+            <p class="small mb-0"><strong>Causer pays.</strong> Whoever caused the cost carries it — a congested flow, an over-frequency event, a generator connecting far from load. Sharpest signal, weakest political durability, because the party being charged always argues the benefit is shared.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        The practical rule: <strong>countries almost always socialise the network and then complain that generators build in the wrong place.</strong> If the charge for the network is identical everywhere, the network can send no locational signal at all, and siting is decided entirely by land, wind, sun, grid connection queue and local politics. That is not a failure of allocation — it is allocation working exactly as designed, and delivering a result nobody wanted.
+      </div>
+    </section>
+
+    <section id="basis" class="w-section">
+      <h2>Postage stamp, zonal, nodal</h2>
+      <p>The three great families of transmission pricing differ in how much geography they are willing to see. Everything else — generation/load splits, deep or shallow, capacity or energy — is a variation layered on top.</p>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 15%;">Family</th>
+              <th style="width: 22%;">How the charge is set</th>
+              <th style="width: 19%;">Locational signal</th>
+              <th style="width: 22%;">Where it is used</th>
+              <th style="width: 22%;">What it produces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>Postage stamp</strong></td>
+              <td>One national (or utility-wide) rate, usually R/kWh or R/kW of demand, identical everywhere</td>
+              <td>None on the network charge itself</td>
+              <td>South Africa, France, Germany, ERCOT (for transmission), China, most of sub-Saharan Africa, most single-buyer systems</td>
+              <td>Simple, cheap to administer, and completely silent about where the network is stressed. Generators locate on land price, resource and—if it exists—connection cost</td>
+            </tr>
+            <tr>
+              <td><strong>Zonal</strong></td>
+              <td>A handful of zones, each with its own rate, derived from a model of flows or from a cost-reflective study</td>
+              <td>Coarse and directional: a few hundred rand per kW between north and south, not a gradient</td>
+              <td>GB (TNUoS zones), Norway and Sweden (point tariffs), Italy, Spain, Australia (state-based TUOS), New Zealand historically</td>
+              <td>A real but gentle pull toward load and away from remote resource. Enough to provoke industry argument, not enough to relocate a wind farm</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Nodal</strong></td>
+              <td>A price or charge at every node, derived from the marginal cost of the network including losses and congestion</td>
+              <td>Strong, continuous, and volatile</td>
+              <td>PJM, MISO, NYISO, ISO-NE (through LMP and FTRs rather than a separate network tariff), New Zealand's nodal charging</td>
+              <td>The sharpest possible signal, hedged by financial transmission rights, and political turbulence when a zone's price diverges for a year</td>
+            </tr>
+            <tr>
+              <td><strong>Hybrid / ITC-style</strong></td>
+              <td>Socialised charge for existing assets, locational charge for new ones</td>
+              <td>Depends on which asset you are using</td>
+              <td>GB (TNUoS with a separate cap-and-floor interconnector regime), the EU's cross-border framework, India's combination of PoC charges and waivers</td>
+              <td>Gradual reform: legacy socialised, incremental locational. The usual political compromise, and the one most likely to be adopted elsewhere</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula mb-3">How the same 400 kV line looks under each family
+  Assume a corridor costing R1.0bn a year to own and run, serving 500 MW of load and
+  800 MW of generation, with 20% of the flow serving a remote zone.
+
+  Postage stamp   Every customer pays the same R/kWh. The remote zone's users pay
+                  the national average and their remote location costs them nothing.
+                  Total collected = R1.0bn, allocated by energy consumed nationally.
+
+  Zonal           The remote zone's users pay, say, 1.4× the national rate; the
+                  metropolitan zone pays 0.85×. Total still R1.0bn, but the
+                  location that caused the corridor pays more of it.
+
+  Nodal           The charge at the remote node reflects the marginal cost of the
+                  next MW of capacity there, which may be several times the average.
+                  Most users pay close to the average; the marginal one pays a
+                  number that changes behaviour — and the total is reconciled
+                  afterwards through a residual charge.</div>
+
+      <p>Two subtleties decide whether a locational regime works or merely annoys people:</p>
+      <ul>
+        <li><strong>Average versus marginal.</strong> A charge set at the <em>average</em> cost of the network refunds or penalises nothing and conveys almost no signal. A charge set at the <em>marginal</em> cost — the cost of the next increment of capacity where you are — conveys a strong signal but collects either too much or too little revenue, which must then be reconciled with a residual charge. Every locational regime in the world is a negotiation between the signal it wants and the revenue it needs, and the residual is where the politics hides.</li>
+        <li><strong>Who moves.</strong> A network charge can only change behaviour if the party charged has an alternative. A wind farm in the Northern Cape cannot relocate to Gauteng; the resource is where it is. So a locational network charge on generation mostly redistributes money, while the same charge on <em>load</em>, or on the choice between two connection points 80 km apart, genuinely changes what gets built. This is why GB's most effective locational signals have historically been on demand and on connection, not on the bulk generation charge.</li>
+      </ul>
+      <div class="fix-box mb-0">
+        A useful test of any transmission tariff: <strong>show me a decision it has changed.</strong> A charge that no project has ever relocated, deferred or redesigned is a revenue-recovery mechanism wearing the costume of an incentive. That is not necessarily bad — recovery is the primary job — but a regulator should say which one it is doing, because a tariff cannot be optimised for both at once.
+      </div>
+    </section>
+<section id="split" class="w-section">
+      <h2>Generation versus load</h2>
+      <p>This is the argument that consumes the most hours in every transmission pricing review, and it has a clean theoretical answer that no country has ever accepted in full.</p>
+      <p>The theory: a network exists to connect generation to load. Remove either and the network is worthless. Therefore both should pay, in proportion to the benefit each receives — and since the benefit of a line is the difference between the cheapest generation it can reach and the cheapest it could otherwise reach, the split is in principle derivable from production-cost modelling. In practice nobody can agree on the counterfactual, so every country picks a number and negotiates around it.</p>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Charge to generation</th><th style="width: 26%;">Effect on the generation mix</th><th style="width: 26%;">Effect on the retail tariff</th><th style="width: 28%;">Why countries land here</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>None</strong> (load pays all)</td>
+              <td>Generators see no network cost, so they site on resource and land alone — and connect wherever the queue lets them</td>
+              <td>Full network cost sits in the retail or wholesale tariff paid by consumers</td>
+              <td>The classic single-buyer and postage-stamp arrangement: South Africa, ERCOT, Germany, France, China. Simple, and it keeps generation procurement prices low in appearance</td>
+            </tr>
+            <tr>
+              <td><strong>Connection only</strong></td>
+              <td>Generators pay for what they physically need — bay, spur, transformer — and nothing for the shared network</td>
+              <td>Almost all of the shared network remains on load</td>
+              <td>The most common compromise worldwide. It feels fair ("I paid for my connection") and avoids the argument about deep reinforcement</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Connection plus a share of the shared network</strong></td>
+              <td>Generators pay a per-MW or per-MWh charge for the shared network, and it enters their bid — so the cheapest connection points win</td>
+              <td>A meaningful fraction of network cost moves off the retail tariff</td>
+              <td>GB (~27% of shared-network revenue from generation), Brazil, Chile, Argentina, India to a degree. The direction of travel in liberalised markets</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Deep and locational</strong></td>
+              <td>Generators pay for the reinforcement they trigger, priced by location — the sharpest possible siting signal</td>
+              <td>Almost all network cost moves to generation and into the wholesale price</td>
+              <td>Rare, and almost never sustained. The US interconnection regime comes closest, and it is regularly reformed because of the delays it causes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Three things are worth understanding about the split, because they are where the debate really sits:</p>
+      <ul>
+        <li><strong>It is not really about who pays — it is about whether the cost appears in the generation price or the retail price.</strong> Total cost is fixed. Shifting a share onto generation raises wholesale prices and lowers retail network charges. A country that wants cheap-looking wholesale prices will put everything on load, and a country that wants cost-reflective wholesale prices will put a share on generation. South Africa has historically done the first, which is one reason the wholesale market looks cheaper than the cost of the system.</li>
+        <li><strong>A generation charge is a barrier to entry in a concentrated market and a competitive advantage in a fragmented one.</strong> In a market with one incumbent utility and a queue of IPPs, a per-MW transmission charge is money the incumbent has already sunk and the newcomer must find — so it slows entry. In a fragmented market it is simply a cost everyone bears.</li>
+        <li><strong>The political economy runs one way.</strong> Moving a charge onto generation is visible immediately in a procurement round, where it raises the strike price, and popular with consumers. Moving it onto load is invisible until the tariff decision. That asymmetry is why almost no country has actually moved toward a large generation share in the last decade, despite every academic recommendation.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        The tell for a weakly designed split: if the generation charge is set as a fixed percentage of revenue rather than derived from a benefit or cost-causation model, it will be renegotiated at every price control and will never send a locational signal. GB's generation charge is set by a cost-reflective model and genuinely varies by zone; many imitators have adopted the percentage and skipped the model.
+      </div>
+    </section>
+
+    <section id="deep" class="w-section">
+      <h2>Deep versus shallow connection</h2>
+      <p>For anyone building generation, this is the single most consequential allocation rule in the entire system — more important than the generation/load split, and vastly more important than the headline network tariff.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#c62828;">
+            <div class="tag tag-load">Shallow</div>
+            <h3>The generator pays for its own gate</h3>
+            <p class="small mb-1">The connecting party pays for the assets from its plant to the point of connection — the spur, the bay, the transformer, the protection — and nothing beyond. The shared network reinforcement that its output requires is socialised across all network users.</p>
+            <p class="small mb-1"><strong>The consequence:</strong> a wind farm in a remote, weak part of the network pays the same connection cost as one next to a 400 kV substation in a load centre. The reinforcement — often many times the connection cost — is paid by everybody.</p>
+            <p class="small mb-0"><strong>Used in:</strong> Germany (the classic example), South Africa in the main, France, most single-buyer systems. <strong>The result:</strong> fast renewable build-out in resource-rich but network-poor regions, and a network that becomes the constraint rather than the price.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#2e7d32;">
+            <div class="tag tag-gen">Deep</div>
+            <h3>The generator pays for what it triggers</h3>
+            <p class="small mb-1">The connecting party pays for the network reinforcement its connection causes — sometimes a substation, sometimes 200 km of new line. Where several generators trigger the same reinforcement, the cost is shared between them by some allocation rule.</p>
+            <p class="small mb-1"><strong>The consequence:</strong> connection cost becomes a siting signal. A generator chooses the connection point that avoids a R2bn reinforcement, which is exactly the behaviour the planner wants — and it can also make a genuinely good remote project unbuildable.</p>
+            <p class="small mb-0"><strong>Used in:</strong> the US interconnection process (network upgrade costs borne by the interconnection customer, with cluster study cost sharing), Australia to a degree, GB for some local reinforcement. <strong>The result:</strong> efficient siting and a queue that stalls while developers argue about who triggered what.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h5 fw-bold">The three positions that actually exist, and what each does to a renewable programme</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Regime</th><th style="width: 26%;">Who pays for the shared reinforcement</th><th style="width: 26%;">What it does to renewable build</th><th style="width: 26%;">What it does to the network</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fully shallow</strong> — Germany, South Africa</td>
+              <td>All network users, socialised</td>
+              <td>Accelerates it: resource, not wires, decides the site</td>
+              <td>Creates exactly the congestion that then has to be managed by curtailment and redispatch</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Shallow with a locational add-on</strong> — GB, parts of Australia, India's PoC framework</td>
+              <td>Socialised, but the connecting party pays a location-varying network charge that reflects the cost of its zone</td>
+              <td>Accelerates it, with a nudge toward better-connected zones</td>
+              <td>Broadly aligned: remote projects still possible, but they pay something toward the wires they need</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Deep / participant funding</strong> — US RTOs</td>
+              <td>The connecting generators, shared among a cluster</td>
+              <td>Slows it and moves it: projects migrate to strong nodes, and some remote resource is never developed</td>
+              <td>Most efficient in principle, and the source of the interconnection queue backlog that the US has spent a decade trying to fix</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn-box mb-3">
+        The deep-connection trap is worth naming for South Africa specifically, because the country sits on the shallow side and the bill is arriving. A shallow regime lets a developer connect in a weak part of the Cape network for the price of a bay and a few kilometres of line, while the reinforcement that makes the connection real is recovered from all network users. That is a defensible national policy — it is how you build a renewable industry quickly — but it has three consequences that are now visible: the reinforcement bill lands on the regulated asset base and the general tariff, the connection queue fills with projects whose collective output the network cannot carry, and the constraint is then managed by curtailment and redispatch rather than by price. See <a href="curtailment.html">Curtailment</a> for the operational side.
+      </div>
+
+      <div class="formula mb-3">The same 100 MW wind farm, two regimes
+  Connection at a weak 132 kV node, 60 km from a 400 kV substation
+    Shallow connection cost         R 40m   (bay, spur, local transformer)
+    Triggered reinforcement         R 900m  (a 400 kV bay, 60 km of line, a transformer)
+  ─────────────────────────────────────────
+  Shallow regime    Developer pays R40m; R900m enters the regulated asset base
+                    and is recovered from all network users over 30 years.
+                    Developer's network cost ≈ R 4/kW/yr.
+
+  Deep regime       Developer pays R940m — a 10× increase in the capital it
+                    must find before it produces a kWh. At 8% over 20 years
+                    that is roughly R 96m a year, or about R 2.7 billion over
+                    the life, against a project revenue of perhaps R 300m a year.
+
+  Which is why no country has a genuinely deep regime for renewables and a
+  rapid renewable programme at the same time. The choice is a real one.</div>
+
+      <p class="mb-0">The reform that most countries converge on, after trying both extremes, is to socialise the reinforcement but make the connecting party pay a location-varying charge that reflects roughly how much reinforcement its zone needs — shallow in structure, locational in price. It is not theoretically pure and it is the only version that has survived contact with a real renewable programme.</p>
+    </section>
+
+    <section id="world" class="w-section">
+      <h2>Nine national models side by side</h2>
+      <p>The table below is the substance of this page: how nine systems actually divide the cost, and who therefore funds construction in each. The labels are the conventional ones; the substance is in the "who ultimately pays" column, which is the question most often dodged in policy documents.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 13%;">System</th>
+              <th style="width: 17%;">Basis of charge</th>
+              <th style="width: 14%;">Generation share</th>
+              <th style="width: 18%;">Connection regime</th>
+              <th style="width: 19%;">Who ultimately funds construction</th>
+              <th style="width: 19%;">Distinctive feature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>Great Britain</strong></td>
+              <td>Zonal TNUoS: demand charged on triad peaks (R/kW), generation charged on a zonal R/kW basis</td>
+              <td>Substantial — of the order of a quarter to a third of shared-network revenue</td>
+              <td>Mostly shallow, with connection charges and a queue managed by capacity limits</td>
+              <td>Consumers through retail bills, with a real contribution from generators and from interconnector users</td>
+              <td>The most developed locational network charging in a liberalised market, and a live review of whether to reduce those locational signals</td>
+            </tr>
+            <tr>
+              <td><strong>Germany</strong></td>
+              <td>Postage stamp within each of four TSO areas, charged to consumers on energy and capacity</td>
+              <td>Essentially zero on the shared network</td>
+              <td>Deeply shallow: reinforcement is socialised, and the connection itself is often built by the connecting party's chosen contractor</td>
+              <td>Consumers, entirely — including for the enormous north-to-south HVDC corridors built to reach offshore wind</td>
+              <td>The purest example of shallow plus socialised, and the clearest demonstration of both its speed and its curtailment cost. Federal subsidies have been used to hold grid charges down</td>
+            </tr>
+            <tr>
+              <td><strong>ERCOT (Texas)</strong></td>
+              <td>Postage stamp on load, based on peak demand responsibility</td>
+              <td>Zero — generators pay no transmission charge at all</td>
+              <td>Shallow, with the interconnection process allocating some upgrade costs to the connecting generator</td>
+              <td>Texas load, through a single socialised transmission rate</td>
+              <td>The sharpest contrast in the world: a nodal energy market (LMP) with a completely socialised, non-locational network charge. Locational signals come from energy prices and losses, not from the wires</td>
+            </tr>
+            <tr>
+              <td><strong>PJM / MISO (US RTOs)</strong></td>
+              <td>Zonal load charges; large "baseline" projects socialised across the RTO, lower-voltage projects allocated to the zones that benefit</td>
+              <td>Low on shared network; high on connection. Interconnection network upgrades are paid by the connecting generator</td>
+              <td>Deep / participant funding, with cluster studies and cost sharing among generators in a cluster</td>
+              <td>Load for the backbone, and investors in new generation for the connection and much of the local reinforcement</td>
+              <td>The most formal "beneficiary pays" structure for transmission planning, and the one with the most notorious queue delays</td>
+            </tr>
+            <tr>
+              <td><strong>Nordics (Norway, Sweden)</strong></td>
+              <td>Point tariffs: a charge by point of connection with an energy component, largely independent of distance</td>
+              <td>Generators pay a modest energy-based charge</td>
+              <td>Shallow</td>
+              <td>Both, mainly load; congestion rents are used to reduce network tariffs rather than to fund new lines</td>
+              <td>Congestion rent netting: the scarcity value of the network is returned to users, which lowers tariffs but also removes the revenue a merchant line would need</td>
+            </tr>
+            <tr>
+              <td><strong>Chile</strong></td>
+              <td>A separate national trunk (sistema troncal) payment, charged to generators and to demand in defined shares</td>
+              <td>Significant — historically around half or more of trunk transmission</td>
+              <td>Shallow to intermediate for connection, with the trunk socialised across the system</td>
+              <td>Both generators and consumers, through a national trunk tariff reviewed by the regulator</td>
+              <td>The pioneer: a small number of very long corridors between resource zones and load, with the cost split explicitly between suppliers and consumers</td>
+            </tr>
+            <tr>
+              <td><strong>Brazil</strong></td>
+              <td>Transmission revenue requirement recovered through use-of-system charges (TUSD/TUST), applied to load and to generators on different methodologies</td>
+              <td>Substantial — generators pay for use of the shared system</td>
+              <td>Shallow connection, with transmission capacity procured through auctions</td>
+              <td>Both, with a large share falling on load, and the connection built by auction winners</td>
+              <td>Auctioned transmission concessions paid an availability revenue, with the cost allocated by regulation — the closest existing marriage of the financing and allocation models described on these two pages</td>
+            </tr>
+            <tr>
+              <td><strong>India</strong></td>
+              <td>Point-of-connection charges: the network cost is allocated to states and users at defined connection nodes, plus a national component</td>
+              <td>Generators pay a share through connection and long-term access charges</td>
+              <td>Shallow, with long-term access rights and a large element of socialisation</td>
+              <td>State distribution utilities and, ultimately, electricity consumers, with generators paying access charges</td>
+              <td>Deliberate allocation policy: transmission charges have been waived for solar and wind for defined periods to accelerate build-out — an explicit decision to move network cost onto other users</td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>South Africa</strong></td>
+              <td>Postage stamp nationally: network demand and capacity charges recovered mainly from load, with a use-of-system charge for wheeling</td>
+              <td>Close to zero on the shared network; generators pay connection-specific charges</td>
+              <td>Shallow, with reinforcement recovered through the regulated asset base</td>
+              <td>Electricity consumers, through the NERSA-approved tariff, plus the fiscus where guarantees or debt relief stand behind the balance sheet</td>
+              <td>A national socialised tariff in a country whose resource and load are 1,000 km apart — the purest case of a postage stamp paying for the longest corridors in Africa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-fact mb-3">
+        Read across the "who ultimately funds construction" column and a pattern appears that no policy document states: <strong>in almost every system, the consumer funds the wires, and the generator funds the connection.</strong> The exceptions — Chile, Brazil, GB in part — are systems where a cost-causation study exists and is respected. The question for any reformer is not whether consumers should pay (they usually do) but whether the generation side pays enough to shape where projects go.
+      </div>
+      <p class="mb-0">There is also a pattern in what each system regrets. Germany regrets the curtailment bill for a network it socialised and under-built. The US regrets the interconnection queue its deep-connection regime created. GB regrets the complexity of its own zonal methodology and is consulting on simplifying it. Chile and Brazil regret the political exposure of putting a large share on generation, which shows up as an argument in every tariff review. <strong>Every allocation rule is a regret in waiting, and the ones that last are the ones whose regret is politically tolerable.</strong></p>
+    </section>
+<section id="congestion" class="w-section">
+      <h2>Congestion, redispatch and losses</h2>
+      <p>These three are where transmission cost allocation stops being a tariff question and becomes a market-design question. They are also the costs that appear <em>because</em> the network was not built, so allocating them is really allocating the consequence of a planning decision.</p>
+
+      <h3 class="h5 fw-bold">Congestion: three ways to pay for the same constraint</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Method</th><th style="width: 26%;">How it works</th><th style="width: 26%;">Who ends up paying</th><th style="width: 28%;">What it does to the case for building the line</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Socialised uplift</strong></td>
+              <td>Redispatch and constrained-on/off costs are collected from all market parties pro rata to volume</td>
+              <td>Everyone, in proportion to how much they trade — including parties nowhere near the constraint</td>
+              <td>Hides the case for the line: nobody can see the constraint in a price, so the investment case must be argued from a study rather than from observed cost</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Locational price</strong></td>
+              <td>The constraint shows up as a price difference between nodes; congestion rent is collected and returned via financial transmission rights</td>
+              <td>Load at the constrained node, hedged by whoever holds the rights</td>
+              <td>Makes the case visible and measurable: the rent is a number with a currency sign, and it falls when the line is built</td>
+            </tr>
+            <tr>
+              <td><strong>Nodal / causer pays</strong></td>
+              <td>The party whose flow caused the constraint pays a congestion charge, or its schedule is curtailed at its own cost</td>
+              <td>The generator or trader that created the flow</td>
+              <td>The sharpest investment signal of all, and the least politically durable — every large trader argues its flow was not the marginal one</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The three interact badly with each other, which is why so few systems use one cleanly. A market with a socialised uplift and a locational energy price — which is a common hybrid — sends a location signal to generation and then pays for the consequence out of a charge that no generator sees. That is a real design inconsistency, and it is the one South Africa is currently living with: see <a href="sawem-smp.html">System Marginal Price</a> and <a href="curtailment.html">Curtailment</a>.</p>
+
+      <h3 class="h5 fw-bold">Losses: the quiet locational charge</h3>
+      <p>Losses are 2–6% of throughput, they rise with the square of the flow, and they are the most location-sensitive cost in the system. Two ways to allocate them, and the choice has more effect on where generators locate than any network tariff:</p>
+      <ul>
+        <li><strong>Average loss factor.</strong> Every generator is charged the same percentage. Simple, and it removes the signal entirely: a generator 1,200 km from load is treated exactly like one inside the load centre.</li>
+        <li><strong>Marginal loss factors.</strong> Each generator is assigned a factor based on its location — typically 0.92 to 1.08, and in extreme networks wider. A factor of 0.92 means 8% of the generator's output is deemed lost before it is paid for, which at a strike price of R1,200/MWh is roughly R96/MWh of revenue — usually more than the entire network use-of-system charge.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        This is the single most under-appreciated point in the whole subject: <strong>in many markets, the loss factor is a larger locational signal than the transmission tariff.</strong> GB, Australia, Chile and the US all use marginal loss factors that swing by several percent between regions. A country that wants generators to locate well can get most of the way there by publishing credible marginal loss factors, without ever touching the politically explosive question of locational network charges.
+      </div>
+    </section>
+
+    <section id="crossborder" class="w-section">
+      <h2>Cross-border allocation</h2>
+      <p>Once a line crosses a border, the allocation problem becomes an international negotiation, and it becomes structurally harder for one reason: <strong>the benefit and the cost almost never fall in the same country.</strong> A corridor from a hydro-rich neighbour to a load centre delivers cheaper energy to the importer and export revenue to the exporter, and the cost of the line has to be split between two governments with different discount rates, different politics and no common regulator.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>What the EU does</h3>
+            <p class="small mb-0">A formal cross-border cost allocation (CBCA) process: a project promoter submits a cost-benefit analysis, the national regulators of the affected countries negotiate an allocation, and if they cannot agree the EU agency decides. Investment is then recovered through the transmission tariffs of the benefiting countries. Congestion rents on interconnectors are largely returned to the TSOs and used to reduce network charges — and the cap-and-floor regime in GB pays an interconnector owner a regulated revenue within a band, which is the closest thing anywhere to a hybrid merchant-regulated interconnector.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>What the SAPP does</h3>
+            <p class="small mb-0">The Southern African Power Pool coordinates a competitive market for bilateral and day-ahead trades, but the transmission assets between member utilities are owned nationally, and there is no pooled transmission tariff. A cross-border line is therefore financed by the participating utilities (often with DFI and sovereign guarantees) and recovered in their own national tariffs, which means the importing country's consumers pay for capacity that also serves the region. This is the central obstacle to regional trade expansion — not the physics, and not the market rules, but the absence of an allocation mechanism.</p>
+          </div>
+        </div>
+      </div>
+      <div class="formula mb-3">The standard cross-border problem
+  A 400 kV interconnector from a hydro-rich country to a load centre costs R15bn.
+  Annual revenue requirement (9% real, 30 years, 1.2% O&M)  ≈ R1.6bn/yr
+
+  Benefits
+    Exporting country   export revenue, water management, avoided spillage
+    Importing country   cheaper energy, capacity adequacy, fewer local peakers
+    System operator     fewer reserves, better frequency support
+    Region              less diesel, more trade, lower total cost
+
+  Costs fall on
+    whoever guarantees the debt — almost always the two utilities and their sovereigns
+
+  The negotiation is never about whether the line is worth building. It is about
+  which government signs first, and what happens if the other one's demand forecast
+  turns out to be wrong. Every SAPP interconnection has taken longer to allocate
+  than to construct.</div>
+      <div class="fix-box mb-0">
+        Three mechanisms that have actually worked somewhere: <strong>a tariff or capacity charge denominated in a hard currency</strong> and collected by the system operator rather than the utility (the SAPP's short-term market does a version of this); <strong>an allocation based on measured flows</strong> rather than on forecast benefit, so that the split is revised annually against reality; and <strong>a third-party guarantee</strong> that removes the credit of the weaker offtaker from the equation — which is what MIGA and the World Bank's partial risk guarantees exist to provide.
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>South Africa</h2>
+      <p>South Africa is a particularly clear case because its allocation rules are so simple and its geography so awkward: a single national postage-stamp tariff, recovered almost entirely from load, paying for corridors that run 1,000 km from the coalfields, the Cape wind and the Northern Cape sun to the Gauteng load centre.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 22%;">Component</th><th style="width: 26%;">Current treatment</th><th style="width: 26%;">Who pays</th><th style="width: 26%;">Pressure point</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-success">
+              <td><strong>Transmission network charges</strong></td>
+              <td>Charge components in Eskom's regulated tariff — network capacity and network demand charges — recovered from customers, with the NTCSA revenue requirement approved by NERSA</td>
+              <td>Load customers, in proportion to demand and capacity</td>
+              <td>National postage stamp: a customer in Mbombela and one in Saldanha pay the same rate for wildly different network costs per kWh</td>
+            </tr>
+            <tr>
+              <td><strong>Generation connection</strong></td>
+              <td>Generators pay for connection assets and the local works needed to connect them; the shared reinforcement goes into the regulated asset base</td>
+              <td>Generator for connection, all users for reinforcement</td>
+              <td>The shallow/deep argument. A developer in a weak network pays a small connection cost and the reinforcement is socialised, so the network cost never enters the project's siting decision</td>
+            </tr>
+            <tr>
+              <td><strong>Wheeling and third-party access</strong></td>
+              <td>Use-of-system charges for wheeling across the network, with the methodology still being settled as open access expands</td>
+              <td>The wheeling customer, through a use-of-system charge</td>
+              <td>Allocating the cost of a deep reinforcement triggered by a wheeling transaction between the wheeler, the network and other users — see <a href="wheeling.html">Wheeling</a></td>
+            </tr>
+            <tr class="table-warning">
+              <td><strong>Congestion and curtailment</strong></td>
+              <td>Constraints in the Cape are managed through the curtailment framework and settled through constrained-schedule adjustments recovered as an ancillary cost</td>
+              <td>Socialised across market parties</td>
+              <td>The cost of the missing line is paid by everyone, and no one can see it — which is exactly why the Cape corridors were deferred for a decade</td>
+            </tr>
+            <tr>
+              <td><strong>Losses</strong></td>
+              <td>Largely socialised in the current tariff structure rather than charged by location</td>
+              <td>All customers</td>
+              <td>The strongest available locational signal is being left unused; credible marginal loss factors would be the cheapest reform available</td>
+            </tr>
+            <tr>
+              <td><strong>Fiscal support</strong></td>
+              <td>Sovereign guarantees for utility borrowing; the 2023 R254bn Eskom debt-relief package covering interest and principal on part of the group's debt</td>
+              <td>The taxpayer, contingently and then actually</td>
+              <td>When the tariff cannot recover the asset base, the difference does not vanish — it moves to the fiscus, which is the allocation decision nobody voted on</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tl mb-4">
+        <div class="tl-item">
+          <div class="ty">The structural fact</div>
+          <p>South Africa's resource and its load are in different provinces. The wind is in the Cape, the sun is in the Northern Cape, the coal is in Mpumalanga and Limpopo, and the demand is in Gauteng. Every allocation rule that socialises cost nationally therefore moves money from the industrial heartland to the resource periphery — and every rule that prices location would move it the other way, raising costs in exactly the provinces where new generation must be built.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">The consequence of the postage stamp</div>
+          <p>Because the network charge is the same everywhere and the connection regime is shallow, the network has almost no influence on where a project locates. Siting is decided by wind, sun, land, water and the connection queue — and the result is a concentration of renewables in the Cape and Northern Cape whose collective output the network cannot carry. The constraint then appears as curtailment, which is socialised, rather than as a price, which would have shaped the decisions.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">The reform that is actually available</div>
+          <p>Three changes would materially improve allocation without requiring a new market design: publish credible <strong>marginal loss factors</strong> by connection point; introduce a <strong>locational element into the connection or use-of-system charge</strong> so that a project in a constrained zone pays something toward the reinforcement it needs; and define a <strong>wheeling and deep-connection cost allocation methodology</strong> that is settled before the volume of transactions makes it political. Each is a regulatory decision, not a legislative one.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">What is not available</div>
+          <p>A genuine nodal network tariff. South Africa's market is being built on a single national System Marginal Price with constrained-schedule settlement, and a nodal transmission tariff on top of a single-price energy market would send one signal in the energy price and the opposite one in the wires. Until or unless zonal or nodal pricing is reconsidered, allocation reform has to work within a postage-stamp frame — which means loss factors and connection charges are the realistic instruments.</p>
+        </div>
+      </div>
+
+      <div class="warn-box mb-0">
+        The distributional point worth stating plainly, because it is usually left implicit. Under the current rules, a household in Soweto is paying, through its electricity tariff, for network capacity that exists to move renewable energy from the Northern Cape to Gauteng — and a mining house in Limpopo is paying for a line whose main beneficiary is a data centre in Midrand. That is not unfair in itself: socialising network cost is a defensible national policy that has built every grid in the world. It becomes unfair when the charge is invisible, when nobody can show what it bought, and when the alternative — pricing location — is never even modelled. The argument for reform here is not that consumers should pay less. It is that the country should know what it is buying.
+      </div>
+    </section>
+<section id="calc" class="w-section">
+      <h2>Worked model: the same corridor, allocated five ways</h2>
+      <p>One corridor, one cost, one year of revenue requirement — and seven possible answers to "who pays". The model below holds the asset fixed and moves only the allocation rule, because that is the point: <strong>nothing about the engineering changes when you move the slider, and everything about who pays does.</strong></p>
+
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <div class="calc-label">Corridor capex <span class="calc-unit">R billion</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aCapex" min="1" max="60" step="1" value="10">
+                <input type="number" class="form-control form-control-sm" id="aCapexNum" min="1" max="200" step="1" value="10" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Cost of capital (real) <span class="calc-unit">% per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aWacc" min="3" max="18" step="0.25" value="9">
+                <input type="number" class="form-control form-control-sm" id="aWaccNum" min="1" max="25" step="0.25" value="9" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Asset life <span class="calc-unit">years</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aLife" min="15" max="50" step="5" value="30">
+                <input type="number" class="form-control form-control-sm" id="aLifeNum" min="10" max="60" step="5" value="30" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">O&M <span class="calc-unit">% of capex per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aOm" min="0" max="4" step="0.1" value="1.2">
+                <input type="number" class="form-control form-control-sm" id="aOmNum" min="0" max="10" step="0.1" value="1.2" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Load energy served <span class="calc-unit">TWh per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aLoad" min="5" max="400" step="5" value="220">
+                <input type="number" class="form-control form-control-sm" id="aLoadNum" min="1" max="2000" step="1" value="220" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="calc-label">Generation energy using the corridor <span class="calc-unit">TWh per year</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aGen" min="5" max="400" step="5" value="250">
+                <input type="number" class="form-control form-control-sm" id="aGenNum" min="1" max="2000" step="1" value="250" style="width: 92px;">
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="calc-label">Share of the cost charged to generation <span class="calc-unit">% of revenue requirement</span></div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="range" class="form-range" id="aShare" min="0" max="100" step="1" value="30">
+                <input type="number" class="form-control form-control-sm" id="aShareNum" min="0" max="100" step="1" value="30" style="width: 92px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark mt-2" id="aReset">Reset to a R10bn corridor, 30% on generation</button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-2 mb-2">
+              <div class="col-12 col-sm-4">
+                <div class="res-box res-gen">
+                  <div class="rl">Generation charge</div>
+                  <div class="rv" id="resGen">—</div>
+                  <div class="rn" id="resGenNote">—</div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="res-box res-load">
+                  <div class="rl">Load charge</div>
+                  <div class="rv" id="resLoad">—</div>
+                  <div class="rn" id="resLoadNote">—</div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="res-box res-total">
+                  <div class="rl">Revenue requirement</div>
+                  <div class="rv" id="resTotal">—</div>
+                  <div class="rn" id="resTotalNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-12 col-sm-6">
+                <div class="res-box res-check">
+                  <div class="rl">If generators paid 100%</div>
+                  <div class="rv" id="resDeep">—</div>
+                  <div class="rn" id="resDeepNote">—</div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="res-box res-check">
+                  <div class="rl">If load paid 100%</div>
+                  <div class="rv" id="resShallow">—</div>
+                  <div class="rn" id="resShallowNote">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="allocChart" aria-label="Charge per MWh against the generation share of the revenue requirement"></div>
+              <div class="legend mt-1">
+                <span class="me-3"><i style="background:#e65100;"></i>Generation R/MWh</span>
+                <span class="me-3"><i style="background:#0d47a1;"></i>Load R/MWh</span>
+                <span><i style="background:#212529;"></i>Your allocation</span>
+              </div>
+              <p class="small text-muted mb-1 mt-2" id="calcFoot">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mb-3">What the model demonstrates, and cannot:</p>
+      <ul>
+        <li><strong>Total cost never changes.</strong> Every movement of the slider moves money between two columns. This is why allocation arguments are so bitter and so persistent: there is no efficiency gain to be shared, only a transfer to be won or lost. The efficiency case for a particular split is about <em>behaviour</em> — where people build — not about the total.</li>
+        <li><strong>The per-MWh charge on generation is smaller than on load, at any given share, because generation volume is larger.</strong> In the default case 30% of the cost on generators works out at about a third of the per-MWh charge that 70% on load does. This is the arithmetic fact that makes generation charges look affordable in a consultation and then expensive in a strike price.</li>
+        <li><strong>The extremes are the interesting cases.</strong> Move the slider to 100% and you get the deep-connection world: the full corridor cost lands on the generators using it, which is roughly R4–5/MWh on the default volumes — small in absolute terms, and decisive for the siting decision of a marginal project. Move it to 0% and you get Germany and ERCOT: consumers pay for everything, and generators are indifferent to the wires.</li>
+        <li><strong>What the model cannot show</strong> is the second-round effect, which is larger than the first. A charge that changes where a generator builds changes which lines are needed, which changes the cost being allocated. That feedback loop is the whole reason allocation matters, and it can only be seen in a network model — which is what the simulation dashboards in this project exist to do.</li>
+      </ul>
+      <div class="key-fact mb-0">
+        Use the model with South African numbers and a specific question. R10bn is roughly a 250 km 400 kV corridor. At R1,093m a year and 220 TWh of load, the whole corridor costs the South African consumer about <strong>0.5 c/kWh</strong> if load pays all of it, and about <strong>0.35 c/kWh</strong> if a third of it is recovered from generation. That is the entire magnitude of the national argument: fractions of a cent, per corridor, multiplied by a programme of R200bn and thirty years. It is politically enormous and economically small, which is the definition of a distributional question.
+      </div>
+    </section>
+
+    <section id="fail" class="w-section">
+      <h2>Where allocation goes wrong</h2>
+      <p>Allocation failures are rarely arithmetic errors. They are the predictable consequences of a rule that looked fair in a consultation and produced a perverse incentive in practice. These are the recurring ones.</p>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 20%;">Failure</th><th style="width: 26%;">How it happens</th><th style="width: 27%;">What it produces</th><th style="width: 27%;">What fixes it, and why that is hard</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-warning">
+              <td><strong>The free-rider corridor</strong></td>
+              <td>Shallow connection plus a socialised network charge: the first generator to connect to a weak area pays almost nothing toward the reinforcement it triggers</td>
+              <td>Everyone builds in the cheapest-to-connect (not the best) location; the reinforcement bill lands on the tariff; the network becomes the constraint</td>
+              <td>A locational connection or use-of-system charge. Hard because it raises the cost of exactly the projects the country is trying to attract</td>
+            </tr>
+            <tr>
+              <td><strong>Pancaking</strong></td>
+              <td>Charges are levied by each network a transaction crosses — a national transmission charge, then a regional one, then a local one</td>
+              <td>Legitimate long-distance trades are taxed multiple times; the network is used less than it should be, and regional trade stalls</td>
+              <td>Charge once, at the point of injection or withdrawal, or net the charges. Hard because it means one network operator gives up revenue to another</td>
+            </tr>
+            <tr>
+              <td><strong>The stranded zone</strong></td>
+              <td>A strong locational charge is applied to a region whose generation has closed or whose load has declined</td>
+              <td>The remaining customers face an unpayable charge, the region de-industrialises, and the regulator is forced to cap the charge — destroying the signal's credibility</td>
+              <td>Cap and floor the locational element, or transition it slowly. Hard because capping it is the same as abandoning it</td>
+            </tr>
+            <tr>
+              <td><strong>The invisible constraint</strong></td>
+              <td>Congestion is socialised as an uplift, so the cost of <em>not</em> building a line appears in nobody's price</td>
+              <td>The line's business case has to be argued from a study rather than from observed cost, and loses to projects with visible benefits — this is South Africa's Cape corridor history in one row</td>
+              <td>Publish the avoided congestion cost, or settle constraints in a way that makes the number auditable. Hard because it requires modelling that a single-price market does not naturally produce</td>
+            </tr>
+            <tr>
+              <td><strong>Depreciation deferral</strong></td>
+              <td>A regulator holds the asset base flat, or applies a slow depreciation profile, to keep tariffs low today</td>
+              <td>The utility under-recovers, borrows to fund capex, and the interest compounds into a future tariff spike — the classic build-up to a fiscal bailout</td>
+              <td>Honest depreciation and a cost-reflective tariff. Hard because it is politically expensive in exactly the years when the money is needed</td>
+            </tr>
+            <tr>
+              <td><strong>Allocation by negotiation</strong></td>
+              <td>Every major project's cost split is settled case by case between the utility, the regulator and large customers</td>
+              <td>Unpredictable costs, long delays, and an advantage to whoever has the best regulatory team. Small players effectively subsidise large ones</td>
+              <td>A published methodology applied automatically. Hard because the discretion is valuable to whoever holds it</td>
+            </tr>
+            <tr class="table-success">
+              <td><strong>Getting it right</strong></td>
+              <td>A simple, published rule; a credible loss factor; a locational element that is capped; congestion made visible; and a tariff that actually recovers cost</td>
+              <td>Slower politics, faster delivery, and a network that gets built where the generation is</td>
+              <td>Nothing about it is technically difficult. It is a sequence of decisions that each cost somebody money</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fix-box mb-0">
+        The one rule that outranks all the others: <strong>a tariff that does not recover the cost of the network does not allocate it — it defers it, at interest, to a future government.</strong> Every sophisticated allocation methodology in the world sits downstream of that fact. A regulator can design the most cost-reflective tariff imaginable and, if it does not recover the allowed revenue, the outcome is a balance sheet problem wearing a pricing costume.
+      </div>
+    </section>
+<section id="watch" class="w-section">
+      <h2>What to watch</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width: 26%;">Signal</th><th style="width: 34%;">Why it matters</th><th style="width: 40%;">What specifically to look for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NERSA's treatment of the transmission revenue requirement</strong></td>
+              <td>Everything else follows from it: if the allowed revenue does not cover the asset base, no allocation methodology can make the network financeable</td>
+              <td>MYPD6 and MYPD7 decisions; whether transmission is treated as a separate revenue requirement for NTCSA; whether capex is allowed ex ante or only on prudence review</td>
+            </tr>
+            <tr>
+              <td><strong>Publication of loss factors</strong></td>
+              <td>The cheapest locational reform available, and the one that would most change where new generation locates</td>
+              <td>Any NTCSA or NERSA consultation on marginal loss factors or locational loss adjustments by connection point</td>
+            </tr>
+            <tr>
+              <td><strong>The connection-charge methodology review</strong></td>
+              <td>This is where the deep/shallow decision will actually be settled for the next decade of renewables</td>
+              <td>Whether a locational element is introduced into connection or use-of-system charges; whether deep reinforcement stays socialised; whether the queue is rationed by price or by capacity</td>
+            </tr>
+            <tr>
+              <td><strong>Wheeling and third-party access charging</strong></td>
+              <td>The first real test of whether South Africa can allocate the cost of a reinforcement triggered by a private transaction</td>
+              <td>The use-of-system methodology; treatment of deep connection; whether a wheeling customer pays only for its own use or a share of the shared network</td>
+            </tr>
+            <tr>
+              <td><strong>The curtailment and congestion settlement design</strong></td>
+              <td>Decides whether the cost of the missing Cape corridor is visible to anyone, and therefore whether the case for building it can be argued from evidence</td>
+              <td>How constrained-off volumes are valued and recovered; whether any part of the cost is allocated to the parties whose flows caused it; publication of avoided-cost estimates</td>
+            </tr>
+            <tr>
+              <td><strong>Whether SAWEM ever moves beyond a single national price</strong></td>
+              <td>A nodal or zonal energy market would make locational transmission charging coherent; without one, it will stay incoherent</td>
+              <td>Market Code revisions after Phase 1; any consultation on zonal pricing; treatment of network limits in the constrained schedule</td>
+            </tr>
+            <tr>
+              <td><strong>Other countries' reversals</strong></td>
+              <td>Allocation reform is a live experiment everywhere and the direction can reverse quickly</td>
+              <td>Ofgem's review of locational charging; the US interconnection reform process; Germany's debate about putting a share of grid cost onto generators; Chile's periodic trunk-tariff disputes</td>
+            </tr>
+            <tr>
+              <td><strong>The fiscal backstop</strong></td>
+              <td>When the tariff cannot carry the asset base, the cost does not disappear — it moves to the sovereign, which is an allocation decision made without a consultation</td>
+              <td>Guarantee issuance for transmission; debt-relief conditions; whether transmission capex is funded from the balance sheet or from appropriations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">Sources and basis. <strong>South Africa:</strong> Eskom's regulated tariff structure and the NERSA-approved revenue requirement; NTCSA's establishment as a separate transmission entity from 1 July 2024; TDP 2025–2034 as the investment context; the curtailment framework and its settlement through constrained-schedule adjustments; National Treasury's 2023 R254bn Eskom debt-relief package; the wheeling and third-party access provisions in the market code. <strong>International:</strong> Ofgem's TNUoS charging methodology and the RIIO price controls for GB; the German TSOs' Netzentgelte methodology and the federal subsidy arrangements; ERCOT's postage-stamp transmission rate and its nodal energy market; PJM and MISO open-access transmission tariffs, the Order 1000 beneficiary-pays framework and the interconnection cluster-study processes; the Nordic point-tariff systems and congestion-rent netting; Chile's sistema troncal tariff under the LGSE framework; Brazil's TUSD/TUST use-of-system charges and transmission auctions; India's CERC point-of-connection charging and the transmission-charge waivers for solar, wind and green hydrogen; the EU's cross-border cost allocation process and the GB cap-and-floor interconnector regime; SAPP market and interconnection arrangements. <strong>All numeric figures</strong> — per-MWh charges, loss-factor ranges, the worked examples and the calculator — are indicative orders of magnitude for teaching purposes, not quoted tariffs. Rates and methodologies change annually and should be checked against the current determinations before being relied on commercially.</p>
+    </section>
+
+    <hr class="my-4">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="transmission-system-basics.html" class="btn btn-outline-primary btn-sm">Transmission basics</a>
+      <a href="transmission-development-finance.html" class="btn btn-outline-primary btn-sm">Development finance</a>
+      <a href="wheeling.html" class="btn btn-outline-primary btn-sm">Wheeling</a>
+      <a href="curtailment.html" class="btn btn-outline-primary btn-sm">Curtailment</a>
+      <a href="eskom-tariffs.html" class="btn btn-outline-primary btn-sm">Eskom tariffs</a>
+      <a href="ntcsa.html" class="btn btn-outline-primary btn-sm">NTCSA</a>
+      <a href="itipp.html" class="btn btn-outline-primary btn-sm">ITIPP</a>
+      <a href="lcot.html" class="btn btn-outline-primary btn-sm">LCOT (World Bank)</a>
+      <a href="refa.html" class="btn btn-outline-primary btn-sm">REFA Tool (LBNL)</a>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">← Dashboard home</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function num(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+      function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+      function group(n, dp) {
+        var d = (dp === undefined) ? 2 : dp;
+        return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function crf(ratePct, years) {
+        var r = ratePct / 100;
+        if (r <= 0) return 1 / years;
+        return r / (1 - Math.pow(1 + r, -years));
+      }
+
+      function readInputs() {
+        return {
+          capex: clamp(num('aCapexNum', 10), 0.1, 500),      // R billion
+          wacc: clamp(num('aWaccNum', 9), 0.5, 40),           // % real
+          life: clamp(num('aLifeNum', 30), 5, 80),            // years
+          om: clamp(num('aOmNum', 1.2), 0, 15),               // % of capex/yr
+          loadTwh: clamp(num('aLoadNum', 220), 0.5, 5000),    // TWh/yr
+          genTwh: clamp(num('aGenNum', 250), 0.5, 5000),      // TWh/yr
+          share: clamp(num('aShareNum', 30), 0, 100)          // % to generation
+        };
+      }
+
+      function model(inp, sharePct) {
+        var capexR = inp.capex * 1000;                                  // R million
+        var annualR = capexR * crf(inp.wacc, inp.life) + capexR * inp.om / 100; // R million/yr
+        var genR = annualR * (sharePct / 100);
+        var loadR = annualR - genR;
+        return {
+          capexR: capexR,
+          annualR: annualR,
+          genR: genR,
+          loadR: loadR,
+          genPerMwh: genR / inp.genTwh,
+          loadPerMwh: loadR / inp.loadTwh,
+          deepPerMwh: annualR / inp.genTwh,
+          shallowPerMwh: annualR / inp.loadTwh
+        };
+      }
+
+      function niceStep(maxValue) {
+        var steps = [0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 50, 100];
+        for (var i = 0; i < steps.length; i++) {
+          if (maxValue / steps[i] <= 6) return steps[i];
+        }
+        return 200;
+      }
+
+      function drawChart(inp, current) {
+        var host = document.getElementById('allocChart');
+        if (!host) return;
+
+        var width = 640, height = 280;
+        var padL = 66, padR = 16, padT = 16, padB = 40;
+        var plotW = width - padL - padR;
+        var plotH = height - padT - padB;
+
+        var peak = Math.max(current.deepPerMwh, current.shallowPerMwh) * 1.15;
+        var step = niceStep(peak);
+        var yMax = Math.ceil(peak / step) * step;
+        if (yMax <= 0) { yMax = 1; step = 0.25; }
+
+        function x(share) { return padL + (share / 100) * plotW; }
+        function y(v) { return padT + plotH - (clamp(v, 0, yMax) / yMax) * plotH; }
+
+        var parts = [];
+        parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" role="img">');
+        parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#fbfcfe" stroke="#212529" stroke-width="1.5"/>');
+
+        for (var g = 0; g <= yMax + 1e-9; g += step) {
+          var gy = y(g);
+          parts.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + gy.toFixed(1) + '" stroke="#dfe4ec" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" font-size="11" fill="#6c757d" text-anchor="end">R' + (Math.round(g * 100) / 100) + '</text>');
+        }
+        for (var t = 0; t <= 100; t += 25) {
+          var tx = x(t);
+          parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + padT + '" x2="' + tx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#eef1f6" stroke-width="1"/>');
+          parts.push('<text x="' + tx.toFixed(1) + '" y="' + (padT + plotH + 16) + '" font-size="11" fill="#6c757d" text-anchor="middle">' + t + '%</text>');
+        }
+        parts.push('<text x="' + (padL + plotW / 2) + '" y="' + (height - 6) + '" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">SHARE OF THE REVENUE REQUIREMENT CHARGED TO GENERATION</text>');
+        parts.push('<text transform="translate(14,' + (padT + plotH / 2) + ') rotate(-90)" font-size="11" fill="#495057" text-anchor="middle" font-weight="700">CHARGE PER MWh DELIVERED (R)</text>');
+
+        var genPath = '', loadPath = '';
+        for (var s = 0; s <= 100; s += 2) {
+          var m = model(inp, s);
+          genPath += (s === 0 ? 'M' : 'L') + x(s).toFixed(1) + ' ' + y(m.genPerMwh).toFixed(1) + ' ';
+          loadPath += (s === 0 ? 'M' : 'L') + x(s).toFixed(1) + ' ' + y(m.loadPerMwh).toFixed(1) + ' ';
+        }
+        parts.push('<path d="' + genPath + '" fill="none" stroke="#e65100" stroke-width="3"/>');
+        parts.push('<path d="' + loadPath + '" fill="none" stroke="#0d47a1" stroke-width="3"/>');
+
+        var mx = x(inp.share);
+        parts.push('<line x1="' + mx.toFixed(1) + '" y1="' + padT + '" x2="' + mx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#212529" stroke-width="2" stroke-dasharray="5 4"/>');
+        parts.push('<circle cx="' + mx.toFixed(1) + '" cy="' + y(current.genPerMwh).toFixed(1) + '" r="5" fill="#e65100" stroke="#212529" stroke-width="1.5"/>');
+        parts.push('<circle cx="' + mx.toFixed(1) + '" cy="' + y(current.loadPerMwh).toFixed(1) + '" r="5" fill="#0d47a1" stroke="#212529" stroke-width="1.5"/>');
+        parts.push('</svg>');
+
+        host.innerHTML = parts.join('');
+      }
+
+      function update() {
+        var inp = readInputs();
+        var m = model(inp, inp.share);
+
+        document.getElementById('resGen').textContent = 'R ' + group(m.genPerMwh) + '/MWh';
+        document.getElementById('resGenNote').textContent =
+          group(inp.share, 0) + '% of the revenue requirement = R ' + group(m.genR, 0) + 'm a year over ' +
+          group(inp.genTwh, 0) + ' TWh';
+
+        document.getElementById('resLoad').textContent = 'R ' + group(m.loadPerMwh) + '/MWh';
+        document.getElementById('resLoadNote').textContent =
+          group(100 - inp.share, 0) + '% of the revenue requirement = ' + group(m.loadPerMwh / 10) + ' c/kWh on load';
+
+        document.getElementById('resTotal').textContent = 'R ' + group(m.annualR, 0) + 'm';
+        document.getElementById('resTotalNote').textContent =
+          'R' + group(inp.capex, 1) + 'bn capex × CRF ' + crf(inp.wacc, inp.life).toFixed(3) + ' at ' +
+          group(inp.wacc, 2) + '% over ' + group(inp.life, 0) + ' years, plus ' + group(inp.om, 1) + '% O&M';
+
+        document.getElementById('resDeep').textContent = 'R ' + group(m.deepPerMwh) + '/MWh';
+        document.getElementById('resDeepNote').textContent =
+          'deep connection: the whole corridor charged to the ' + group(inp.genTwh, 0) + ' TWh of generation';
+
+        document.getElementById('resShallow').textContent = 'R ' + group(m.shallowPerMwh) + '/MWh';
+        document.getElementById('resShallowNote').textContent =
+          'postage stamp: the whole corridor charged to the ' + group(inp.loadTwh, 0) + ' TWh of load, i.e. ' +
+          group(m.shallowPerMwh / 10) + ' c/kWh';
+
+        var foot = document.getElementById('calcFoot');
+        foot.textContent = 'At a ' + group(inp.share, 0) + '% generation share the corridor costs generators R' +
+          group(m.genPerMwh) + '/MWh and load R' + group(m.loadPerMwh) + '/MWh (' + group(m.loadPerMwh / 10) +
+          ' c/kWh). Moving the slider from 0% to 100% transfers R' + group(m.annualR, 0) +
+          'm a year between the two classes and changes no physical fact about the asset.';
+
+        drawChart(inp, m);
+      }
+
+      var pairs = [
+        ['aCapex', 'aCapexNum', 0.1, 500, 10],
+        ['aWacc', 'aWaccNum', 0.5, 40, 9],
+        ['aLife', 'aLifeNum', 5, 80, 30],
+        ['aOm', 'aOmNum', 0, 15, 1.2],
+        ['aLoad', 'aLoadNum', 0.5, 5000, 220],
+        ['aGen', 'aGenNum', 0.5, 5000, 250],
+        ['aShare', 'aShareNum', 0, 100, 30]
+      ];
+
+      pairs.forEach(function (p) {
+        var slider = document.getElementById(p[0]);
+        var box = document.getElementById(p[1]);
+        if (!slider || !box) return;
+        slider.addEventListener('input', function () { box.value = slider.value; update(); });
+        box.addEventListener('input', function () {
+          var v = parseFloat(box.value);
+          if (isFinite(v)) slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+        box.addEventListener('blur', function () {
+          var v = parseFloat(box.value);
+          box.value = isFinite(v) ? clamp(v, p[2], p[3]) : p[4];
+          slider.value = clamp(parseFloat(box.value), parseFloat(slider.min), parseFloat(slider.max));
+          update();
+        });
+      });
+
+      var reset = document.getElementById('aReset');
+      if (reset) {
+        reset.addEventListener('click', function () {
+          var defaults = {
+            aCapex: 10, aCapexNum: 10,
+            aWacc: 9, aWaccNum: 9,
+            aLife: 30, aLifeNum: 30,
+            aOm: 1.2, aOmNum: 1.2,
+            aLoad: 220, aLoadNum: 220,
+            aGen: 250, aGenNum: 250,
+            aShare: 30, aShareNum: 30
+          };
+          Object.keys(defaults).forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.value = defaults[k];
+          });
+          update();
+        });
+      }
+
+      update();
+    })();
+  </script>
+</body>
+</html>

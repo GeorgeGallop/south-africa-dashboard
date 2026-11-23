@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REFA Tool • LBNL reconductoring analysis • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 27%; background: #f8f9fa; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #003262;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid #d8e0f0;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+    }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #003262; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #003262; color: #fff; font-weight: 800; font-size: 0.85rem;
+      margin-right: 0.4rem;
+    }
+    table.cmp td, table.cmp th { font-size: 0.86rem; }
+    .tl { border-left: 3px solid #FFCD00; padding-left: 1rem; }
+    .tl-item { position: relative; margin-bottom: 0.9rem; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -1.42rem; top: 0.35rem;
+      width: 11px; height: 11px; border-radius: 50%; background: #003262; border: 2px solid #fff;
+    }
+    .tl-item .ty { font-size: 0.7rem; font-weight: 800; color: #003262; letter-spacing: 0.04em; }
+    .tl-item p { font-size: 0.88rem; margin-bottom: 0.1rem; }
+    .tag { display: inline-block; font-size: 0.63rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 0.4rem; }
+    .tag-tech { background: #e3f2fd; color: #0d47a1; }
+    .tag-money { background: #fff3e0; color: #e65100; }
+    .tag-out { background: #e8f5e9; color: #1b5e20; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex flex-wrap gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="accc-conductor-history.html" class="btn btn-light btn-sm">ACCC</a>
+        <a href="dynamic-line-rating.html" class="btn btn-light btn-sm">Dynamic line rating</a>
+        <a href="lcot.html" class="btn btn-light btn-sm">LCOT</a>
+        <a href="https://refa.lbl.gov/home" class="btn btn-light btn-sm" target="_blank" rel="noopener">Open REFA</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · REFA Tool</p>
+    <h1 class="display-6 fw-bold" style="color:#003262;">REFA — Reconductoring Economic &amp; Financial Analysis</h1>
+    <p class="lead">Lawrence Berkeley National Laboratory built a free calculator that sits between a transmission expansion plan and a detailed line design. You give it a corridor, a capacity target and a set of towers that still have life in them. It tells you which conductors can physically go on those towers, and which of reconductoring, rebuild or (in later versions) a voltage upgrade is the cheapest over the life of the project.</p>
+    <p class="mb-4">
+      <span class="status-badge status-open">Free public tool</span>
+      <span class="status-badge status-approved ms-1">LBNL · DOE Office of Electricity</span>
+      <span class="status-badge status-consolidation ms-1">Beta / research</span>
+      <span class="status-badge status-watch ms-1">Not a regulatory instrument</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>23 November 2026</td></tr>
+        <tr><th>What REFA is</th><td><strong>Reconductoring Economic and Financial Analysis</strong> — a first-of-its-kind public web tool from Berkeley Lab’s Grid Integration Group. It compares traditional and advanced conductors (ACSR, ACSS, ACCC, ACCR, thermal-sag designs and others) on a named line, under industry sag-tension and ampacity-temperature methods, and ranks the feasible options by net present value.</td></tr>
+        <tr><th>Who built it</th><td>Lawrence Berkeley National Laboratory, funded by the U.S. Department of Energy Office of Electricity. Principal authors Youba Nait Belaid, Miguel Heleno and Kristina S. LaCommare. First public documentation November 2024; beta released mid-2024; v2 documentation June 2025; public webinar 28 January 2026.</td></tr>
+        <tr><th>Where it lives</th><td>Home and briefing: <a href="https://refa.lbl.gov/home" target="_blank" rel="noopener">refa.lbl.gov</a>. Application (account required): <a href="https://refa-app.lbl.gov/" target="_blank" rel="noopener">refa-app.lbl.gov</a>. Group page: <a href="https://gridintegration.lbl.gov/refa" target="_blank" rel="noopener">gridintegration.lbl.gov/refa</a>.</td></tr>
+        <tr><th>The gap it fills</th><td>System-wide capacity-expansion models decide <em>where</em> more transfer is needed. Engineering packages decide <em>how</em> to string a chosen conductor on a chosen tower. Almost nothing in between answers “on this existing corridor, is it cheaper to reconductor, rebuild, or wait for a new line — and with which wire?” REFA is that middle step.</td></tr>
+        <tr><th>Why it sits here</th><td>The <a href="accc-conductor-history.html">ACCC history</a> page is the materials story. <a href="dynamic-line-rating.html">Dynamic line rating</a> is the operational rating on the wire you already have. <a href="lcot.html">LCOT</a> is the World Bank’s cost of a <em>new</em> kilometre. REFA is the planner’s spreadsheet for upgrading an existing kilometre.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="accc-conductor-history.html">ACCC conductor history</a> ·
+          <a href="composite-core-rod-pultrusion.html">Composite core pultrusion</a> ·
+          <a href="dynamic-line-rating.html">Dynamic line rating</a> ·
+          <a href="lcot.html">LCOT (World Bank)</a> ·
+          <a href="transmission-development-finance.html">Transmission development finance</a> ·
+          <a href="TDP2025.html">TDP 2025–2034</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="transmission-cost-allocation.html">Cost allocation</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini">
+      <div class="card-body py-3 small">
+        <strong class="d-block mb-2">On this page</strong>
+        <a href="#why">Why it exists</a> ·
+        <a href="#does">What it does</a> ·
+        <a href="#inputs">What you put in</a> ·
+        <a href="#insight">What insight it returns</a> ·
+        <a href="#not">What it does not do</a> ·
+        <a href="#stack">Where it sits in the stack</a> ·
+        <a href="#sa">The South African use</a> ·
+        <a href="#use">How to run it</a> ·
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+
+    <section id="why" class="w-section">
+      <h2>Why Berkeley Lab built it</h2>
+      <p>Every grid that is trying to connect more generation than its corridors can carry faces the same three options on an existing line: leave the conductor, replace the conductor on the same towers, or rebuild the line. The first is free and often insufficient. The third is slow, expensive and the default of most planning processes. The second — reconductoring — is the option that planning tools are worst at scoring, because it is neither a new corridor in a capacity-expansion model nor a finished design in a line-engineering package.</p>
+      <p>LBNL’s interviews with utilities produced a narrow, useful finding. Operators reach for advanced conductors in two situations that a lifetime cost-benefit actually captures, and they skip them in most others:</p>
+      <ul>
+        <li><strong>Sag is the binding constraint</strong> — clearance to ground, roads or vegetation, not the breaking strength of the core.</li>
+        <li><strong>The towers still have significant remaining life</strong> — so the steel can host a hotter, lighter or larger-aluminium conductor without a full rebuild.</li>
+      </ul>
+      <p>Existing conductor-comparison software typically stops at the technical comparison (ampacity, sag, weight). It does not run a net-present-value over the life of the project, does not put losses and remaining tower life on the same page as capex, and does not give a non-technical audience a picture they can take to a regulator. REFA is built for that conversation.</p>
+      <div class="key-fact mb-0">
+        The one-line claim LBNL makes for the tool: it lets a planner justify a higher-capex conductor when the lifetime value is there, and it stops a planner from buying one when the towers, the sag or the constraint will not pay it back.
+      </div>
+    </section>
+
+    <section id="does" class="w-section">
+      <h2>What it does</h2>
+      <p>For a given line-upgrade project and a capacity requirement, REFA:</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <span class="tag tag-tech">Technical screen</span>
+            <h3><span class="step-n">1</span>Keeps only feasible conductors</h3>
+            <p class="small mb-0">It applies industry sag-tension and current-temperature methods (CIGRE TB-324 for sag; Peek’s formula if you turn corona on) and drops any conductor that will not meet clearance, tension, weight or ampacity on that span and those structures.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <span class="tag tag-money">Investment choice</span>
+            <h3><span class="step-n">2</span>Compares reconductor against rebuild</h3>
+            <p class="small mb-0">The same capacity target can be met by putting a new conductor on the existing towers, or by rebuilding the line. Later versions add voltage upgrade as a third infrastructure option. Each path carries its own capex, outage and remaining-life arithmetic.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <span class="tag tag-money">Conductor class</span>
+            <h3><span class="step-n">3</span>Ranks conventional against advanced</h3>
+            <p class="small mb-0">The library includes ACSR, ACSS, ACCC, ACCR and thermal-sag (TS) designs, with size, weight, maximum tension, resistance, thermal elongation, elasticity and a cost for each type. The output is the least-cost option <em>in each class</em>, not a single vendor recommendation. LBNL describes the tool as technology-neutral.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <span class="tag tag-out">Lifetime value</span>
+            <h3><span class="step-n">4</span>Puts the answer in net present value</h3>
+            <p class="small mb-0">Capex is only the opening line. Losses, remaining structure life, cost of capital and the project horizon go into an NPV so a more expensive advanced conductor can still win if it runs cooler, sags less, or lasts on towers you were going to keep anyway.</p>
+          </div>
+        </div>
+      </div>
+      <p class="mb-0">That sequence is the whole product. It is a calculator, not a solver of the national grid. Every input — conductor data, project characteristics, cost of capital — can be overwritten for the query in front of you.</p>
+    </section>
+
+    <section id="inputs" class="w-section">
+      <h2>What you put in</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr><th style="width:22%;">Block</th><th>What the tool wants</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Location</th>
+              <td>Where the line is, so REFA can pull basic geographic and system data rather than forcing every span length to be typed from scratch.</td>
+            </tr>
+            <tr>
+              <th>Project specification</th>
+              <td>Line length, span (spacing between supports), environmental conditions, and the costs attached to the project. Optional: structure type, and the relationship between conductor weight and those structures.</td>
+            </tr>
+            <tr>
+              <th>Capacity requirement</th>
+              <td>The transfer you are trying to buy — the number that turns “this corridor is congested” into a design target.</td>
+            </tr>
+            <tr>
+              <th>Conductor library</th>
+              <td>A catalogue of conventional and advanced types with the mechanical and electrical properties listed above, plus a unit cost. Users can customise cost assumptions for a query; those custom numbers are not stored.</td>
+            </tr>
+            <tr>
+              <th>Economic parameters</th>
+              <td>Cost of capital, project horizon, and value streams such as the cost of losses. These are what turn a cheaper conductor today into a more expensive conductor over forty years, or the reverse.</td>
+            </tr>
+            <tr>
+              <th>Optional checks</th>
+              <td>Corona inception; different structure families. Off by default so a first pass stays simple.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note mb-0">The US geographic lookup is built for US lines. A South African corridor is still runnable: you specify length, span, environment and costs yourself. The physics does not care which country the towers stand in. The default cost library will.</p>
+    </section>
+
+    <section id="insight" class="w-section">
+      <h2>What insight it actually provides</h2>
+      <p>A finished REFA run is not a construction certificate. It is a ranked set of feasible options and a lifetime cost for each. The useful sentences a transmission planner can take out of it are these.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Which wires can physically go on this line</h3>
+            <p class="small mb-0">A conductor that looks attractive in a catalogue is useless if it sags through the clearance, overloads the towers, or cannot deliver the target ampacity at the design temperature. The first screen is a feasibility set, not a shopping list.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>When reconductoring beats a rebuild</h3>
+            <p class="small mb-0">If sag is binding and the towers have life left, replacing the wire is usually cheaper than replacing the line. If the structures are the constraint, or remaining life is short, the “cheap” advanced conductor is a roundabout way of paying for a rebuild later. REFA makes that split visible in NPV rather than in a hallway argument.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>When the expensive conductor is the cheap one</h3>
+            <p class="small mb-0">Advanced conductors (ACCC, ACCR, ACSS) cost more per kilometre. They can still win on lifetime value: more aluminium in the same sag envelope, lower losses, higher emergency rating, a corridor that does not need new servitude. The tool exists specifically so a higher-capex option can be shown to a regulator without pretending the capex is small.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>When they are not</h3>
+            <p class="small mb-0">If the binding limit is a transformer, a breaker, a short-circuit level or a downstream corridor, a better conductor on this span buys nothing. If utilisation of the extra amps is low, losses savings do not pay the premium. Those are the same two failure modes as on the ACCC and DLR pages, now scored on one project.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>A number a non-engineer can defend</h3>
+            <p class="small mb-0">LBNL is explicit that the tool is also a communication device: early in a project, to size cost before a design team is hired; later, to show a regulator, a state office or a board why this conductor and not that one. The output is NPV and a feasible set, not a sag chart.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>A consistent way to compare classes, not brands</h3>
+            <p class="small mb-0">Least-cost <em>per conductor class</em> is the design choice. It stops the analysis collapsing into a vendor bake-off, which is how most reconductoring debates get stuck in procurement.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fix-box mb-0">
+        The insight that matters for a congested corridor: you find out whether the next megawatt on that path is cheaper as a new wire on old towers, a new line, or a wait. That is a different question from “what does a new kilometre cost” (<a href="lcot.html">LCOT</a>) and a different question from “what can today’s weather give me on the existing wire” (<a href="dynamic-line-rating.html">DLR</a>).
+      </div>
+    </section>
+
+    <section id="not" class="w-section">
+      <h2>What it does not do</h2>
+      <p>LBNL is blunt about the boundary, and the dashboard should be too.</p>
+      <ul>
+        <li><strong>It is not a transmission expansion plan.</strong> It will not site a new 400 kV corridor, will not run an OPF, and will not tell NTCSA which TDP scheme to build first.</li>
+        <li><strong>It is not a detailed line design.</strong> No material-property research, no accelerated-ageing tests, no stringing procedure, no tower-by-tower PLS-CADD model.</li>
+        <li><strong>It is not a regulatory or financial instrument.</strong> The authors say the outputs may be useful to utilities, management and regulators, and that the tool is not intended to be used as one. Treat a REFA run as an argument, not a tariff filing.</li>
+        <li><strong>It does not keep your data.</strong> Custom cost inputs are for that query. They are not warehoused. Re-run next time.</li>
+        <li><strong>It is a beta research tool.</strong> Use is at the user’s risk. The US geographic defaults and cost library are US-centric until you overwrite them.</li>
+      </ul>
+    </section>
+
+    <section id="stack" class="w-section">
+      <h2>Where it sits in this dashboard’s stack</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle cmp">
+          <thead class="table-light">
+            <tr>
+              <th></th>
+              <th>Question it answers</th>
+              <th>On what object</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><a href="TDP2025.html">TDP / ITIPP</a></th>
+              <td>Where does the system need more transfer in the next decade?</td>
+              <td>The national grid</td>
+              <td>A list of new corridors and transformers</td>
+            </tr>
+            <tr>
+              <th><a href="lcot.html">LCOT</a></th>
+              <td>What does a new kilometre cost per kWh delivered?</td>
+              <td>A new-build line</td>
+              <td>US$/kWh (World Bank Eq. 4.1)</td>
+            </tr>
+            <tr class="table-success">
+              <th>REFA</th>
+              <td>On this existing line, is the next MVA cheaper as reconductor, rebuild or voltage upgrade, and with which conductor class?</td>
+              <td>One corridor, existing towers</td>
+              <td>Feasible set + NPV by class</td>
+            </tr>
+            <tr>
+              <th><a href="accc-conductor-history.html">ACCC history</a></th>
+              <td>Why does a composite-core conductor exist, and why is it still a niche product?</td>
+              <td>The technology</td>
+              <td>The materials and adoption story</td>
+            </tr>
+            <tr>
+              <th><a href="dynamic-line-rating.html">Dynamic line rating</a></th>
+              <td>What can the wire I already have carry in this weather?</td>
+              <td>The existing conductor, live</td>
+              <td>A rating (A / MVA) that moves with the weather</td>
+            </tr>
+            <tr>
+              <th><a href="transmission-development-finance.html">Development finance</a></th>
+              <td>Who puts up the capital and who carries construction risk?</td>
+              <td>The programme</td>
+              <td>A financing structure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">A sane sequence on a Cape 400 kV circuit that is clipping wind: DLR first (months, reversible, no outage); REFA second, to see whether a reconductor on the same towers beats a TDP rebuild; new corridor last, when the towers, the voltage or the next bottleneck will not yield. The TDP as published still jumps to the last step because that is the asset the institution is built to deliver.</p>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>The South African use</h2>
+      <p>South Africa does not need REFA to discover that it is short of transfer. The TDP 2024 public report already forecasts on the order of 14,500 km of new line and 210 transformers to integrate the next decade of generation. What it does not publish, corridor by corridor, is the competing option: uprate the wire that is already there.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#a5d6a7;">
+            <h3>Where a REFA run would change the conversation</h3>
+            <ul class="small mb-0">
+              <li><strong>Cape 400 kV that is already built.</strong> Aurora–Juno–Helios, Bacchus–Kappa, the west-coast 220 kV, the south-coast Proteus/Gourikwa run. These are the circuits sitting in front of the 4% congestion-curtailment cap. A lifetime NPV of reconductor versus rebuild is exactly the missing slide in the TDP pack.</li>
+              <li><strong>Northern Cape solar belt.</strong> High ambient temperature derates ACSR for much of the year. That is a sag-and-temperature problem, which is the problem REFA is specified for.</li>
+              <li><strong>Long remaining tower life.</strong> A large share of the 275 / 400 kV fleet is 1970s–1990s steel. If the structures are sound, the expensive part of a new corridor — foundations, servitude, EIA — is already paid.</li>
+              <li><strong>A number Treasury and NERSA can read.</strong> The ACCC page’s back-of-envelope on a 150 km Cape 400 kV uprate is a one-year payback against spilled wind. REFA is how you stop that being a back-of-envelope.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card" style="border-color:#ffe082;">
+            <h3>What a REFA run will not fix</h3>
+            <ul class="small mb-0">
+              <li><strong>The TDP is a new-build programme.</strong> Until reconductoring has its own budget line and its own allowed-revenue treatment, the calculator produces a number that has nowhere to live. That is the same regulatory-bucket problem as on the ACCC page.</li>
+              <li><strong>ITIPP is structured around new independent lines.</strong> A reconductor on an NTCSA tower is a different contract, a different outage, and a different counterparty.</li>
+              <li><strong>Default costs are US.</strong> Labour, outage cost, local-content, and ACSR versus imported composite-core prices have to be overwritten or the NPV is someone else’s grid.</li>
+              <li><strong>The next bottleneck may not be the conductor.</strong> If the limit is a 400/132 transformer, a busbar, or the next circuit east, REFA will still return a pretty conductor ranking that does not move curtailment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="warn-box mb-3">
+        As at November 2026 this dashboard has not verified a fleet-scale South African composite-core or ACSS reconductoring programme, and NTCSA’s published TDP does not present REFA-style optioneering next to the new-build list. The honest use of the tool here is as a study instrument: pick the congested Cape and Northern Cape circuits, load SA costs, and ask the TDP to show why each one is a new line rather than an uprate.
+      </div>
+      <p class="mb-0">Used that way, REFA is the missing quantitative link between three pages this dashboard already has: the materials case for advanced conductors, the operational case for dynamic ratings, and the World Bank’s cost of building new kilometres. It does not replace any of them.</p>
+    </section>
+
+    <section id="use" class="w-section">
+      <h2>How to run it</h2>
+      <div class="tl mb-3">
+        <div class="tl-item">
+          <div class="ty">1. Read the briefing</div>
+          <p><a href="https://refa.lbl.gov/home" target="_blank" rel="noopener">refa.lbl.gov/home</a> — what the tool is, what it is not, team, funding, disclaimer.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">2. Create an account</div>
+          <p>The application sits at <a href="https://refa-app.lbl.gov/" target="_blank" rel="noopener">refa-app.lbl.gov</a>. Sign-up is required to create projects. The tool is free.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">3. Read the current documentation</div>
+          <p>Latest write-up linked from the home page as <a href="http://refa-app.lbl.gov/refa-documentation" target="_blank" rel="noopener">REFA Documentation</a> (v2 dated June 2025). The January 2026 webinar slides are on the Grid Integration Group site.</p>
+        </div>
+        <div class="tl-item">
+          <div class="ty">4. Specify the corridor, then overwrite the costs</div>
+          <p>For a South African line, treat the US lookup as optional. Enter length, span, environment, capacity target, cost of capital and SA unit costs. Compare reconductor against rebuild on the same target.</p>
+        </div>
+      </div>
+      <p class="small mb-0">Questions to the lab go to the Grid Integration Group with <strong>REFA</strong> in the subject line (contacts on the home page: Miguel Heleno technical, Matt Nerzig media). Copyright is The Regents of the University of California, through LBNL, subject to DOE approvals.</p>
+    </section>
+
+    <section id="sources" class="w-section">
+      <h2>Sources</h2>
+      <p class="src-note">Primary: Lawrence Berkeley National Laboratory, Grid Integration Group, <em>REFA – Reconductoring Economic &amp; Financial Analysis Tool</em>, <a href="https://refa.lbl.gov/home" target="_blank" rel="noopener">refa.lbl.gov</a> and <a href="https://gridintegration.lbl.gov/refa" target="_blank" rel="noopener">gridintegration.lbl.gov/refa</a>. Tool documentation: Youba Nait Belaid, Miguel Heleno, Kristina S. LaCommare, <em>Reconductoring Economic and Financial Analysis (REFA) Tool</em>, LBNL, November 2024 and June 2025 (v2). DOE Office of Electricity factsheet, January 2024. Webinar, 28 January 2026, Heleno / LaCommare / Nait Belaid with Kerry Cheung and Fernando Palma (DOE OE). Software record: REFA v1.0, OSTI code-134404, DOI 10.11578/dc.20240711.5. ETA news, 18 June 2024, beta release. South African context on this page is this dashboard’s TDP, curtailment, ACCC, DLR, LCOT and transmission-finance briefings, not an LBNL case study. LBNL does not endorse the South African application; the US defaults must be overwritten.</p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="https://refa.lbl.gov/home" class="btn btn-success btn-sm" target="_blank" rel="noopener">Open REFA at LBNL</a>
+      <a href="accc-conductor-history.html" class="btn btn-outline-success btn-sm">ACCC conductor history</a>
+      <a href="dynamic-line-rating.html" class="btn btn-outline-success btn-sm">Dynamic line rating</a>
+      <a href="lcot.html" class="btn btn-outline-success btn-sm">LCOT (World Bank)</a>
+      <a href="TDP2025.html" class="btn btn-outline-primary btn-sm">TDP 2025–2034</a>
+      <a href="curtailment.html" class="btn btn-outline-primary btn-sm">Curtailment</a>
+      <a href="transmission-development-finance.html" class="btn btn-outline-primary btn-sm">Transmission finance</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

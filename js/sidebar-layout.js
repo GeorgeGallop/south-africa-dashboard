@@ -152,11 +152,27 @@ window.SA_SIDEBAR_LAYOUT = {
             },
             {
               "type": "link",
+              "label": "Transmission Cost Allocation",
+              "href": "pages/transmission-cost-allocation.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            },
+            {
+              "type": "link",
               "label": "ACCC Conductor History",
               "href": "pages/accc-conductor-history.html",
               "arrow": true,
               "extraClass": "fw-bold",
               "style": "color:#007A4D;"
+            },
+            {
+              "type": "link",
+              "label": "REFA Tool (LBNL)",
+              "href": "pages/refa.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#003262;"
             },
             {
               "type": "link",
