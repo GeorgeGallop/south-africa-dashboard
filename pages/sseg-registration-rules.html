@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSEG Registration Rules (Nov 2026) • Bills & Legislation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .status-gazetted { background: #198754; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 30%; background: #f8f9fa; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    .duty-card { border: 2px solid #dee2e6; border-radius: 12px; padding: 1rem 1.1rem; background: #fff; height: 100%; }
+    .duty-card h3 { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.6rem; }
+    .duty-dist { border-color: #007A4D; }
+    .duty-dist h3 { color: #007A4D; }
+    .duty-cust { border-color: #002395; }
+    .duty-cust h3 { color: #002395; }
+    .duty-card ul { margin-bottom: 0; padding-left: 1.1rem; }
+    .duty-card li { font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .callout { border-left: 4px solid #e65100; background: #fff3e0; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; }
+    .callout-green { border-left: 4px solid #2e7d32; background: #e8f5e9; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; }
+    .callout-blue { border-left: 4px solid #1565c0; background: #e3f2fd; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; }
+    .reg-table th { background: #f1f3f5; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .reg-table td { font-size: 0.88rem; vertical-align: top; }
+    code.spec { background: #f1f3f5; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; color: #212529; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="bills.html" class="btn btn-light btn-sm">📄 Bills</a>
+        <a href="policy-tracker.html" class="btn btn-light btn-sm">📋 Tracker</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="bills.html">Bills & Legislation</a> · NERSA · Registration Rules</p>
+    <h1 class="display-6 fw-bold text-sa-green">SSEG Registration Rules — Distributors Must Keep Registers</h1>
+    <p class="lead">NERSA has gazetted the rules governing how electricity distributors must register small-scale embedded generation of up to 100 kW, and keep a register of every such facility in their area of supply.</p>
+    <p class="mb-4"><span class="status-badge status-gazetted">Gazetted 27 November 2026</span></p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>Authority</th><td>National Energy Regulator of South Africa (NERSA)</td></tr>
+        <tr><th>Instrument</th><td>Government Gazette notice — rules on the manner in which distributors must keep a register of SSEG facilities</td></tr>
+        <tr><th>Notice date</th><td>27 November 2026</td></tr>
+        <tr><th>Legal basis</th><td>Electricity Regulation Act (ERA); Ministerial Licensing Exemption and Registration Notice of 17 January 2023</td></tr>
+        <tr><th>Threshold</th><td>Embedded generation facilities of <strong>not more than 100 kW</strong></td></tr>
+        <tr><th>Applies to</th><td>All licensed distributors with standalone customers and end-users in their area of supply, connected to the network service provider (NSP) network</td></tr>
+        <tr><th>Status</th><td>Final rules in force — registration and reporting obligations now apply</td></tr>
+        <tr><th>Source</th><td><a href="https://www.engineeringnews.co.za/article/nersa-gazettes-sseg-registration-laws-requires-distributors-to-maintain-list-of-customers-facilities-2026-11-27" target="_blank" rel="noreferrer">Engineering News, 27 November 2026</a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">What it is</h2>
+      <p>Until now, whether your rooftop solar had to be registered — and what "registered" meant — depended on which municipality or which Eskom distribution area you happened to sit in. Some distributors ran formal SSEG application processes with approved-inverter lists and CoC requirements; others had almost nothing, and had no reliable picture of how much embedded generation sat behind their feeders.</p>
+      <p>These rules standardise that. A distributor of SSEG facilities of no more than 100 kW must register those facilities with NERSA as a regulatory requirement under the ERA, maintain a comprehensive register of embedded generation in its area, and submit prescribed information to the regulator. The stated purpose is that the system operator should be able to see <em>where</em> SSEGs are and <em>how much</em> they generate — which is a planning input, not a compliance formality.</p>
+      <div class="callout-green mb-0">
+        <strong>Why the register is the real story.</strong> A register turns an unknown quantity on the distribution network into a modelled one. Without it, every load forecast, every feeder upgrade, every reverse-power protection setting and every assumption about midday net demand is guessing at the volume of capacity installed behind the meter.
+      </div>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold mb-3">Who must do what</h2>
+      <div class="split">
+        <div class="duty-card duty-dist">
+          <h3>Distributor obligations</h3>
+          <ul>
+            <li>Register SSEG facilities of ≤100 kW with NERSA.</li>
+            <li>Maintain a comprehensive register of embedded generation in the area of supply.</li>
+            <li>Capture location, capacity and technology type of each facility, plus the prescribed non-financial information on the distribution forms.</li>
+            <li>Verify and approve customer registrations.</li>
+            <li>Run customer education and awareness initiatives so customers know they must register.</li>
+            <li>Keep accurate records and report to NERSA in the prescribed format.</li>
+            <li>Develop a list of inverters it prefers — the distributor-approved inverter list.</li>
+            <li>Register customers with legacy inverters installed before these rules were gazetted.</li>
+          </ul>
+        </div>
+        <div class="duty-card duty-cust">
+          <h3>Customer obligations</h3>
+          <ul>
+            <li>The customer initiates and completes the registration of the facility.</li>
+            <li>Provide the distributor with a signed certificate of compliance (CoC) plus any installation documentation the distributor requires.</li>
+            <li>Demonstrate compliance with applicable safety and technical standards, including <code class="spec">SANS 10142</code>.</li>
+            <li>Supply inverter test certificates with manufacturer-provided reports showing compliance with the specified standards.</li>
+            <li>Comply with the distributor's conditions — local electricity bylaws and electricity department registration requirements.</li>
+            <li>Update the distributor regularly when a facility is upgraded or decommissioned.</li>
+          </ul>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold mb-3">What goes on the register</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered reg-table mb-0">
+          <thead><tr><th style="width:30%;">Field</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Location</td><td>Where the facility sits within the distributor's area of supply — the basis for network visibility.</td></tr>
+            <tr><td>Capacity</td><td>Installed capacity of the facility, in the ≤100 kW band.</td></tr>
+            <tr><td>Technology type</td><td>The generation technology installed — PV, inverter-based storage, hybrid, or other.</td></tr>
+            <tr><td>Minimum contents</td><td>The rules provide a register template setting the minimum information distributors must hold.</td></tr>
+            <tr><td>Reporting</td><td>Prescribed reporting requirements and format for submissions from distributors to NERSA.</td></tr>
+            <tr><td>Scope of coverage</td><td>All facilities with a point of connection, complying with the code and subject to the distributor's conditions for continued use of that point of connection.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">The inverter requirements — NRS097</h2>
+      <p>Installed inverter models must comply with <code class="spec">NRS097-2-1</code> and <code class="spec">NRS097-2-3</code>, and with future NRS097 specifications as they are issued. Distributors must also keep a distributor-approved inverter list, and must develop a list of inverters it prefers.</p>
+      <p>Critically, the rules do <strong>not</strong> grandfather non-compliant hardware out of the register: distributors must register customers whose inverters were installed before the rules were gazetted. The obligation is to bring the installed base into the database, not to pretend it is not there.</p>
+      <div class="callout-blue">
+        <strong>Practical consequence for installers.</strong> The inverter model on the quote is now a registration variable, not just a technical choice. An inverter absent from a distributor's approved list creates a registration problem that lands on the customer, who is the party responsible for initiating and completing registration.
+      </div>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">Disconnection rights</h2>
+      <p>The rules preserve and formalise the distributor's right to disconnect a grid-tied embedded generation facility. Three grounds are set out:</p>
+      <ul>
+        <li><strong>Threat or damage to the distributor's power system</strong> — to prevent an incident or damage to equipment.</li>
+        <li><strong>Safety of staff and the public</strong> where that safety is at risk.</li>
+        <li><strong>Quality of supply</strong> where the SSEG is affecting the supply to neighbouring customers.</li>
+      </ul>
+      <p class="mb-0">The regulator frames the register as the precondition for all three: network security, the safety of field personnel, and protection of the public all depend on the distributor knowing what is connected where.</p>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">Where the obligation comes from</h2>
+      <p>The chain is short and worth following, because it explains why this arrived as rules rather than as a bill. The ERA requires NERSA to prescribe how a distributor must maintain a register of facilities of not more than 100 kW that comply with the code, have a point of connection, and are subject to the distributor's prescribed conditions for continued use of that connection.</p>
+      <p>Electricity Minister Dr Kgosientsho Ramokgopa's Licensing Exemption and Registration Notice of <strong>17 January 2023</strong> — which exempted small embedded generation from licensing — placed the corresponding duty on NERSA to prescribe the manner in which a distributor must keep that register. These rules are that prescription. They set the register requirements, provide the template, and fix the reporting obligations back to the regulator.</p>
+      <p class="mb-0">The result is a three-layer structure: ERA sets the duty, the 2023 ministerial notice sets the exemption and the obligation to prescribe, and the November 2026 rules make the register operational.</p>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">Why it matters in South Africa</h2>
+      <ul>
+        <li><strong>Distribution-level reform, not another market design.</strong> The wholesale reforms — EPP 2026, the SAWEM trading platform, vesting contracts — restructure how energy is priced. This does something different and complementary: it makes the low-voltage network legible.</li>
+        <li><strong>The rooftop PV boom arrived without a census.</strong> Years of load-shedding pushed households and small businesses into self-generation faster than distributors could process applications. Municipalities ended up with wildly different registration regimes, or none.</li>
+        <li><strong>It closes a safety gap.</strong> Back-feeding an unequipped feeder during an outage is a live risk to staff working on it. A register is what allows a distributor to know whether a line it has de-energised can be safely worked on.</li>
+        <li><strong>It is a precondition for fairer tariffs.</strong> You cannot design a fixed-charge or capacity-charge regime for prosumers — the subject of the parallel NERSA distributor charges inquiry — without knowing how many prosumers exist and what they have installed.</li>
+        <li><strong>It shifts the administrative burden onto the customer.</strong> The customer initiates and completes registration, and bears the cost of the CoC and inverter documentation. That will be the friction point in practice.</li>
+      </ul>
+    </div></div>
+
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5 fw-bold">What to watch</h2>
+      <ul class="mb-0">
+        <li><strong>Distributor compliance capacity.</strong> The rules place a substantial data and reporting burden on municipalities that already struggle to bill correctly. Whether small distributors can populate and maintain a register is the open question.</li>
+        <li><strong>Approved-inverter lists.</strong> Watch how quickly municipalities publish lists and whether they diverge from each other — a fragmented list landscape would recreate the inconsistency these rules are meant to remove.</li>
+        <li><strong>Enforcement on legacy installs.</strong> The rules require registration of pre-gazette inverters. Whether distributors actively audit the domestic installed base, rather than only processing new applications, determines whether the register becomes an accurate census or a record of whoever volunteered.</li>
+        <li><strong>Interaction with the charges inquiry.</strong> If the distributor charges inquiry produces a fixed or capacity charge structure for prosumers, the register is the dataset it would be applied against.</li>
+      </ul>
+    </div></div>
+
+    <hr>
+    <a href="bills.html" class="btn btn-outline-secondary">← All bills</a>
+    <a href="policy-tracker.html" class="btn btn-outline-secondary ms-2">Policy Tracker</a>
+    <a href="distributor-charges-inquiry.html" class="btn btn-outline-dark ms-2">Distributor Charges Inquiry</a>
+    <a href="era-section-29.html" class="btn btn-outline-dark ms-2">ERA Section 29</a>
+  </div>
+</body>
+</html>

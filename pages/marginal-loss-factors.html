@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marginal Loss Factors • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; white-space: nowrap; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 26%; background: #f8f9fa; }
+    .fact th, .fact td { overflow-wrap: anywhere; word-break: break-word; vertical-align: top; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #002395;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card { background: #fff; border: 1px solid #dcece4; border-radius: 12px; padding: 1rem 1.1rem; height: 100%; }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .w-card p { overflow-wrap: anywhere; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.22rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-mlf { border-left: 8px solid #002395; }
+    .res-avg { border-left: 8px solid #007A4D; }
+    .res-loss { border-left: 8px solid #f9a825; }
+    .res-rev { border-left: 8px solid #00b3b8; }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; overflow-wrap: anywhere; }
+    table.cmp td, table.cmp th { font-size: 0.86rem; overflow-wrap: anywhere; }
+    .navbar .nav-btns { flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 820px) { h1.display-6 { font-size: 1.55rem; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 nav-btns">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="power-transfer-distribution-factors.html" class="btn btn-light btn-sm">PTDF</a>
+        <a href="transmission-cost-allocation.html" class="btn btn-light btn-sm">Cost allocation</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Marginal Loss Factors</p>
+    <h1 class="display-6 fw-bold text-sa-green">Marginal Loss Factors</h1>
+    <p class="lead">How much extra generation the system needs, at a named connection point, to deliver one more megawatt at the reference. Because I²R losses rise with the square of the flow, the <em>next</em> megawatt costs about twice the average. That number is a locational price, and in several markets it is larger than the transmission tariff.</p>
+    <p class="mb-4">
+      <span class="status-badge status-approved">Grid physics</span>
+      <span class="status-badge status-open ms-1">NEM · GB · Chile · LMP</span>
+      <span class="status-badge status-watch ms-1">Not an NTCSA product</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>27 November 2026</td></tr>
+        <tr><th>What it is</th><td>A dimensionless factor at a node. <strong>MLF<sub>i</sub> ≈ 1 + ∂Losses / ∂P<sub>i</sub></strong> relative to a reference bus (sign convention below). It answers: if this generator injects 1 MW, how many megawatts arrive at the regional reference — or equivalently, how much extra generation at the reference is needed to serve 1 MW of load here.</td></tr>
+        <tr><th>Why “marginal”</th><td>Ohmic loss is quadratic in current. Average loss on a radial line is P R / V². The derivative is twice that. An average loss factor hides the true cost of the next megawatt and under-signals remote plant.</td></tr>
+        <tr><th>Typical range</th><td>About 0.90–1.10 at transmission connection points in a large meshed grid. Remote Northern Cape wind can sit well below 1.0; plant inside a load pocket can sit above 1.0 (injecting there <em>reduces</em> system losses).</td></tr>
+        <tr><th>What it is not</th><td>Not a congestion charge, not a use-of-system tariff, not a heat-rate. Congestion is a <a href="power-transfer-distribution-factors.html">PTDF</a> / transfer-limit problem. Losses still exist on an unconstrained network.</td></tr>
+        <tr><th>South Africa today</th><td>SAWEM Market Code rev 2.3 s 3.5(3): the Network Operator is accountable for network losses and must <em>buy</em> them through SAWEM. That socialises the volume. NTCSA has not published AEMO-style connection-point MLFs. The <a href="transmission-cost-allocation.html">cost allocation</a> briefing already flags that as the cheapest unused locational reform.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="power-transfer-distribution-factors.html">Power Transfer Distribution Factors</a> ·
+          <a href="transmission-cost-allocation.html">Transmission cost allocation</a> ·
+          <a href="sawem-network-model.html">SAWEM network model</a> ·
+          <a href="sawem-smp.html">SMP</a> ·
+          <a href="wheeling.html">Wheeling</a> ·
+          <a href="pricing-formulation.html">Pricing formulation</a> ·
+          <a href="opf.html">OPF</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini"><div class="card-body py-3 small">
+      <strong class="d-block mb-2">On this page</strong>
+      <a href="#what">What an MLF is</a> ·
+      <a href="#why">Why twice the average</a> ·
+      <a href="#formula">Formula and reference</a> ·
+      <a href="#markets">How markets use them</a> ·
+      <a href="#calc">Two-bus calculator</a> ·
+      <a href="#not">What it is not</a> ·
+      <a href="#sa">South Africa</a> ·
+      <a href="#sources">Sources</a>
+    </div></div>
+
+    <section id="what" class="w-section">
+      <h2>What an MLF is</h2>
+      <p>Every megawatt that leaves a farm is not a megawatt that arrives at load. Some of it becomes heat in conductors, transformers and, at lower voltages, distribution feeders. The system operator still has to balance the books: generation = load + losses. The question is who is deemed to have caused the extra generation that covers those losses.</p>
+      <p>A <strong>marginal loss factor</strong> assigns that extra generation to a node. It is a number near 1.0, published (in markets that use it) per connection point, usually once a year from a load-flow study, and then applied to metered energy in settlement.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">MLF &lt; 1</div>
+            <div class="lv">Remote injection</div>
+            <p>The next megawatt at this node increases system losses. A generator here is paid on a scaled-down volume. Northern Cape solar into Gauteng is the textbook case.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">MLF = 1</div>
+            <div class="lv">Reference node</div>
+            <p>By definition the regional reference (slack) has MLF 1. Every other factor is measured against it. Change the reference and every number moves; the differences stay.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">MLF &gt; 1</div>
+            <div class="lv">Load-pocket injection</div>
+            <p>Injecting here <em>reduces</em> system losses — it displaces a remote flow. The generator is paid on a scaled-up volume. That is the siting signal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        Settlement form used in the NEM and cousins: <strong>paid energy = metered MWh × MLF</strong>. At R 1,200/MWh, an MLF of 0.92 is R 96/MWh of lost revenue — often more than the entire transmission use-of-system charge. That is why the <a href="transmission-cost-allocation.html">cost allocation</a> page treats MLFs as the locational instrument you can introduce without a political fight over deep connection charges.
+      </div>
+    </section>
+
+    <section id="why" class="w-section">
+      <h2>Why the marginal number is about twice the average</h2>
+      <p>Ohm’s law on a line: current I produces loss I²R. Power on a high-voltage circuit is roughly P = V I, so loss ≈ P² R / V². Double the flow, quadruple the losses. The <em>average</em> loss fraction is Loss / P = P R / V². The <em>marginal</em> loss fraction — what the next megawatt adds — is the derivative, 2 P R / V².</p>
+      <div class="formula mb-3">P_loss  ≈  P² R / V²
+ALF     =  1 − P_loss / P     =  1 − P R / V²     (average)
+MLF     =  1 − 2 P R / V²     (injection at the sending end, load at the reference)
+
+For a radial line the marginal factor is 1 − 2 × (average loss fraction).
+A 4% average loss is an 8% haircut on the next megawatt.</div>
+      <p class="mb-0">That is the whole argument for publishing MLFs rather than a postage-stamp loss adder. An average factor charges the Cape Town load the same as a Northern Cape wind farm. The physics is the opposite of that.</p>
+    </section>
+
+    <section id="formula" class="w-section">
+      <h2>Formula, reference node, and the two conventions</h2>
+      <p>On a full AC network the derivative is taken from a solved load flow (Newton–Raphson or a DC-loss approximation). Two sign conventions appear in the literature. They differ by whether you are scaling a generator’s output or a load’s consumption; they are the same physics.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Generator / injection MLF</h3>
+            <p class="small mb-0">How many megawatts arrive at the reference per megawatt injected here. Remote gen: MLF &lt; 1. NEM settlement multiplies generator metered energy by this factor. AEMO’s published intra-regional MLFs are this family.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Load / withdrawal MLF</h3>
+            <p class="small mb-0">How many extra megawatts must be generated at the reference to serve one more megawatt of load here. A load far from generation has a factor &gt; 1 — it is deemed to have caused more than 1 MW of generation. Some US LMPs put this in the loss component of the nodal price instead of a volume scaler.</p>
+          </div>
+        </div>
+      </div>
+      <p>Three operational facts that keep coming back:</p>
+      <ul>
+        <li><strong>The reference is a modelling choice.</strong> In the NEM it is the regional reference node. In a nodal LMP it is implicit in the slack of the OPF. Moving the slack rotates every MLF; differences between nodes are what traders care about.</li>
+        <li><strong>It is a snapshot.</strong> Published annual MLFs are computed on a handful of representative dispatches (peak, off-peak, shoulder, high-renewable). The true derivative moves every hour with the flow pattern. Markets accept the lag because a live MLF every interval is an OPF, not a tariff.</li>
+        <li><strong>Transmission and distribution can be stacked.</strong> A TMLF at the Tx/Dx boundary times a DMLF inside the distributor is how some systems keep the transmission study from having to model every 11 kV feeder.</li>
+      </ul>
+      <div class="warn-box mb-0">
+        <strong>MLF does not price congestion.</strong> A corridor can be 40% loaded — plenty of thermal headroom — and still have a painful MLF because the path is long. The opposite is also true: a short, packed Cape 400 kV circuit can have a modest loss factor and a binding <a href="power-transfer-distribution-factors.html">PTDF</a>. Treat them as a pair.
+      </div>
+    </section>
+
+    <section id="markets" class="w-section">
+      <h2>How markets actually use them</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered cmp mb-0">
+          <thead class="table-light">
+            <tr><th>Market</th><th>Instrument</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NEM (AEMO)</strong></td>
+              <td>Intra-regional MLF, published annually per connection point</td>
+              <td>Metered energy × MLF in settlement. Remote gen is paid less; load-pocket gen is paid more. The regional energy price itself stays zonal.</td>
+            </tr>
+            <tr>
+              <td><strong>Great Britain</strong></td>
+              <td>Transmission Loss Multiplier / locational TLF under the BSC</td>
+              <td>Historically a flat 45/55 generation–demand split of a single loss volume. Locational TLFs were layered on so that Scotland and the north of England stopped being treated as if they sat on the same bus as London.</td>
+            </tr>
+            <tr>
+              <td><strong>Chile, New Zealand</strong></td>
+              <td>Nodal price with an explicit loss component</td>
+              <td>The locational price already contains ∂Loss / ∂P<sub>i</sub> × λ. No separate volume scaler; the same derivative is in the money.</td>
+            </tr>
+            <tr>
+              <td><strong>US ISOs (PJM, MISO, CAISO…)</strong></td>
+              <td>LMP = energy + congestion + marginal loss</td>
+              <td>The loss component is the MLF idea inside an OPF. Congestion is the PTDF × shadow-price idea on the same invoice. ERCOT’s nodal design is in this family; the dashboard’s ERCOT work is a different product.</td>
+            </tr>
+            <tr>
+              <td><strong>SAWEM (April 2027)</strong></td>
+              <td>Network Operator buys losses through the market (s 3.5(3))</td>
+              <td>The volume is socialised. Unconstrained SMP does not contain a locational loss term. That is the gap this page is about.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">A country that already has a zonal energy price (SAWEM’s unconstrained SMP) can still bolt MLFs onto settlement volumes, NEM-style, without waiting for full nodal LMPs. That is the reform the cost-allocation briefing keeps pointing at.</p>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>Two-bus calculator</h2>
+      <p>A radial line from a farm (sending end) to a load / reference bus. DC-style loss P²R/V². Teaching model: one circuit, constant voltage, no reactive flow. It is not a load-flow study and it is not an NTCSA factor.</p>
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Sending-end power</div>
+            <input type="number" class="form-control form-control-sm" id="mP" value="400" step="10" min="1">
+            <div class="calc-unit">MW injected at the farm</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Voltage</div>
+            <input type="number" class="form-control form-control-sm" id="mV" value="400" step="1" min="1">
+            <div class="calc-unit">kV (line-to-line, used as |V|)</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Resistance</div>
+            <input type="number" class="form-control form-control-sm" id="mR" value="8" step="0.1" min="0.01">
+            <div class="calc-unit">ohm, whole corridor</div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="calc-label">Strike / SMP</div>
+            <input type="number" class="form-control form-control-sm" id="mPx" value="1200" step="10" min="0">
+            <div class="calc-unit">R / MWh, for the revenue haircut</div>
+          </div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-loss">
+              <div class="rl">I²R loss</div>
+              <div class="rv" id="rLoss">—</div>
+              <div class="rn">MW on this flow</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-avg">
+              <div class="rl">Average factor</div>
+              <div class="rv" id="rAlf">—</div>
+              <div class="rn">1 − Loss / P</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-mlf">
+              <div class="rl">Injection MLF</div>
+              <div class="rv" id="rMlf">—</div>
+              <div class="rn">1 − 2 × average loss fraction</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-rev">
+              <div class="rl">Haircut vs MLF = 1</div>
+              <div class="rv" id="rCut">—</div>
+              <div class="rn">R / MWh on metered energy</div>
+            </div>
+          </div>
+        </div>
+        <p class="src-note mb-0 mt-3" id="rDetail"></p>
+      </div>
+      <div class="fix-box mb-0">
+        Default 400 MW on a 400 kV corridor with 8 Ω is a long, heavy transfer — Northern Cape toward the interior, order-of-magnitude. Halve the power and the MLF moves halfway back to 1.0. That is the quadratic. Double the resistance (a longer or hotter conductor) and the haircut doubles.
+      </div>
+    </section>
+
+    <section id="not" class="w-section">
+      <h2>What it is not</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not congestion</h3>
+            <p class="small mb-0">Congestion is a binding thermal, voltage or stability limit. Its money is a shadow price times a <a href="power-transfer-distribution-factors.html">PTDF</a>. You can have expensive losses on an unconstrained path, and cheap losses on a packed one.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a use-of-system charge</h3>
+            <p class="small mb-0">UoS recovers the regulated asset base. An MLF recovers (or assigns) the energy that was burned as heat. They can sit on the same invoice. They answer different questions. Live SA wheeling rules: <a href="wheeling.html">Wheeling</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a load-flow study you can file</h3>
+            <p class="small mb-0">The calculator on this page is a radial I²R toy. A publishable MLF needs an AC (or DC-loss) model of the whole NIPS, a year of dispatch traces, and a NERSA-facing methodology. AEMO’s MLF procedure is that document.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a reason to skip the TDP</h3>
+            <p class="small mb-0">An ugly MLF is a siting signal. It does not add a circuit. Structural congestion on the Cape 400 kV is still a <a href="TDP2025.html">TDP</a> / <a href="itipp.html">ITIPP</a> / <a href="curtailment.html">curtailment</a> problem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>South Africa</h2>
+      <p>Three layers, currently not the same instrument:</p>
+      <ol>
+        <li><strong>Physics.</strong> A Northern Cape or Eastern Cape renewable cluster, a 400/765 kV haul to the interior, and I²R that grows with the square of that haul. The <a href="transmission-system-basics.html">transmission basics</a> page is the hardware.</li>
+        <li><strong>Today’s money.</strong> Losses sit in tariffs and, from SAWEM go-live, in a Network Operator purchase through the market (<a href="sawem-network-model.html">Network Model</a>, Market Code s 3.5(3)). Everyone pays a share of the bucket. A generator at Hydra and a generator at Agulhas see the same loss treatment on their energy.</li>
+        <li><strong>The unused reform.</strong> Publish connection-point MLFs, apply them to SAWEM settlement volumes (or to wheeled bilateral volumes), leave SMP zonal. That is the NEM bolt-on. It does not require nodal LMPs, FTRs, or a rewrite of the unconstrained schedule. It does require a methodology, a model, and a yearly file.</li>
+      </ol>
+      <p>SAWEM’s unconstrained SMP is a single energy price. The constrained schedule then clips for transfer limits and pays constrained-on / constrained-off as an ancillary — congestion, not losses. Pair this page with <a href="power-transfer-distribution-factors.html">PTDFs</a> (who uses the constrained corridor) and <a href="sawem-smp.html">SMP</a> (what the unconstrained price is).</p>
+      <div class="key-fact mb-0">
+        A worked political economy: NERSA can consult on an MLF methodology without opening the deep-connection fight. Generators will argue about the reference node and the snapshot hours. That argument is smaller than the argument about who pays for a new 400 kV line. The cost-allocation page’s line still holds: <em>in many markets the loss factor is a larger locational signal than the transmission tariff.</em>
+      </div>
+    </section>
+
+    <section id="sources" class="w-section">
+      <h2>Sources</h2>
+      <p class="src-note mb-0">Physics: I²R / P²R/V² loss, Schweppe et al. on spot pricing of electricity (marginal losses as a derivative of the load-flow). Market practice: AEMO <em>Forward-Looking Transmission Loss Factors</em> methodology and annual MLF workbooks (NEM intra-regional factors); Elexon Balancing and Settlement Code on Transmission Loss Multipliers; US ISO/RTO LMP documentation (energy + congestion + loss). SAWEM: Market Code rev 2.3 s 3.5(3) Network Operator purchase of losses; unconstrained then constrained DAM on <a href="sawem-smp.html">SMP</a> and <a href="curtailment.html">Curtailment</a>. Dashboard companions: <a href="transmission-cost-allocation.html">Transmission cost allocation</a> (locational-signal argument), <a href="power-transfer-distribution-factors.html">PTDF</a>, <a href="pricing-formulation.html">Pricing formulation</a>, <a href="opf.html">OPF</a>. The two-bus calculator is a teaching identity, not an NTCSA factor. As-at 27 November 2026.</p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="power-transfer-distribution-factors.html" class="btn btn-success btn-sm">PTDF</a>
+      <a href="transmission-cost-allocation.html" class="btn btn-outline-success btn-sm">Cost allocation</a>
+      <a href="sawem-network-model.html" class="btn btn-outline-success btn-sm">Network model</a>
+      <a href="sawem-smp.html" class="btn btn-outline-primary btn-sm">SMP</a>
+      <a href="wheeling.html" class="btn btn-outline-primary btn-sm">Wheeling</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-secondary btn-sm">Transmission basics</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isFinite(v) ? v : NaN;
+      }
+      function fmt(x, d) {
+        if (!isFinite(x)) return "—";
+        return x.toLocaleString("en-ZA", { maximumFractionDigits: d, minimumFractionDigits: d });
+      }
+      function run() {
+        var P = num("mP"), V = num("mV"), R = num("mR"), px = num("mPx");
+        var loss = (P * P * R) / (V * V);
+        var frac = loss / P;
+        var alf = 1 - frac;
+        var mlf = 1 - 2 * frac;
+        var cut = (1 - mlf) * px;
+        document.getElementById("rLoss").textContent = fmt(loss, 2) + " MW";
+        document.getElementById("rAlf").textContent = fmt(alf, 4);
+        document.getElementById("rMlf").textContent = fmt(mlf, 4);
+        document.getElementById("rCut").textContent = "R " + fmt(cut, 1);
+        var note = "Average loss fraction " + fmt(frac * 100, 2) + "%. Marginal is twice that, so the injection MLF is " + fmt(mlf, 4) +
+          ". At R " + fmt(px, 0) + "/MWh the generator is paid as if " + fmt((1 - mlf) * 100, 2) + "% of each metered megawatt-hour never arrived.";
+        if (mlf <= 0) note += " MLF ≤ 0 means this radial toy is past the point where adding flow consumes more than it delivers — turn P or R down.";
+        document.getElementById("rDetail").textContent = note;
+      }
+      ["mP", "mV", "mR", "mPx"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

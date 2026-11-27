@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Transfer Distribution Factors • Power · Transmission</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; white-space: nowrap; }
+    .status-open { background: #198754; color: #fff; }
+    .status-consolidation { background: #ffc107; color: #212529; }
+    .status-approved { background: #0d6efd; color: #fff; }
+    .status-watch { background: #dc3545; color: #fff; }
+    .fact { background: #fff; border: 2px solid #212529; border-radius: 12px; }
+    .fact th { width: 26%; background: #f8f9fa; }
+    .fact th, .fact td { overflow-wrap: anywhere; word-break: break-word; vertical-align: top; }
+    .w-section { scroll-margin-top: 1rem; }
+    .w-section > h2 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #002395;
+      border-bottom: 3px solid #FFCD00;
+      padding-bottom: 0.35rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .w-card { background: #fff; border: 1px solid #dcece4; border-radius: 12px; padding: 1rem 1.1rem; height: 100%; }
+    .w-card h3 { font-size: 1.02rem; font-weight: 800; color: #002395; }
+    .w-card p { overflow-wrap: anywhere; }
+    .key-fact { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .fix-box { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .warn-box { background: #fdecea; border-left: 4px solid #c62828; border-radius: 8px; padding: 0.9rem 1.1rem; }
+    .src-note { font-size: 0.8rem; color: #6c757d; }
+    .toc-mini a { text-decoration: none; }
+    .formula {
+      background: #f4f7f5;
+      border: 1px solid #dcece4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .calc-panel { background: #fff; border: 2px solid #212529; border-radius: 12px; padding: 1rem 1.1rem; }
+    .calc-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .calc-unit { font-size: 0.66rem; color: #6c757d; font-weight: 600; }
+    .res-box { border: 2px solid #212529; border-radius: 10px; padding: 0.65rem 0.8rem; background: #fff; height: 100%; }
+    .res-box .rl { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 700; }
+    .res-box .rv { font-size: 1.22rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .res-box .rn { font-size: 0.66rem; color: #6c757d; line-height: 1.35; }
+    .res-a { border-left: 8px solid #002395; }
+    .res-b { border-left: 8px solid #007A4D; }
+    .res-c { border-left: 8px solid #f9a825; }
+    .lane { border: 1px solid #dcece4; border-radius: 10px; padding: 0.7rem 0.85rem; background: #fbfdfc; height: 100%; }
+    .lane .ln { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #007A4D; }
+    .lane .lv { font-weight: 800; font-size: 0.95rem; color: #002395; }
+    .lane p { font-size: 0.82rem; margin-bottom: 0; overflow-wrap: anywhere; }
+    table.cmp td, table.cmp th { font-size: 0.86rem; overflow-wrap: anywhere; }
+    .navbar .nav-btns { flex-wrap: wrap; justify-content: flex-end; }
+    .bus-svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0.4rem auto; }
+    @media (max-width: 820px) { h1.display-6 { font-size: 1.55rem; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, #007A4D, #FFCD00, #002395);">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="../index.html">🇿🇦 South Africa Dashboard</a>
+      <div class="d-flex gap-2 nav-btns">
+        <button onclick="history.back()" class="btn btn-light btn-sm">← Back</button>
+        <a href="transmission-system-basics.html" class="btn btn-light btn-sm">Transmission</a>
+        <a href="marginal-loss-factors.html" class="btn btn-light btn-sm">MLF</a>
+        <a href="opf.html" class="btn btn-light btn-sm">OPF</a>
+        <a href="../index.html" class="btn btn-light btn-sm">🏠 Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <p class="small text-muted mb-1"><a href="power.html">Power</a> · <a href="transmission-system-basics.html">Transmission</a> · Power Transfer Distribution Factors</p>
+    <h1 class="display-6 fw-bold text-sa-green">Power Transfer Distribution Factors</h1>
+    <p class="lead">How many megawatts appear on a named line when you inject one megawatt at A and take it off at B. That linear map is the DC power-flow’s whole trick: it turns a meshed grid into a table of shift factors, which is what a constrained schedule, an FTR, and an N-1 screen actually run on.</p>
+    <p class="mb-4">
+      <span class="status-badge status-approved">DC power flow</span>
+      <span class="status-badge status-open ms-1">GSF · LODF · DCOPF</span>
+      <span class="status-badge status-consolidation ms-1">Zonal transfer limits</span>
+    </p>
+
+    <table class="table table-bordered fact mb-4">
+      <tbody>
+        <tr><th>As at</th><td>27 November 2026</td></tr>
+        <tr><th>What it is</th><td><strong>PTDF<sub>ℓ</sub>(A→B)</strong> = change in MW flow on line ℓ for a 1 MW injection at bus A withdrawn at bus B. Dimensionless. Sum of flows leaving A equals 1 (lossless DC). A generation shift factor (GSF) is the same object with B fixed as the slack.</td></tr>
+        <tr><th>Where it comes from</th><td>DC load flow: Bθ = P, F = (θ<sub>from</sub> − θ<sub>to</sub>) / x. Invert the reduced B matrix, multiply by the line-angle map. One linear algebra step. The <a href="opf.html">OPF</a> and <a href="pricing-formulation.html">pricing formulation</a> pages use this as SF<sub>k,i</sub>.</td></tr>
+        <tr><th>What it is for</th><td>Enforce line limits inside an optimisation (DCOPF). Screen N-1 with LODFs. Define the paths that financial transmission rights cover. Compute available transfer capability as a residual after existing PTDF-weighted schedules.</td></tr>
+        <tr><th>What it is not</th><td>Not an AC load flow. It ignores voltage, reactive power, and I²R losses. Losses are the <a href="marginal-loss-factors.html">MLF</a> page. Voltage-constrained Cape corridors still need the AC model on <a href="ac-solving-method.html">AC solving</a>.</td></tr>
+        <tr><th>South Africa today</th><td>SAWEM’s constrained schedule uses the SO network model: zones and transfer capability, not a published nodal PTDF matrix. That is a zonal PTDF — one number per interface instead of one per line. Cape 400 kV congestion (Agulhas, Bacchus, Droërivier…) is exactly a high-PTDF cluster into a binding interface. See <a href="curtailment.html">Curtailment</a> and <a href="sawem-network-model.html">Network Model</a>.</td></tr>
+        <tr><th>Related briefings</th><td>
+          <a href="marginal-loss-factors.html">Marginal Loss Factors</a> ·
+          <a href="opf.html">Optimal Power Flow</a> ·
+          <a href="pricing-formulation.html">Pricing formulation</a> ·
+          <a href="ac-solving-method.html">AC solving method</a> ·
+          <a href="sawem-network-model.html">SAWEM network model</a> ·
+          <a href="curtailment.html">Curtailment</a> ·
+          <a href="wheeling.html">Wheeling</a>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <div class="card mb-4 toc-mini"><div class="card-body py-3 small">
+      <strong class="d-block mb-2">On this page</strong>
+      <a href="#what">What a PTDF is</a> ·
+      <a href="#dc">DC origin</a> ·
+      <a href="#family">GSF, transfer, LODF</a> ·
+      <a href="#use">What you do with the table</a> ·
+      <a href="#calc">Three-bus calculator</a> ·
+      <a href="#not">What it is not</a> ·
+      <a href="#sa">South Africa</a> ·
+      <a href="#pair">Pair with MLF</a> ·
+      <a href="#sources">Sources</a>
+    </div></div>
+
+    <section id="what" class="w-section">
+      <h2>What a PTDF is</h2>
+      <p>A meshed grid does not send a scheduled trade down one line. Kirchhoff splits it. The split is almost linear in MW if you ignore voltage and losses — that is the DC approximation. The coefficient of that split, line by line, is a power transfer distribution factor.</p>
+      <p>If a trader wheels 100 MW from a Northern Cape wind farm to a Gauteng offtaker, and the PTDF of the Gamma–Kappa 765 kV circuit on that transfer is 0.22, about 22 MW of extra flow appears on Gamma–Kappa. The other 78 MW went on parallel 400 kV and 275 kV paths. Add every other scheduled transfer, each weighted by its own PTDF, and you have the flow the SO will actually see — before N-1, before ratings, before the constrained schedule clips it.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">PTDF ≈ 0</div>
+            <div class="lv">Electrically far</div>
+            <p>This transfer barely uses this line. Re-dispatching the two buses will not relieve a constraint here.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">PTDF ≈ 0.3–0.7</div>
+            <div class="lv">A real path</div>
+            <p>Typical meshed number. Several circuits share the transfer. This is where most Cape-to-interior and coal-to-coast flows live.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="lane">
+            <div class="ln">PTDF ≈ 1</div>
+            <div class="lv">Radial / cut-set</div>
+            <p>The only way from A to B. A single-circuit radial, or a corridor that is a graph cut. Curtailment here is binary: the line is the deal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="key-fact mb-0">
+        Sign convention: a positive PTDF means the transfer increases flow in the line’s defined from→to direction. Negative means it counter-flows. Traders love a negative PTDF on a congested line — their schedule relieves the constraint and they are constrained-on, not off.
+      </div>
+    </section>
+
+    <section id="dc" class="w-section">
+      <h2>Where the number comes from</h2>
+      <p>DC power flow drops voltage magnitude (everyone is 1.0 pu), drops reactive power, and linearises the angle-flow relation. What remains is a conductance-style matrix on voltage angles:</p>
+      <div class="formula mb-3">B θ  =  P          (reduced: slack row/column removed)
+F_ℓ  =  (θ_from − θ_to) / x_ℓ
+PTDF =  F  with respect to a 1 MW injection vector
+
+Injection at A, withdrawal at B:
+  P_A = +1,  P_B = −1,  other buses 0
+  (if B is the slack, only P_A = +1 is needed)</div>
+      <p class="mb-0">B is sparse, built from 1/x of each branch. Invert it once (or factor it). Every transfer is then a matrix–vector product. That is why a day-ahead DCOPF on thousands of buses is cheap, and why the <a href="pricing-formulation.html">pricing formulation</a> page can write f<sub>k</sub> = Σ<sub>i</sub> SF<sub>k,i</sub> · p<sub>i</sub> as a constraint the solver actually uses.</p>
+    </section>
+
+    <section id="family" class="w-section">
+      <h2>GSF, transfer PTDF, LODF</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>GSF / injection PTDF</h3>
+            <p class="small mb-0">Fix the slack. One column per bus: how a 1 MW injection at that bus, taken off at slack, loads every line. The table the market software stores. Changing slack rotates the columns; differences between two columns — a transfer — do not care which slack you picked.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>Transfer PTDF</h3>
+            <p class="small mb-0">PTDF<sub>ℓ</sub>(A→B) = GSF<sub>ℓ,A</sub> − GSF<sub>ℓ,B</sub>. The wheel, the bilateral, the vesting contract from a named plant to a named offtaker. This is the number a wheeling study wants, not the slack column.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="w-card">
+            <h3>LODF</h3>
+            <p class="small mb-0">Line-outage distribution factor. When line k trips, LODF<sub>ℓ,k</sub> says what fraction of k’s pre-outage flow dumps onto ℓ. Built from the same PTDFs: LODF<sub>ℓ,k</sub> = PTDF<sub>ℓ</sub>(from<sub>k</sub>→to<sub>k</sub>) / (1 − PTDF<sub>k</sub>(from<sub>k</sub>→to<sub>k</sub>)). N-1 screening is this algebra, not a new load flow for every contingency, as long as the DC story holds.</p>
+          </div>
+        </div>
+      </div>
+      <p class="mb-0">GSF, PTDF and LODF are one linear model with three views. If the DC assumptions fail — voltage-limited Cape corridors, high reactive, series capacitors, HVDC — you go back to the AC model on <a href="ac-solving-method.html">AC solving</a> and use PTDFs only as a screen.</p>
+    </section>
+
+    <section id="use" class="w-section">
+      <h2>What you do with the table</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered cmp mb-0">
+          <thead class="table-light">
+            <tr><th>Job</th><th>How the PTDF is used</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DCOPF / constrained schedule</strong></td>
+              <td>Flow on ℓ ≈ base flow + Σ<sub>i</sub> PTDF<sub>ℓ,i</sub> (p<sub>i</sub> − p<sub>i</sub><sup>0</sup>). Cap |flow| at the rating. The shadow price on that cap is the congestion component of LMP. SAWEM’s constrained run is the zonal version of this.</td>
+            </tr>
+            <tr>
+              <td><strong>FTRs / CRRs</strong></td>
+              <td>A right from A to B pays the congestion price difference. Simultaneous feasibility of the whole FTR book is a PTDF-weighted flow check: the awarded rights must still fit on every line.</td>
+            </tr>
+            <tr>
+              <td><strong>ATC / NTC</strong></td>
+              <td>Available transfer capability on an interface ≈ rating − existing PTDF-weighted schedules − margins. A zonal SAWEM transfer limit is this number, pre-computed by the SO.</td>
+            </tr>
+            <tr>
+              <td><strong>N-1 / LODF screen</strong></td>
+              <td>Post-contingency flow on ℓ ≈ pre-flow_ℓ + LODF<sub>ℓ,k</sub> × pre-flow_k. Flag the pairs that would exceed the emergency rating. Full AC follows for the ones that flag.</td>
+            </tr>
+            <tr>
+              <td><strong>Who to re-dispatch</strong></td>
+              <td>The generator with the largest |PTDF| on the binding line is the cheapest physical lever. That is why a Cape wind farm is curtailed for a Cape constraint and a Mpumalanga coal station is not — its PTDF on that corridor is near zero.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="calc" class="w-section">
+      <h2>Three-bus calculator</h2>
+      <p>Classic teaching network. Slack is bus 3. Three reactances, a transfer from one bus to another. Flows are lossless DC, so they sum to the scheduled MW. Change a reactance and watch Kirchhoff re-split the path.</p>
+      <svg class="bus-svg" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-bus network: buses 1, 2 and slack 3, lines 1-2, 1-3 and 2-3">
+        <line x1="80" y1="40" x2="260" y2="40" stroke="#002395" stroke-width="3"/>
+        <line x1="80" y1="40" x2="170" y2="130" stroke="#007A4D" stroke-width="3"/>
+        <line x1="260" y1="40" x2="170" y2="130" stroke="#c62828" stroke-width="3"/>
+        <circle cx="80" cy="40" r="18" fill="#fff" stroke="#212529" stroke-width="2"/>
+        <circle cx="260" cy="40" r="18" fill="#fff" stroke="#212529" stroke-width="2"/>
+        <circle cx="170" cy="130" r="18" fill="#fff" stroke="#212529" stroke-width="2"/>
+        <text x="80" y="45" text-anchor="middle" font-size="14" font-weight="700">1</text>
+        <text x="260" y="45" text-anchor="middle" font-size="14" font-weight="700">2</text>
+        <text x="170" y="135" text-anchor="middle" font-size="14" font-weight="700">3</text>
+        <text x="170" y="28" text-anchor="middle" font-size="11" fill="#002395">x₁₂</text>
+        <text x="100" y="95" text-anchor="middle" font-size="11" fill="#007A4D">x₁₃</text>
+        <text x="245" y="95" text-anchor="middle" font-size="11" fill="#c62828">x₂₃</text>
+        <text x="170" y="158" text-anchor="middle" font-size="11" fill="#6c757d">slack</text>
+      </svg>
+      <div class="calc-panel mb-3">
+        <div class="row g-3">
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">x₁₂</div>
+            <input type="number" class="form-control form-control-sm" id="x12" value="0.20" step="0.01" min="0.01">
+            <div class="calc-unit">pu</div>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">x₁₃</div>
+            <input type="number" class="form-control form-control-sm" id="x13" value="0.25" step="0.01" min="0.01">
+            <div class="calc-unit">pu</div>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">x₂₃</div>
+            <input type="number" class="form-control form-control-sm" id="x23" value="0.25" step="0.01" min="0.01">
+            <div class="calc-unit">pu</div>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">From bus</div>
+            <select class="form-select form-select-sm" id="fromBus">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3 (slack)</option>
+            </select>
+            <div class="calc-unit">injection</div>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">To bus</div>
+            <select class="form-select form-select-sm" id="toBus">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3 (slack)</option>
+            </select>
+            <div class="calc-unit">withdrawal</div>
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <div class="calc-label">Transfer</div>
+            <input type="number" class="form-control form-control-sm" id="mw" value="100" step="10">
+            <div class="calc-unit">MW</div>
+          </div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-a">
+              <div class="rl">Flow 1→2</div>
+              <div class="rv" id="f12">—</div>
+              <div class="rn" id="p12">PTDF —</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-b">
+              <div class="rl">Flow 1→3</div>
+              <div class="rv" id="f13">—</div>
+              <div class="rn" id="p13">PTDF —</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box res-c">
+              <div class="rl">Flow 2→3</div>
+              <div class="rv" id="f23">—</div>
+              <div class="rn" id="p23">PTDF —</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="res-box">
+              <div class="rl">Check (into slack)</div>
+              <div class="rv" id="chk">—</div>
+              <div class="rn">1→3 plus 2→3 should equal net to bus 3</div>
+            </div>
+          </div>
+        </div>
+        <p class="src-note mb-0 mt-3" id="pDetail"></p>
+      </div>
+      <div class="fix-box mb-0">
+        Default 100 MW from 1 to 3 on equal-ish reactances puts most of the power on 1→3 and a parallel loop 1→2→3. Raise x₁₃ and more of the transfer detours through bus 2. That detour is why a “direct” corridor is never the whole story, and why a radial PTDF of 1.0 is a special case.
+      </div>
+    </section>
+
+    <section id="not" class="w-section">
+      <h2>What it is not</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not losses</h3>
+            <p class="small mb-0">DC PTDFs are lossless: scheduled MW in equals MW out. The heat is on the <a href="marginal-loss-factors.html">MLF</a> page. Mixing them — using a PTDF as if it were a loss factor — is a common briefing error.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not voltage or reactive</h3>
+            <p class="small mb-0">A Cape corridor that binds on voltage, not amps, will not show up as a thermal PTDF constraint. The AC model on <a href="ac-solving-method.html">AC solving</a> is the one that sees that. PTDF is the thermal/angle screen.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not a contract path</h3>
+            <p class="small mb-0">A PPA that “uses” a named line in the commercial documents does not make the electrons use it. Kirchhoff does. Wheeling studies that ignore PTDFs overstate the spare capacity on the contracted corridor and understate the parallel path. Live rules: <a href="wheeling.html">Wheeling</a>.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="w-card">
+            <h3>Not the TDP</h3>
+            <p class="small mb-0">A high PTDF on a binding interface is a symptom. The structural answer is still a new circuit, a reconductor, or a rating change — <a href="TDP2025.html">TDP</a>, <a href="itipp.html">ITIPP</a>, <a href="refa.html">REFA</a>, <a href="dynamic-line-rating.html">DLR</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sa" class="w-section">
+      <h2>South Africa</h2>
+      <p>SAWEM does not publish a nodal PTDF matrix. What it does publish, three months before commencement and on two months’ notice of revisions, is the SO’s constrained-scheduling model: <strong>network zones and transfer capability</strong>, plus SAPP interconnectors (<a href="sawem-network-model.html">Network Model</a>, Market Code s 3.3). That is a zonal PTDF. One interface, one number, all the generators in a zone treated as if they had the same shift factor onto that interface.</p>
+      <p>The 2025–28 congestion-curtailment ancillary is the same idea in a coarser coat. The 4% cap and the 1,580 MW envelope at Agulhas, Bacchus, Droërivier, Nuweveld/Galenia, Neptune and Pembroke are zones whose PTDF onto the Cape export corridors is high enough that NTCSA would rather pay a constrained-generation product than pretend the unconstrained schedule will run. See <a href="curtailment.html">Curtailment</a>.</p>
+      <p>A wheel from a Northern Cape REDZ to a Gauteng offtaker is a transfer PTDF across several 400/765 kV cut-sets. IGCAR and the GCCA queue exist because those cut-sets are already spoken for. A PTDF table would tell you <em>which</em> plant in the zone is the actual lever. A zonal cap tells you only that the zone as a whole is.</p>
+      <div class="warn-box mb-0">
+        <strong>Zonal transfer limits assume a uniform shift factor inside the zone.</strong> That is a good first SO model. It is a bad description of a zone that contains both a coastal wind farm and an inland coal station. The day SAWEM needs plant-level constrained-off that matches physics, the SO model has to grow PTDF columns, not just zone caps.
+      </div>
+    </section>
+
+    <section id="pair" class="w-section">
+      <h2>Pair with marginal loss factors</h2>
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered cmp mb-0">
+          <thead class="table-light">
+            <tr><th></th><th>MLF</th><th>PTDF</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Physics</strong></td>
+              <td>I²R, quadratic in flow</td>
+              <td>Kirchhoff, linear in the DC model</td>
+            </tr>
+            <tr>
+              <td><strong>Always there?</strong></td>
+              <td>Yes, even on an unconstrained network</td>
+              <td>Only money when a limit binds (or when you sell a right to the path)</td>
+            </tr>
+            <tr>
+              <td><strong>SAWEM today</strong></td>
+              <td>Network Operator buys losses as a volume (s 3.5(3))</td>
+              <td>Constrained schedule on zonal transfer capability (s 3.3, s 9.5)</td>
+            </tr>
+            <tr>
+              <td><strong>Locational bite</strong></td>
+              <td>Settlement scaler on every MWh</td>
+              <td>Who gets constrained-off, and the congestion rent</td>
+            </tr>
+            <tr>
+              <td><strong>Next instrument</strong></td>
+              <td>Published connection-point MLFs</td>
+              <td>Plant-level shift factors inside the SO model</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mb-0">A Cape wind farm can have a painful MLF (long haul) <em>and</em> a high PTDF on a binding Cape corridor (curtailment). A Mpumalanga station next to load can have an MLF near 1.0 and a PTDF near zero on that same corridor. Treating “the grid is constrained” as one number flattens both signals. The two pages exist so they stay separate.</p>
+    </section>
+
+    <section id="sources" class="w-section">
+      <h2>Sources</h2>
+      <p class="src-note mb-0">DC power flow, GSF/PTDF/LODF: Wood &amp; Wollenberg; Purchala / Van Hertem on DC vs AC; ISO/RTO shift-factor documentation (PJM, MISO, CAISO). FTR simultaneous feasibility is the PTDF-weighted book. SAWEM: Market Code rev 2.3 s 3.3 (SO constrained model, zones, transfer capability), s 9.5 unconstrained then constrained, s 3.5(3) losses as a separate Network Operator purchase. Dashboard companions: <a href="pricing-formulation.html">Pricing formulation</a> (SF<sub>k,i</sub>), <a href="opf.html">OPF</a>, <a href="ac-solving-method.html">AC solving</a>, <a href="sawem-network-model.html">Network model</a>, <a href="curtailment.html">Curtailment</a> (Cape 4% / 1,580 MW envelope), <a href="marginal-loss-factors.html">MLF</a>, <a href="wheeling.html">Wheeling</a>. The three-bus calculator is a lossless DC identity, not an NTCSA interface rating. As-at 27 November 2026.</p>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="marginal-loss-factors.html" class="btn btn-success btn-sm">Marginal Loss Factors</a>
+      <a href="opf.html" class="btn btn-outline-success btn-sm">OPF</a>
+      <a href="pricing-formulation.html" class="btn btn-outline-success btn-sm">Pricing formulation</a>
+      <a href="sawem-network-model.html" class="btn btn-outline-primary btn-sm">Network model</a>
+      <a href="curtailment.html" class="btn btn-outline-primary btn-sm">Curtailment</a>
+      <a href="transmission-system-basics.html" class="btn btn-outline-secondary btn-sm">Transmission basics</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isFinite(v) ? v : NaN;
+      }
+      function fmt(x, d) {
+        if (!isFinite(x)) return "—";
+        return x.toLocaleString("en-ZA", { maximumFractionDigits: d, minimumFractionDigits: Math.min(d, 2) });
+      }
+      function flowsFor(x12, x13, x23, from, to, mw) {
+        var b12 = 1 / x12, b13 = 1 / x13, b23 = 1 / x23;
+        var B11 = b12 + b13, B12 = -b12, B21 = -b12, B22 = b12 + b23;
+        var det = B11 * B22 - B12 * B21;
+        if (Math.abs(det) < 1e-12) return null;
+        var i11 = B22 / det, i12 = -B12 / det, i21 = -B21 / det, i22 = B11 / det;
+        var p = [0, 0];
+        function add(bus, val) {
+          if (bus === 1) p[0] += val;
+          else if (bus === 2) p[1] += val;
+        }
+        add(from, mw);
+        add(to, -mw);
+        var t1 = i11 * p[0] + i12 * p[1];
+        var t2 = i21 * p[0] + i22 * p[1];
+        return {
+          f12: (t1 - t2) / x12,
+          f13: t1 / x13,
+          f23: t2 / x23
+        };
+      }
+      function run() {
+        var x12 = num("x12"), x13 = num("x13"), x23 = num("x23");
+        var from = parseInt(document.getElementById("fromBus").value, 10);
+        var to = parseInt(document.getElementById("toBus").value, 10);
+        var mw = num("mw");
+        var box = document.getElementById("pDetail");
+        if (from === to) {
+          ["f12", "f13", "f23", "chk"].forEach(function (id) { document.getElementById(id).textContent = "—"; });
+          ["p12", "p13", "p23"].forEach(function (id) { document.getElementById(id).textContent = "PTDF —"; });
+          box.textContent = "From and to are the same bus. Pick a transfer.";
+          return;
+        }
+        var f = flowsFor(x12, x13, x23, from, to, mw);
+        var u = flowsFor(x12, x13, x23, from, to, 1);
+        if (!f || !u) {
+          box.textContent = "Singular B matrix — check reactances.";
+          return;
+        }
+        document.getElementById("f12").textContent = fmt(f.f12, 2) + " MW";
+        document.getElementById("f13").textContent = fmt(f.f13, 2) + " MW";
+        document.getElementById("f23").textContent = fmt(f.f23, 2) + " MW";
+        document.getElementById("p12").textContent = "PTDF " + fmt(u.f12, 3);
+        document.getElementById("p13").textContent = "PTDF " + fmt(u.f13, 3);
+        document.getElementById("p23").textContent = "PTDF " + fmt(u.f23, 3);
+        var into3 = f.f13 + f.f23;
+        document.getElementById("chk").textContent = fmt(into3, 2) + " MW";
+        var netTo3 = (to === 3 ? mw : 0) - (from === 3 ? mw : 0);
+        box.textContent = "Lossless check: flow 1→3 + 2→3 = " + fmt(into3, 2) +
+          " MW; net scheduled into slack = " + fmt(netTo3, 2) +
+          " MW. PTDFs are the 1 MW transfer. Parallel path 1→2→3 is why flow 1→3 is not the whole schedule.";
+      }
+      ["x12", "x13", "x23", "fromBus", "toBus", "mw"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", run);
+        document.getElementById(id).addEventListener("change", run);
+      });
+      run();
+    })();
+  </script>
+</body>
+</html>

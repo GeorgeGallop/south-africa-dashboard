@@ -83,6 +83,22 @@ window.SA_SIDEBAR_LAYOUT = {
               "style": ""
             },
             {
+              "type": "link",
+              "label": "Marginal Loss Factors",
+              "href": "pages/marginal-loss-factors.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            },
+            {
+              "type": "link",
+              "label": "Power Transfer Distribution Factors",
+              "href": "pages/power-transfer-distribution-factors.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#002395;"
+            },
+            {
               "type": "section",
               "label": "NTCSA",
               "target": "ntcsaSub",
@@ -3385,6 +3401,22 @@ window.SA_SIDEBAR_LAYOUT = {
               "arrow": true,
               "extraClass": "",
               "style": ""
+            },
+            {
+              "type": "link",
+              "label": "SSEG Registration Rules (Nov 2026)",
+              "href": "pages/sseg-registration-rules.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#198754;"
+            },
+            {
+              "type": "link",
+              "label": "National AI Action Plan (90 days)",
+              "href": "pages/national-ai-action-plan.html",
+              "arrow": true,
+              "extraClass": "fw-bold",
+              "style": "color:#198754;"
             },
             {
               "type": "link",

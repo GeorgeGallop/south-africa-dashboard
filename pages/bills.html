@@ -19,6 +19,7 @@
     .status-closed { background: #6c757d; color: #fff; }
     .status-approved { background: #0d6efd; color: #fff; }
     .status-consolidation { background: #ffc107; color: #212529; }
+    .status-programme { background: #007A4D; color: #fff; }
     .doc-card {
       border: 2px solid #212529;
       border-radius: 12px;
@@ -54,7 +55,7 @@
     <h1 class="display-5 fw-bold text-sa-green">📄 Bills &amp; Legislation</h1>
     <p class="lead mb-2">The live energy-reform documents from the Policy Tracker, plus the foundational Acts they sit on.</p>
     <p class="text-muted small mb-4">
-      Status and dates as at <strong>13 October 2026</strong>.
+      Status and dates as at <strong>27 November 2026</strong>.
       Full lifecycle view: <a href="policy-tracker.html">Policy Tracker</a>.
       Public hearings for the consolidation items already ran in July–August 2026; NERSA has not published a decision-meeting date to close that phase.
     </p>
@@ -81,7 +82,10 @@
             <a href="#market-code">NTCSA Market Code</a>
           </div>
           <div class="col-md-4">
-            <div class="fw-bold mb-1">Approved / foundation</div>
+            <div class="fw-bold mb-1">Presidency programme</div>
+            <a href="#ai-action-plan">National AI Action Plan (90 days)</a><br>
+            <div class="fw-bold mb-1 mt-2">Approved / foundation</div>
+            <a href="#sseg-rules">SSEG registration rules (Nov 2026)</a><br>
             <a href="#era-2024">Electricity Regulation Amendment Act 2024</a><br>
             <a href="#irp-2025">IRP 2025</a><br>
             <a href="#gas-act">Gas Act 2001</a><br>
@@ -220,8 +224,37 @@
       <a href="sawem.html" class="btn btn-sm btn-outline-dark">SAWEM overview</a>
     </section>
 
+    <!-- PRESIDENCY PROGRAMME -->
+    <div class="section-label">Presidency programme — 90-day delivery</div>
+
+    <section id="ai-action-plan" class="doc-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <h2 class="fw-bold mb-1">National AI Action Plan — 90 days from Silicon Valley</h2>
+        <span class="status-badge status-programme">Announced · due 18 Feb 2027</span>
+      </div>
+      <p class="doc-meta mb-3">Presidency · announced <strong>20 November 2026</strong>, San Jose · 90-day clock <strong>18 February 2027</strong> · outline at SONA February 2027</p>
+      <p>President Ramaphosa instructed government to produce a concrete national AI action plan within 90 days of his Silicon Valley closing address. Four priorities: AI in public services; investment in data centres and compute (pitched on SA’s renewable capacity and energy reforms); local capabilities (models, compute, data, skills, VC); and risk — cybersecurity, critical infrastructure, safeguards and reskilling. A Presidency-led delivery team, drawing on Andile Ngcaba’s 10-point plan. Companion R100 million AI start-up fund (Ngcaba pledged R25 million) has no Treasury vote yet. This is an executive programme, not a gazetted Bill, and it is distinct from the withdrawn April 2026 DCDT Draft National AI Policy.</p>
+      <p class="mb-2"><strong>Why it matters:</strong> Priority 2 is an electricity story — data-centre load on the grid the rest of this nest is reforming. The SA Dash should show named MW and sites on the Power map when they are published; PMA Home already carries 18 February 2027 on the forward calendar.</p>
+      <a href="national-ai-action-plan.html" class="btn btn-sm btn-success">Full briefing →</a>
+      <a href="ai.html" class="btn btn-sm btn-outline-dark">Economy · AI</a>
+      <a href="https://www.sanews.gov.za/south-africa/president-gives-government-90-days-develop-national-ai-action-plan" class="btn btn-sm btn-outline-dark" target="_blank" rel="noreferrer">SAnews</a>
+    </section>
+
     <!-- APPROVED -->
     <div class="section-label">Published / approved</div>
+
+    <section id="sseg-rules" class="doc-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <h2 class="fw-bold mb-1">SSEG Registration Rules — Distributors Must Keep Registers</h2>
+        <span class="status-badge status-approved">Gazetted</span>
+      </div>
+      <p class="doc-meta mb-3">NERSA · Government Gazette notice dated <strong>27 November 2026</strong> · in force</p>
+      <p>NERSA has prescribed how distributors must register small-scale embedded generation of up to 100 kW under the Electricity Regulation Act, and keep a register of every such facility in their area of supply. Distributors must capture location, capacity and technology type, verify and approve customer registrations, keep a distributor-approved inverter list, and report to NERSA. Customers initiate and complete registration, supplying a signed CoC, an electrical CoC and inverter test certificates; inverters must comply with NRS097-2-1 and NRS097-2-3.</p>
+      <p class="mb-2"><strong>Why it matters:</strong> The register is what gives the system operator visibility of where embedded generation sits and how much it produces — the dataset behind feeder planning, reverse-power protection, and any future fixed or capacity charge for prosumers. It also requires distributors to register legacy installations built before the rules.</p>
+      <a href="sseg-registration-rules.html" class="btn btn-sm btn-success">Full briefing →</a>
+      <a href="https://www.engineeringnews.co.za/article/nersa-gazettes-sseg-registration-laws-requires-distributors-to-maintain-list-of-customers-facilities-2026-11-27" class="btn btn-sm btn-outline-dark" target="_blank" rel="noreferrer">Engineering News</a>
+      <a href="distributor-charges-inquiry.html" class="btn btn-sm btn-outline-dark">Charges inquiry</a>
+    </section>
 
     <section id="ertsa" class="doc-card p-4 mb-4">
       <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
